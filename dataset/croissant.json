@@ -1,0 +1,1563 @@
+{
+ "@context": {
+  "@language": "en",
+  "@vocab": "https://schema.org/",
+  "arrayShape": "cr:arrayShape",
+  "citeAs": "cr:citeAs",
+  "column": "cr:column",
+  "conformsTo": "dct:conformsTo",
+  "containedIn": "cr:containedIn",
+  "cr": "http://mlcommons.org/croissant/",
+  "data": {
+   "@id": "cr:data",
+   "@type": "@json"
+  },
+  "dataBiases": "cr:dataBiases",
+  "dataCollection": "cr:dataCollection",
+  "dataType": {
+   "@id": "cr:dataType",
+   "@type": "@vocab"
+  },
+  "dct": "http://purl.org/dc/terms/",
+  "extract": "cr:extract",
+  "field": "cr:field",
+  "fileProperty": "cr:fileProperty",
+  "fileObject": "cr:fileObject",
+  "fileSet": "cr:fileSet",
+  "format": "cr:format",
+  "includes": "cr:includes",
+  "isArray": "cr:isArray",
+  "isLiveDataset": "cr:isLiveDataset",
+  "jsonPath": "cr:jsonPath",
+  "key": "cr:key",
+  "md5": "cr:md5",
+  "parentField": "cr:parentField",
+  "path": "cr:path",
+  "personalSensitiveInformation": "cr:personalSensitiveInformation",
+  "recordSet": "cr:recordSet",
+  "references": "cr:references",
+  "regex": "cr:regex",
+  "repeated": "cr:repeated",
+  "replace": "cr:replace",
+  "sc": "https://schema.org/",
+  "separator": "cr:separator",
+  "source": "cr:source",
+  "subField": "cr:subField",
+  "transform": "cr:transform",
+  "rai": "http://mlcommons.org/croissant/RAI/"
+ },
+ "@type": "sc:Dataset",
+ "distribution": [
+  {
+   "@type": "cr:FileObject",
+   "@id": "repo",
+   "name": "repo",
+   "description": "The Hugging Face git repository.",
+   "contentUrl": "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/tree/refs%2Fconvert%2Fparquet",
+   "encodingFormat": "git+https",
+   "sha256": "https://github.com/mlcommons/croissant/issues/80"
+  },
+  {
+   "@type": "cr:FileSet",
+   "@id": "parquet-files-for-config-benchmark",
+   "containedIn": {
+    "@id": "repo"
+   },
+   "encodingFormat": "application/x-parquet",
+   "includes": "benchmark/*/*.parquet"
+  },
+  {
+   "@type": "cr:FileSet",
+   "@id": "parquet-files-for-config-curated",
+   "containedIn": {
+    "@id": "repo"
+   },
+   "encodingFormat": "application/x-parquet",
+   "includes": "curated/*/*.parquet"
+  },
+  {
+   "@type": "cr:FileSet",
+   "@id": "parquet-files-for-config-curated_index",
+   "containedIn": {
+    "@id": "repo"
+   },
+   "encodingFormat": "application/x-parquet",
+   "includes": "curated_index/*/*.parquet"
+  },
+  {
+   "@type": "cr:FileSet",
+   "@id": "parquet-files-for-config-pool_index",
+   "containedIn": {
+    "@id": "repo"
+   },
+   "encodingFormat": "application/x-parquet",
+   "includes": "pool_index/*/*.parquet"
+  },
+  {
+   "@type": "cr:FileSet",
+   "@id": "parquet-files-for-config-realcloud",
+   "containedIn": {
+    "@id": "repo"
+   },
+   "encodingFormat": "application/x-parquet",
+   "includes": "realcloud/*/*.parquet"
+  }
+ ],
+ "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "dataType": "cr:Split",
+   "key": {
+    "@id": "benchmark_splits/split_name"
+   },
+   "@id": "benchmark_splits",
+   "name": "benchmark_splits",
+   "description": "Splits for the benchmark config.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark_splits/split_name",
+     "dataType": "sc:Text"
+    }
+   ],
+   "data": [
+    {
+     "benchmark_splits/split_name": "test"
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "benchmark",
+   "description": "khamirdesai/Akash-LISS4-CR - 'benchmark' subset",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/split",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "fileProperty": "fullpath"
+      },
+      "transform": {
+       "regex": "benchmark/(?:partial-)?(test)/.+parquet$"
+      }
+     },
+     "references": {
+      "field": {
+       "@id": "benchmark_splits/split_name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/tile_index",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "tile_index"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/pair_name",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "pair_name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/pair_id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "pair_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/location",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "location"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/clear_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "clear_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/cloudy_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "cloudy_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/cloud_class",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "cloud_class"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/regime",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "regime"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/unseen_location",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "unseen_location"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/city",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "city"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/cloud_seed",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "cloud_seed"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/source",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "source"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/archive_shard",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "archive_shard"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/shard_tile",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "shard_tile"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/y",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "y"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/x",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "x"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/cloudy",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "cloudy"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/target",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "target"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/cloud_opacity",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "cloud_opacity"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/radar",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "radar"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/terrain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "terrain"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/cloudy_preview",
+     "dataType": "sc:ImageObject",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "cloudy_preview"
+      },
+      "transform": {
+       "jsonPath": "bytes"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "benchmark/target_preview",
+     "dataType": "sc:ImageObject",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-benchmark"
+      },
+      "extract": {
+       "column": "target_preview"
+      },
+      "transform": {
+       "jsonPath": "bytes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "dataType": "cr:Split",
+   "key": {
+    "@id": "curated_splits/split_name"
+   },
+   "@id": "curated_splits",
+   "name": "curated_splits",
+   "description": "Splits for the curated config.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "curated_splits/split_name",
+     "dataType": "sc:Text"
+    }
+   ],
+   "data": [
+    {
+     "curated_splits/split_name": "train"
+    },
+    {
+     "curated_splits/split_name": "validation"
+    },
+    {
+     "curated_splits/split_name": "test_pair"
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "curated",
+   "description": "khamirdesai/Akash-LISS4-CR - 'curated' subset\n\nAdditional information:\n- 3 splits: train, validation, test_pair",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "curated/split",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "fileProperty": "fullpath"
+      },
+      "transform": {
+       "regex": "curated/(?:partial-)?(train|validation|test_pair)/.+parquet$"
+      }
+     },
+     "references": {
+      "field": {
+       "@id": "curated_splits/split_name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/index_row",
+     "dataType": "cr:Int64",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "index_row"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/pair_id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "pair_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/pair_name",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "pair_name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/location",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "location"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/clear_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "clear_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/cloudy_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "cloudy_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/cloud_class",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "cloud_class"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/y",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "y"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/x",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "x"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/archive_shard",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "archive_shard"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/shard_tile",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "shard_tile"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/cloudy",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "cloudy"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/clear",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "clear"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/alpha",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "alpha"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/radar",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "radar"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/terrain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "terrain"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/split",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "split"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/coherent",
+     "dataType": "cr:UInt8",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "coherent"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/weight",
+     "dataType": "cr:UInt8",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "weight"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated/harmonisation_gain_bias",
+     "dataType": "cr:Float64",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated"
+      },
+      "extract": {
+       "column": "harmonisation_gain_bias"
+      }
+     },
+     "isArray": true,
+     "arrayShape": "-1,-1"
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "dataType": "cr:Split",
+   "key": {
+    "@id": "curated_index_splits/split_name"
+   },
+   "@id": "curated_index_splits",
+   "name": "curated_index_splits",
+   "description": "Splits for the curated_index config.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index_splits/split_name",
+     "dataType": "sc:Text"
+    }
+   ],
+   "data": [
+    {
+     "curated_index_splits/split_name": "train"
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "curated_index",
+   "description": "khamirdesai/Akash-LISS4-CR - 'curated_index' subset",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/split",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "fileProperty": "fullpath"
+      },
+      "transform": {
+       "regex": "curated_index/(?:partial-)?(train)/.+parquet$"
+      }
+     },
+     "references": {
+      "field": {
+       "@id": "curated_index_splits/split_name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/pair_id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "pair_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/location",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "location"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/clear_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "clear_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/cloudy_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "cloudy_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/cloud_class",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "cloud_class"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/split",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "split"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/y",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "y"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/x",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "x"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/archive_shard",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "archive_shard"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/shard_tile",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "shard_tile"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "curated_index/pair_name",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-curated_index"
+      },
+      "extract": {
+       "column": "pair_name"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "dataType": "cr:Split",
+   "key": {
+    "@id": "pool_index_splits/split_name"
+   },
+   "@id": "pool_index_splits",
+   "name": "pool_index_splits",
+   "description": "Splits for the pool_index config.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index_splits/split_name",
+     "dataType": "sc:Text"
+    }
+   ],
+   "data": [
+    {
+     "pool_index_splits/split_name": "train"
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "pool_index",
+   "description": "khamirdesai/Akash-LISS4-CR - 'pool_index' subset",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/split",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "fileProperty": "fullpath"
+      },
+      "transform": {
+       "regex": "pool_index/(?:partial-)?(train)/.+parquet$"
+      }
+     },
+     "references": {
+      "field": {
+       "@id": "pool_index_splits/split_name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/pair_id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "pair_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/location",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "location"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/clear_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "clear_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/cloudy_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "cloudy_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/cloud_class",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "cloud_class"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/split",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "split"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/y",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "y"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/x",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "x"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/archive_shard",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "archive_shard"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/shard_tile",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "shard_tile"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "pool_index/pair_name",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-pool_index"
+      },
+      "extract": {
+       "column": "pair_name"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "dataType": "cr:Split",
+   "key": {
+    "@id": "realcloud_splits/split_name"
+   },
+   "@id": "realcloud_splits",
+   "name": "realcloud_splits",
+   "description": "Splits for the realcloud config.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud_splits/split_name",
+     "dataType": "sc:Text"
+    }
+   ],
+   "data": [
+    {
+     "realcloud_splits/split_name": "test"
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "realcloud",
+   "description": "khamirdesai/Akash-LISS4-CR - 'realcloud' subset",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/split",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "fileProperty": "fullpath"
+      },
+      "transform": {
+       "regex": "realcloud/(?:partial-)?(test)/.+parquet$"
+      }
+     },
+     "references": {
+      "field": {
+       "@id": "realcloud_splits/split_name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/tile_index",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "tile_index"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/pair_name",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "pair_name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/pair_id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "pair_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/location",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "location"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/clear_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "clear_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/cloudy_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "cloudy_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/archive_shard",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "archive_shard"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/shard_tile",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "shard_tile"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/y",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "y"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/x",
+     "dataType": "cr:Int32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "x"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/cloud_fraction",
+     "dataType": "cr:Float32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "cloud_fraction"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/visible_fraction",
+     "dataType": "cr:Float32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "visible_fraction"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/harmonisation_gain_bias",
+     "dataType": "cr:Float32",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "harmonisation_gain_bias"
+      }
+     },
+     "isArray": true,
+     "arrayShape": "-1,-1"
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/cloudy",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "cloudy"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/clear_partner",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "clear_partner"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/alpha",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "alpha"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/scoring_mask",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "scoring_mask"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/cloudy_preview",
+     "dataType": "sc:ImageObject",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "cloudy_preview"
+      },
+      "transform": {
+       "jsonPath": "bytes"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "realcloud/clear_partner_preview",
+     "dataType": "sc:ImageObject",
+     "source": {
+      "fileSet": {
+       "@id": "parquet-files-for-config-realcloud"
+      },
+      "extract": {
+       "column": "clear_partner_preview"
+      },
+      "transform": {
+       "jsonPath": "bytes"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "conformsTo": [
+  "http://mlcommons.org/croissant/1.1",
+  "http://mlcommons.org/croissant/RAI/1.0"
+ ],
+ "name": "Akash-LISS4-CR",
+ "identifier": "https://doi.org/10.57967/hf/11073",
+ "description": "Paired cloudy/clear Resourcesat-2/2A LISS-IV imagery (green, red, NIR; 5.8 m) over North-East India, 2012-2026, each tile co-registered with Sentinel-1 VV/VH radar and Copernicus GLO-30 terrain. A 3,008-tile benchmark with exact, same-date ground truth made by transplanting real LISS-IV cloud onto clear tiles; 259 real-cloud tiles; 244,473 curated and 2,546,219 pool training tiles that share no acquisition with the test pairs. Companion paper accepted at ICVGIP 2026 (ACM).",
+ "alternateName": [
+  "khamirdesai/Akash-LISS4-CR",
+  "Akash-LISS4-CR"
+ ],
+ "creator": [
+  {
+   "@type": "Person",
+   "name": "Khamir Desai"
+  },
+  {
+   "@type": "Person",
+   "name": "Daksh Rathod"
+  },
+  {
+   "@type": "Person",
+   "name": "Harshil Tejot"
+  },
+  {
+   "@type": "Person",
+   "name": "Avinash Chouhan"
+  },
+  {
+   "@type": "Person",
+   "name": "Rosly B Lyngdoh"
+  },
+  {
+   "@type": "Person",
+   "name": "Pankaj Kumar"
+  }
+ ],
+ "keywords": [
+  "cloud removal",
+  "LISS-IV",
+  "Resourcesat",
+  "remote sensing",
+  "Sentinel-1",
+  "SAR-optical fusion",
+  "DEM",
+  "multimodal",
+  "benchmark",
+  "earth observation",
+  "India"
+ ],
+ "license": "https://www.nrsc.gov.in/nrscnew/termsConditions.php",
+ "url": "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR",
+ "sameAs": [
+  "https://doi.org/10.57967/hf/11073",
+  "https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data"
+ ],
+ "version": "1.0.0",
+ "datePublished": "2026-10-19",
+ "citeAs": "@misc{akashliss4cr_dataset, title = {Akash-{LISS4}-{CR}: A Multimodal {LISS-IV} Cloud-Removal Dataset and Benchmark}, author = {Desai, Khamir and Rathod, Daksh and Tejot, Harshil and Chouhan, Avinash and Lyngdoh, Rosly B and Kumar, Pankaj}, year = {2026}, version = {1.0}, publisher = {Hugging Face}, doi = {10.57967/hf/11073}, howpublished = {\\url{https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR}}}",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Hugging Face",
+  "url": "https://huggingface.co"
+ },
+ "isAccessibleForFree": true,
+ "isLiveDataset": false,
+ "spatialCoverage": "North-East India, 21.7-29.0 N, 90.9-95.9 E",
+ "temporalCoverage": "2012/2026",
+ "rai:dataCollection": "Resourcesat-2/2A LISS-IV scenes distributed by NRSC (ISRO) through Bhoonidhi: 581 acquisitions at 66 locations (path/row/sub-scene). Cloudy acquisitions were paired with clear acquisitions of the same footprint. Sentinel-1 VV/VH backscatter and the Copernicus GLO-30 DEM were co-registered to every footprint at 20 m.",
+ "rai:dataCollectionType": [
+  "Secondary data from public satellite archives",
+  "Automated processing"
+ ],
+ "rai:dataCollectionTimeframe": [
+  "2012",
+  "2026"
+ ],
+ "rai:dataCollectionRawData": "The raw LISS-IV scenes, every tile shard and the radar and terrain stores are published unchanged in https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive; archive/manifest.parquet in this repository lists its 80,275 files with sizes and SHA-256.",
+ "rai:dataCollectionMissingData": "9.0% of benchmark tiles have no Sentinel-1 footprint; their radar channels are zeros. Pairs acquired before Sentinel-1 (October 2014) use later Sentinel-1 acquisitions.",
+ "rai:dataPreprocessingProtocol": "Scenes are tiled at 256 x 256 px on a 5 m grid; optical bands are 10-bit DN scaled by 1/1023; radar is gamma-0 in dB, clipped to [-25, 0] and scaled to [0, 1]; elevation is rescaled and hillshade is computed from each scene's own sun geometry; curated tiles carry per-band harmonisation gain and bias. Each distinct tile is listed once.",
+ "rai:dataManipulationProtocol": "Benchmark inputs are made by cloud transplantation: a real LISS-IV cloud layer (opacity alpha, radiance L) is composited onto a clear tile of the same ground, cloudy = (1 - alpha) * clear + L, so the clear tile is an exact, same-date target.",
+ "rai:dataAnnotationProtocol": "No human annotation. Targets are the clear acquisitions themselves; cloud opacity is the transplanted layer's alpha; regime (thin, ordinary, opaque) follows from alpha; cloud_class is a pairing estimate from the cloudy scene's quicklook.",
+ "rai:machineAnnotationTools": [
+  "The paper's reference cloud detector, for the real-cloud scoring mask"
+ ],
+ "rai:dataUseCases": "Validated: benchmarking cloud removal on LISS-IV with optical, radar and terrain inputs under the paper's protocol (acquisition-disjoint split, mean-colour floor, intervals over test pairs). Also intended: training (curated), pretraining (pool) and other LISS-IV research. Not validated: operational mapping outside North-East India.",
+ "rai:dataBiases": "Geographic: one region, North-East India, with its land cover, terrain and monsoon climate. Sensor: three VNIR bands, no blue or SWIR. Temporal: acquisitions are uneven across years and seasons.",
+ "rai:dataLimitations": "Transplanted cloud cannot reveal defects that appear only under real cloud (use the realcloud config). Radar and terrain are at 20 m. Cloud classes are quicklook estimates, not a calibrated cloud product. Non-commercial use only (NRSC terms).",
+ "rai:dataSocialImpact": "Cloud-free LISS-IV supports monitoring of floods, agriculture and forests in a persistently cloudy region. Reconstructed pixels are estimates, not observations; the released model marks them in a trust map, and they should not be used as observed data for decisions.",
+ "rai:personalSensitiveInformation": "None. The imagery is 5.8 m satellite data; no person is identifiable and no personal data is included.",
+ "rai:dataReleaseMaintenancePlan": "Maintained by the authors. Version 1.0 is DOI 10.57967/hf/11073 (repository revision 8563a37). Corrections are released as new versions with a changelog in the dataset card; earlier revisions stay available by commit. Issues: the dataset's Hugging Face discussions or GitHub issues at https://github.com/khamirdesai/Akash-LISS4-CR."
+}

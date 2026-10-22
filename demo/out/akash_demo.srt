@@ -1,0 +1,88 @@
+1
+00:00:07,033 --> 00:00:17,133
+Monsoon cloud hides North-East India for months: cloudy LISS-IV scenes get discarded.
+
+2
+00:00:17,133 --> 00:00:27,633
+Search a place: the delivered LISS-IV scene loads at its true map coordinates.
+
+3
+00:00:27,633 --> 00:00:41,833
+Four inputs: LISS-IV optics, Sentinel-1 radar, GLO-30 terrain and one clear archive pass.
+
+4
+00:00:41,833 --> 00:00:51,967
+One click: the cloud is rebuilt from radar, terrain and the archive pass.
+
+5
+00:00:51,967 --> 00:01:03,767
+Swipe to compare: one acquisition, 103 × 97 km, 27 January 2025.
+
+6
+00:01:03,767 --> 00:01:25,167
+Zoom to 20 m: ridges and valleys run straight through where the cloud was.
+
+7
+00:01:25,167 --> 00:01:31,067
+Every rebuilt pixel is flagged: observed, reconstructed, or extrapolated.
+
+8
+00:01:31,067 --> 00:01:39,200
+Computed from the output: 82.5 % observed, 14.2 % reconstructed, 3.29 % extrapolated.
+
+9
+00:01:39,200 --> 00:01:52,967
+Near-total cover: 97 % of this scene is cloud. The optics carry nothing.
+
+10
+00:01:52,967 --> 00:02:05,167
+Sentinel-1 radar sees through the deck: the river channels are there.
+
+11
+00:02:05,167 --> 00:02:27,867
+Radar, terrain and the archive pass bring rivers, sandbars and fields back.
+
+12
+00:02:27,867 --> 00:02:51,967
+Channels and sandbars come back more than 128 px from any clear ground.
+
+13
+00:02:51,967 --> 00:03:00,600
+And the platform says so: every pixel here is flagged as extrapolated.
+
+14
+00:03:00,600 --> 00:03:15,067
+GIS-ready: a GeoTIFF on the scene's own grid and CRS, plus its trust map.
+
+15
+00:03:15,067 --> 00:03:27,433
+Scored against exact truth: real cloud laid over clear LISS-IV of the same ground.
+
+16
+00:03:27,433 --> 00:03:48,800
+The gate rebuilds only the cloud; every untouched pixel stays bit-exact.
+
+17
+00:03:48,800 --> 00:03:58,700
+34.95 dB PSNR / 0.918 SSIM on 3,008 exact-truth tiles: the only method above the 33.07 dB floor.
+
+18
+00:03:58,700 --> 00:04:05,433
+249,734 curated tiles from a 7.2 TB archive: three stages and a trust map.
+
+19
+00:04:05,433 --> 00:04:12,433
+Stage 1 fuses optics, radar and terrain; the identity gate leaves clear pixels alone.
+
+20
+00:04:12,433 --> 00:04:19,333
+Stage 2 removes haze by inverting the scattering model; stage 3 levels the fill.
+
+21
+00:04:19,333 --> 00:04:26,067
+Out come a cloud-free GeoTIFF and a trust map, on the scene's own grid.
+
+22
+00:04:26,067 --> 00:04:46,133
+Search a place, remove the cloud, and see which pixels to trust.
+

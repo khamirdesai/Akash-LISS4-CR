@@ -1,0 +1,402 @@
+{
+ "release/stage1_fusionnet_R44": {
+  "loaded_strict": true,
+  "parameters": 113966603,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 36.313,
+    "paper": 36.313
+   },
+   {
+    "i": 1003,
+    "psnr": 30.1512,
+    "paper": 30.1512
+   },
+   {
+    "i": 2006,
+    "psnr": 38.1869,
+    "paper": 38.1868
+   },
+   {
+    "i": 3007,
+    "psnr": 33.5374,
+    "paper": 33.5374
+   }
+  ],
+  "sec": 27.3
+ },
+ "liss4/warmstart_R35": {
+  "loaded_strict": true,
+  "parameters": 113772395,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 34.4025,
+    "paper": 34.4024
+   },
+   {
+    "i": 1003,
+    "psnr": 31.7274,
+    "paper": 31.7274
+   },
+   {
+    "i": 2006,
+    "psnr": 30.9446,
+    "paper": 30.9446
+   },
+   {
+    "i": 3007,
+    "psnr": 34.3722,
+    "paper": 34.3722
+   }
+  ],
+  "sec": 11.5
+ },
+ "liss4/dev_R46_texture": {
+  "loaded_strict": true,
+  "parameters": 113966603,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 36.2205,
+    "paper": null
+   },
+   {
+    "i": 1003,
+    "psnr": 30.0988,
+    "paper": null
+   },
+   {
+    "i": 2006,
+    "psnr": 35.7733,
+    "paper": null
+   },
+   {
+    "i": 3007,
+    "psnr": 33.3651,
+    "paper": null
+   }
+  ],
+  "sec": 12.5
+ },
+ "liss4/dev_d_ref_psnr_optimal": {
+  "loaded_strict": true,
+  "parameters": 113966603,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 32.8286,
+    "paper": null
+   },
+   {
+    "i": 1003,
+    "psnr": 30.6323,
+    "paper": null
+   },
+   {
+    "i": 2006,
+    "psnr": 40.9129,
+    "paper": null
+   },
+   {
+    "i": 3007,
+    "psnr": 34.088,
+    "paper": null
+   }
+  ],
+  "sec": 10.5
+ },
+ "release/stage2_dehazenet2": {
+  "loaded_strict": true,
+  "parameters": 3406997,
+  "cascade_tile0": {
+   "stage1": 36.313,
+   "dehazed": 36.9019,
+   "levelled": 36.9019
+  },
+  "sec": 8.6
+ },
+ "liss4/dehazenet_v1_fixed_alpha": {
+  "loaded_strict": true,
+  "parameters": 1739110,
+  "runs": true,
+  "sec": 0.7
+ },
+ "liss4_equal_budget/dsen2cr": {
+  "loaded_strict": true,
+  "parameters": 3698947,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 32.226,
+    "paper": 32.226
+   },
+   {
+    "i": 1003,
+    "psnr": 30.3589,
+    "paper": 30.3589
+   },
+   {
+    "i": 2006,
+    "psnr": 32.4016,
+    "paper": 32.4016
+   },
+   {
+    "i": 3007,
+    "psnr": 28.623,
+    "paper": 28.623
+   }
+  ],
+  "sec": 12.3
+ },
+ "liss4_equal_budget/glfcr": {
+  "loaded_strict": true,
+  "parameters": 7430931,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 32.1923,
+    "paper": 32.1923
+   },
+   {
+    "i": 1003,
+    "psnr": 30.8844,
+    "paper": 30.8844
+   },
+   {
+    "i": 2006,
+    "psnr": 32.8951,
+    "paper": 32.8951
+   },
+   {
+    "i": 3007,
+    "psnr": 31.8159,
+    "paper": 31.8159
+   }
+  ],
+  "sec": 4.1
+ },
+ "liss4_equal_budget/uncrtaints": {
+  "loaded_strict": true,
+  "parameters": 7431078,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 32.1446,
+    "paper": 32.1446
+   },
+   {
+    "i": 1003,
+    "psnr": 30.6927,
+    "paper": 30.6927
+   },
+   {
+    "i": 2006,
+    "psnr": 33.6492,
+    "paper": 33.6492
+   },
+   {
+    "i": 3007,
+    "psnr": 31.3596,
+    "paper": 31.3596
+   }
+  ],
+  "sec": 2.8
+ },
+ "liss4_equal_budget/diffcr": {
+  "loaded_strict": true,
+  "parameters": 8799843,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 32.0994,
+    "paper": 32.0994
+   },
+   {
+    "i": 1003,
+    "psnr": 29.5826,
+    "paper": 29.5826
+   },
+   {
+    "i": 2006,
+    "psnr": 29.6582,
+    "paper": 29.6582
+   },
+   {
+    "i": 3007,
+    "psnr": 29.2958,
+    "paper": 29.2958
+   }
+  ],
+  "sec": 18.0
+ },
+ "liss4_equal_budget/fusionnet": {
+  "loaded_strict": true,
+  "parameters": 69398452,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 31.8564,
+    "paper": 31.8564
+   },
+   {
+    "i": 1003,
+    "psnr": 30.9443,
+    "paper": 30.9443
+   },
+   {
+    "i": 2006,
+    "psnr": 32.683,
+    "paper": 32.683
+   },
+   {
+    "i": 3007,
+    "psnr": 32.1359,
+    "paper": 32.1358
+   }
+  ],
+  "sec": 7.4
+ },
+ "sen12mscr/dsen2cr": {
+  "loaded_strict": true,
+  "parameters": 3698947,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 29.906,
+    "paper": 29.906
+   },
+   {
+    "i": 1003,
+    "psnr": 22.4625,
+    "paper": 22.4625
+   },
+   {
+    "i": 2006,
+    "psnr": 24.3117,
+    "paper": 24.3117
+   },
+   {
+    "i": 3007,
+    "psnr": 27.6603,
+    "paper": 27.6603
+   }
+  ],
+  "sec": 13.4
+ },
+ "sen12mscr/glfcr": {
+  "loaded_strict": true,
+  "parameters": 7430931,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 31.2656,
+    "paper": 31.2656
+   },
+   {
+    "i": 1003,
+    "psnr": 28.1856,
+    "paper": 28.1856
+   },
+   {
+    "i": 2006,
+    "psnr": 29.0801,
+    "paper": 29.0801
+   },
+   {
+    "i": 3007,
+    "psnr": 32.0196,
+    "paper": 32.0196
+   }
+  ],
+  "sec": 4.0
+ },
+ "sen12mscr/uncrtaints": {
+  "loaded_strict": true,
+  "parameters": 7431078,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 29.1258,
+    "paper": 29.1258
+   },
+   {
+    "i": 1003,
+    "psnr": 24.8212,
+    "paper": 24.8212
+   },
+   {
+    "i": 2006,
+    "psnr": 21.9366,
+    "paper": 21.9366
+   },
+   {
+    "i": 3007,
+    "psnr": 24.6422,
+    "paper": 24.6422
+   }
+  ],
+  "sec": 2.8
+ },
+ "sen12mscr/diffcr": {
+  "loaded_strict": true,
+  "parameters": 8799843,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 29.9679,
+    "paper": 29.9679
+   },
+   {
+    "i": 1003,
+    "psnr": 24.373,
+    "paper": 24.373
+   },
+   {
+    "i": 2006,
+    "psnr": 27.2564,
+    "paper": 27.2564
+   },
+   {
+    "i": 3007,
+    "psnr": 30.8117,
+    "paper": 30.8117
+   }
+  ],
+  "sec": 17.2
+ },
+ "sen12mscr/fusionnet": {
+  "loaded_strict": true,
+  "parameters": 69398452,
+  "tiles": [
+   {
+    "i": 0,
+    "psnr": 28.9438,
+    "paper": 28.9438
+   },
+   {
+    "i": 1003,
+    "psnr": 19.9316,
+    "paper": 19.9316
+   },
+   {
+    "i": 2006,
+    "psnr": 21.4829,
+    "paper": 21.4829
+   },
+   {
+    "i": 3007,
+    "psnr": 26.982,
+    "paper": 26.982
+   }
+  ],
+  "sec": 6.0
+ },
+ "sen12mscr/cloudbridge": {
+  "loaded_strict": true,
+  "parameters": 8799843,
+  "runs_tile0_psnr": 30.616,
+  "sec": 9.2
+ }
+}

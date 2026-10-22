@@ -1,0 +1,14 @@
+{
+ "set": "v3",
+ "repeated_keys": 4266,
+ "sampled": 30,
+ "controls": 10,
+ "seed": 1,
+ "result": {
+  "rep|cloudy|True": 30,
+  "rep|clear|True": 30,
+  "rep|alpha|True": 30,
+  "ctrl|cloudy|False": 10,
+  "ctrl|clear|False": 10
+ }
+}

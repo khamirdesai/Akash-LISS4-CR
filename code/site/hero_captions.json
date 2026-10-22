@@ -1,0 +1,23 @@
+{
+ "duration": 16.8,
+ "scenes": [
+  {
+   "t0": 0.0,
+   "t1": 5.6,
+   "title": "Teesta river south-east of Siliguri \u00b7 20 Jun 2025 \u00b7 97% cloud",
+   "note": "Map mode: the ground comes from the cloud-free 4 Dec 2023 archive pass, fused with Sentinel-1 radar."
+  },
+  {
+   "t0": 5.6,
+   "t1": 11.2,
+   "title": "Ridges east of Gangtok \u00b7 27 Jan 2025 \u00b7 partial cloud",
+   "note": "Map mode with the texture-tuned checkpoint. The faint grey patch is where the cloud bank was."
+  },
+  {
+   "t0": 11.2,
+   "t1": 16.8,
+   "title": "Braided channel near Siliguri \u00b7 20 Jun 2025 \u00b7 97% cloud",
+   "note": "The same monsoon scene; ground from the 4 Dec 2023 archive pass, fused with radar."
+  }
+ ]
+}

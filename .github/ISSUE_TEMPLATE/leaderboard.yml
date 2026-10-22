@@ -1,0 +1,42 @@
+name: Leaderboard submission
+description: Add a method's scores on the Akash-LISS4-CR benchmark
+title: "[Leaderboard] <method name>"
+labels: [leaderboard]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Score all 3,008 benchmark tiles with `tools/score.py` from the dataset repository and attach its per-tile JSON.
+        Every method must receive the same cloudy tile, radar, terrain and reference cloud mask (see the protocol in the dataset card).
+  - type: input
+    id: method
+    attributes: {label: Method name, placeholder: "e.g. MyNet (radar + DEM)"}
+    validations: {required: true}
+  - type: input
+    id: paper
+    attributes: {label: Paper or code link}
+    validations: {required: true}
+  - type: input
+    id: psnr
+    attributes: {label: "PSNR on all 3,008 tiles (dB)", placeholder: "34.95"}
+    validations: {required: true}
+  - type: textarea
+    id: scores
+    attributes:
+      label: Output of tools/score.py
+      description: Paste the summary, and attach the per-tile JSON.
+      render: text
+    validations: {required: true}
+  - type: dropdown
+    id: inputs
+    attributes:
+      label: Inputs used
+      multiple: true
+      options: [LISS-IV optical, Sentinel-1 radar, Terrain (DEM), Reference cloud mask]
+  - type: checkboxes
+    id: protocol
+    attributes:
+      label: Protocol
+      options:
+        - label: The model never saw `benchmark`, `realcloud` or `curated` test_pair tiles during training.
+          required: true

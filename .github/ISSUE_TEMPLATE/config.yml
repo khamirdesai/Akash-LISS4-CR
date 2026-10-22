@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Dataset discussions on Hugging Face
+    url: https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/discussions
+    about: Questions about the data and leaderboard results

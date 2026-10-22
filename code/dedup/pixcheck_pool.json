@@ -1,0 +1,14 @@
+{
+ "set": "pool",
+ "repeated_keys": 613,
+ "sampled": 30,
+ "controls": 10,
+ "seed": 2,
+ "result": {
+  "rep|cloudy|True": 30,
+  "rep|clear|False": 30,
+  "rep|alpha|True": 30,
+  "ctrl|cloudy|False": 10,
+  "ctrl|clear|False": 10
+ }
+}

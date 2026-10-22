@@ -1,0 +1,8 @@
+{
+ "tiles": 3008,
+ "distinct": 3008,
+ "mean_psnr": 34.946205314162235,
+ "paper_mean_psnr": 34.946185218417554,
+ "max_abs_tile_diff": 0.0004579999999947404,
+ "tiles_within_1e-3_dB": 3008
+}

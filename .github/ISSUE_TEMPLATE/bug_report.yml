@@ -1,0 +1,14 @@
+name: Problem with the data or code
+description: A wrong tile, a loader error or a mismatch with the paper
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "Include the config, split and tile_index or index_row if it is about a tile."}
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes: {label: How to reproduce, render: python}
+  - type: input
+    id: versions
+    attributes: {label: "Versions (python, torch, datasets)"}

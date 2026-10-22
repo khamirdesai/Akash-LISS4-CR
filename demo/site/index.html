@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash-LISS4-CR Explorer</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#2b3990"/>
+        <path d="M7 24c4-6 9-9 13-9s9 3 13 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="29" cy="12" r="3.2" fill="#e53935"/>
+      </svg>
+      <div>
+        <div class="name">Akash-LISS4-CR</div>
+        <div class="sub">Trust-aware cloud removal for ISRO's LISS-IV</div>
+      </div>
+    </div>
+    <nav id="tabs">
+      <button data-tab="explore" class="on">Explore</button>
+      <button data-tab="bench">Benchmark</button>
+      <button data-tab="how">How it works</button>
+    </nav>
+    <div class="status">Paper under review at ICVGIP<br>code &amp; data released on acceptance</div>
+  </header>
+
+  <main>
+    <!-- ======================= EXPLORE ======================= -->
+    <section id="explore" class="tab on">
+      <aside id="side">
+        <div class="search">
+          <input id="q" type="text" autocomplete="off" placeholder="Search a place in North-East India">
+          <div id="sugg"></div>
+        </div>
+
+        <div id="home">
+          <div class="h">Acquisitions on the platform</div>
+          <div id="featured"></div>
+          <p class="note">Click a pin on the map, or search a place.</p>
+        </div>
+
+        <div id="scene" hidden>
+          <div class="scenehead">
+            <div class="t" id="s-title"></div>
+            <div class="m" id="s-meta"></div>
+            <div class="p" id="s-prod"></div>
+          </div>
+          <div class="h">Inputs</div>
+          <div class="inputs" id="inputs">
+            <button class="inp on" data-layer="liss4"><img alt=""><span>LISS-IV · G / R / NIR</span></button>
+            <button class="inp" data-layer="sar"><img alt=""><span>Sentinel-1 VV radar</span></button>
+            <button class="inp" data-layer="dem"><img alt=""><span>GLO-30 terrain</span></button>
+            <button class="inp" data-layer="ref"><img alt=""><span id="ref-lab">Archive clear pass</span></button>
+          </div>
+          <button id="go" class="go">Remove clouds</button>
+          <div id="result" hidden>
+            <div class="h">Result <span id="r-where"></span></div>
+            <div class="cards">
+              <div class="card c-obs"><div class="v" id="p-obs"></div><div class="k">observed</div></div>
+              <div class="card c-rec"><div class="v" id="p-rec"></div><div class="k">reconstructed</div></div>
+              <div class="card c-ext"><div class="v" id="p-ext"></div><div class="k">extrapolated</div></div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="trust"><span class="sw"></span><span>Trust map</span></label>
+            <div id="legend" hidden>
+              <span><i class="lg obs"></i>observed</span><span><i class="lg rec"></i>reconstructed</span><span><i class="lg ext"></i>extrapolated (&gt; 128 px from clear ground)</span>
+            </div>
+            <div id="wins"></div>
+            <div class="dl" id="dl"></div>
+            <div class="gis" id="gis"></div>
+          </div>
+        </div>
+      </aside>
+      <div id="mapwrap">
+        <div id="map"></div>
+        <div id="layerchip" hidden></div>
+        <div id="divider" hidden><div class="line"></div><div class="knob">&#9664; &#9654;</div>
+          <div class="tagl">Cloud-free</div><div class="tagr">Delivered</div></div>
+        <div id="coords"></div>
+        <div id="refpop" hidden><img alt=""><div></div></div>
+      </div>
+    </section>
+
+    <!-- ======================= BENCHMARK ======================= -->
+    <section id="bench" class="tab">
+      <div class="banner">
+        <div class="big">34.95 dB <small>PSNR</small></div>
+        <div class="big">0.918 <small>SSIM</small></div>
+        <div class="txt">on <b>3,008 exact-truth test tiles</b><br>the only method above the <b>33.07 dB</b> mean-colour floor</div>
+      </div>
+      <div class="bwrap">
+        <div class="panels">
+          <figure><img id="b-cloudy" alt=""><figcaption>Cloudy input</figcaption></figure>
+          <figure class="ours"><img id="b-ours" alt=""><img id="b-gate" class="gate" alt=""><figcaption>Akash-LISS4-CR</figcaption></figure>
+          <figure><img id="b-truth" alt=""><figcaption>Exact truth</figcaption></figure>
+        </div>
+        <div class="bside">
+          <div class="h">Test tiles</div>
+          <div id="tilechips"></div>
+          <div class="metric"><div class="v" id="b-psnr"></div><div class="k">PSNR vs exact truth</div></div>
+          <div class="metric"><div class="v" id="b-ssim"></div><div class="k">SSIM</div></div>
+          <div class="metric"><div class="v" id="b-keep"></div><div class="k">pixels untouched, bit-exact</div></div>
+          <label class="toggle"><input type="checkbox" id="gatebox"><span class="sw"></span><span>Show rebuilt pixels</span></label>
+          <div class="aux"><figure><img id="b-sar" alt=""><figcaption>Sentinel-1</figcaption></figure><figure><img id="b-dem" alt=""><figcaption>GLO-30</figcaption></figure></div>
+          <div class="where" id="b-where"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= HOW ======================= -->
+    <section id="how" class="tab">
+      <div class="lead">From a cloudy delivery to a GIS-ready map, with a trust map<small>three stages, one gate that leaves clear ground alone</small></div>
+      <div class="flow">
+        <div class="col">
+          <div class="h">Inputs</div>
+          <div class="box in">LISS-IV<br><small>G / R / NIR · 5.8 m</small></div>
+          <div class="box in">Sentinel-1<br><small>VV / VH radar</small></div>
+          <div class="box in">GLO-30 DEM<br><small>elevation + hillshade</small></div>
+          <div class="box in dim">Archive clear pass<br><small>map mode only</small></div>
+        </div>
+        <div class="arrow">&#10140;</div>
+        <div class="col wide">
+          <div class="h">Cascade</div>
+          <div class="box st"><b>1 · FusionNet</b><small>ConvNeXt-S encoder · cross-modal attention · Fourier blocks</small></div>
+          <div class="box st"><b>Identity gate</b><small>clear pixels pass through unchanged</small></div>
+          <div class="box st"><b>2 · DehazeNet2</b><small>inverts I = tR + (1 &minus; t)A in closed form</small></div>
+          <div class="box st"><b>3 · Level match</b><small>fill brightness matched to the ground around it</small></div>
+        </div>
+        <div class="arrow">&#10140;</div>
+        <div class="col">
+          <div class="h">Outputs</div>
+          <div class="box out">Cloud-free GeoTIFF<br><small>same grid, CRS and dtype</small></div>
+          <div class="box out">Trust map GeoTIFF<br><small>observed / reconstructed / extrapolated</small></div>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>249,734</b><span>curated tiles</span></div>
+        <div><b>7.2 TB</b><span>LISS-IV archive</span></div>
+        <div><b>3,008</b><span>exact-truth test tiles</span></div>
+        <div><b>34.95 dB</b><span>PSNR · 0.918 SSIM</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" hidden></div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="assets/data.js"></script>
+<script src="app.js"></script>
+<script>if (/[?&]rec=1/.test(location.search)) { var s = document.createElement("script"); s.src = "rec.js"; document.body.appendChild(s); }</script>
+</body>
+</html>

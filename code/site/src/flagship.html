@@ -1,0 +1,34 @@
+<div class="flag" id="flagship">
+  <div>
+    <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>Flagship model</span>
+    <h3>Akash-LISS4-CR release cascade</h3>
+    <p class="sub">FusionNet R44 with DehazeNet2 · radar- and terrain-guided · 117.4M parameters</p>
+    <div class="big"><b>34.95 dB</b><span>PSNR on all 3,008 exact-ground-truth benchmark tiles</span></div>
+    <span class="delta">+1.87 dB over the floor [+1.46, +2.29]: the only method above it</span>
+    <div class="metrics">
+      <div><span>Thin cloud</span><b>38.14</b></div>
+      <div><span>Ordinary cloud</span><b>35.80</b></div>
+      <div><span>Opaque cloud</span><b>30.89</b></div>
+      <div><span>Unseen places</span><b>34.44</b></div>
+      <div><span>cPSNR, in cloud</span><b>32.32</b></div>
+      <div><span>SSIM</span><b>0.918</b></div>
+      <div><span>SAM</span><b>4.04°</b></div>
+      <div><span>Detail kept</span><b>0.85</b></div>
+    </div>
+    <p class="note2">Every other method, including our own backbone fine-tuned alone, stays below the 33.07 dB floor. The release falls below it only under fully opaque cloud (30.89 vs 33.02 dB), where the trust map marks each filled pixel.</p>
+    <div class="actions">
+      <a class="pill solid" href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/tree/main/release" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download weights</a>
+      <a class="pill" href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models" target="_blank" rel="noopener">Model card</a>
+      <a class="pill" href="#run">Run it</a>
+    </div>
+  </div>
+  <figure>
+    <div class="strip">
+      <figure><img src="tiles/1621_cloudy.jpg" width="512" height="512" alt="Benchmark tile 1621 under ordinary cloud" loading="lazy"><figcaption>Cloudy input</figcaption></figure>
+      <figure><img src="tiles/1621_ours.jpg" width="512" height="512" alt="The release cascade's reconstruction of tile 1621" loading="lazy"><figcaption>Release output</figcaption></figure>
+      <figure><img src="tiles/1621_target.jpg" width="512" height="512" alt="The exact target of tile 1621" loading="lazy"><figcaption>Exact target</figcaption></figure>
+    </div>
+    <p class="stripcap">Benchmark tile 1621, ordinary cloud: 43.04 dB, +12.71 over the floor. One of the twelve tiles picked to show the method at its best.</p>
+    <div class="arch"><img src="assets/fig_model.jpg" width="2200" height="933" alt="The released cascade on one tile and the inside of FusionNet stage 1" loading="lazy"></div>
+  </figure>
+</div>

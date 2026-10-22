@@ -1,0 +1,140 @@
+{
+ "fps": 30,
+ "frames": 8885,
+ "seconds": 296.1666666666667,
+ "marks_ms": {
+  "title": 0,
+  "problem": 7033.333333333314,
+  "search": 17133.333333333427,
+  "inputs": 27633.333333333045,
+  "reveal": 41833.33333333352,
+  "swipe": 51966.66666666759,
+  "zoom": 63766.66666666845,
+  "trust": 85166.66666666573,
+  "dense": 99199.99999999702,
+  "radar": 112966.66666666168,
+  "rebuild": 125166.6666666599,
+  "trust2": 171966.66666667094,
+  "gis": 180600.00000000678,
+  "bench": 195066.66666667766,
+  "headline": 228800.0000000208,
+  "how": 238700.0000000237,
+  "closing": 266066.6666666949,
+  "end": 286133.3333333499,
+  "fin": 296166.6666666774
+ },
+ "captions": [
+  {
+   "start": 7033.333333333314,
+   "end": 17133.333333333427,
+   "text": "Monsoon cloud hides North-East India for months: cloudy LISS-IV scenes get discarded."
+  },
+  {
+   "start": 17133.333333333427,
+   "end": 27633.333333333045,
+   "text": "Search a place: the delivered LISS-IV scene loads at its true map coordinates."
+  },
+  {
+   "start": 27633.333333333045,
+   "end": 41833.33333333352,
+   "text": "Four inputs: LISS-IV optics, Sentinel-1 radar, GLO-30 terrain and one clear archive pass."
+  },
+  {
+   "start": 41833.33333333352,
+   "end": 51966.66666666759,
+   "text": "One click: the cloud is rebuilt from radar, terrain and the archive pass."
+  },
+  {
+   "start": 51966.66666666759,
+   "end": 63766.66666666845,
+   "text": "Swipe to compare: one acquisition, 103 \u00d7 97 km, 27 January 2025."
+  },
+  {
+   "start": 63766.66666666845,
+   "end": 85166.66666666573,
+   "text": "Zoom to 20 m: ridges and valleys run straight through where the cloud was."
+  },
+  {
+   "start": 85166.66666666573,
+   "end": 91066.66666666487,
+   "text": "Every rebuilt pixel is flagged: observed, reconstructed, or extrapolated."
+  },
+  {
+   "start": 91066.66666666487,
+   "end": 99199.99999999702,
+   "text": "Computed from the output: 82.5 % observed, 14.2 % reconstructed, 3.29 % extrapolated."
+  },
+  {
+   "start": 99199.99999999702,
+   "end": 112966.66666666168,
+   "text": "Near-total cover: 97 % of this scene is cloud. The optics carry nothing."
+  },
+  {
+   "start": 112966.66666666168,
+   "end": 125166.6666666599,
+   "text": "Sentinel-1 radar sees through the deck: the river channels are there."
+  },
+  {
+   "start": 125166.6666666599,
+   "end": 147866.66666666392,
+   "text": "Radar, terrain and the archive pass bring rivers, sandbars and fields back."
+  },
+  {
+   "start": 147866.66666666392,
+   "end": 171966.66666667094,
+   "text": "Channels and sandbars come back more than 128 px from any clear ground."
+  },
+  {
+   "start": 171966.66666667094,
+   "end": 180600.00000000678,
+   "text": "And the platform says so: every pixel here is flagged as extrapolated."
+  },
+  {
+   "start": 180600.00000000678,
+   "end": 195066.66666667766,
+   "text": "GIS-ready: a GeoTIFF on the scene's own grid and CRS, plus its trust map."
+  },
+  {
+   "start": 195066.66666667766,
+   "end": 207433.33333334792,
+   "text": "Scored against exact truth: real cloud laid over clear LISS-IV of the same ground."
+  },
+  {
+   "start": 207433.33333334792,
+   "end": 228800.0000000208,
+   "text": "The gate rebuilds only the cloud; every untouched pixel stays bit-exact."
+  },
+  {
+   "start": 228800.0000000208,
+   "end": 238700.0000000237,
+   "text": "34.95 dB PSNR / 0.918 SSIM on 3,008 exact-truth tiles: the only method above the 33.07 dB floor."
+  },
+  {
+   "start": 238700.0000000237,
+   "end": 245433.33333335898,
+   "text": "249,734 curated tiles from a 7.2 TB archive: three stages and a trust map."
+  },
+  {
+   "start": 245433.33333335898,
+   "end": 252433.33333336102,
+   "text": "Stage 1 fuses optics, radar and terrain; the identity gate leaves clear pixels alone."
+  },
+  {
+   "start": 252433.33333336102,
+   "end": 259333.33333336303,
+   "text": "Stage 2 removes haze by inverting the scattering model; stage 3 levels the fill."
+  },
+  {
+   "start": 259333.33333336303,
+   "end": 266066.6666666949,
+   "text": "Out come a cloud-free GeoTIFF and a trust map, on the scene's own grid."
+  },
+  {
+   "start": 266066.6666666949,
+   "end": 286133.3333333499,
+   "text": "Search a place, remove the cloud, and see which pixels to trust."
+  }
+ ],
+ "page_errors": [],
+ "blocked_requests": []
+}

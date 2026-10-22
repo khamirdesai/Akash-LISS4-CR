@@ -1,0 +1,80 @@
+{
+ "curated_pairs": 270,
+ "curated_pair_names": 285,
+ "curated_tiles": 244473,
+ "locations": 53,
+ "clear_targets": 97,
+ "split_tiles": {
+  "train": 166319,
+  "val": 62799,
+  "test": 15355
+ },
+ "split_pairs": {
+  "train": 238,
+  "val": 35,
+  "test": 12
+ },
+ "test_pairs_total": 47,
+ "test_pairs_unseen_location": 9,
+ "tier_tiles": {
+  "PLATINUM": 107193,
+  "GOLD": 73819,
+  "SILVER": 63461
+ },
+ "raw_acquisitions": 581,
+ "raw_locations": 66,
+ "years": [
+  2012,
+  2026
+ ],
+ "months": [
+  55,
+  42,
+  31,
+  41,
+  41,
+  53,
+  74,
+  47,
+  48,
+  47,
+  66,
+  36
+ ],
+ "revisit_gap_days": {
+  "n": 242,
+  "median": 234.0,
+  "p25": 138.75,
+  "p75": 489.0,
+  "within_90d": 0.1115702479338843
+ },
+ "sensor": {
+  "gsd_m": 5.8,
+  "grid_m": 5.0,
+  "lat": [
+   21.7,
+   28.97
+  ],
+  "lon": [
+   90.94,
+   95.85
+  ]
+ },
+ "split_tier_tiles": {
+  "train": [
+   56427,
+   56620,
+   53272
+  ],
+  "val": [
+   37459,
+   15151,
+   10189
+  ],
+  "test": [
+   2560,
+   448,
+   0
+  ]
+ }
+}

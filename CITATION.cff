@@ -1,0 +1,93 @@
+cff-version: 1.2.0
+message: "If you use the Akash-LISS4-CR data, models or benchmark, please cite both the dataset and the paper (accepted at ICVGIP 2026, to appear in the ACM proceedings)."
+title: "Akash-LISS4-CR: A Multimodal Benchmark and Reconstruction Cascade for Cloud Removal in High-Resolution LISS-IV Imagery"
+authors:
+  - family-names: Desai
+    given-names: Khamir
+    affiliation: Sarvajanik College of Engineering and Technology
+  - family-names: Rathod
+    given-names: Daksh
+    affiliation: Dhirubhai Ambani University
+  - family-names: Tejot
+    given-names: Harshil
+    affiliation: Dhirubhai Ambani University
+  - family-names: Chouhan
+    given-names: Avinash
+    affiliation: North Eastern Space Applications Centre
+  - family-names: Lyngdoh
+    given-names: Rosly B
+    affiliation: North Eastern Space Applications Centre
+  - family-names: Kumar
+    given-names: Pankaj
+    affiliation: Dhirubhai Ambani University
+  - family-names: Mehta
+    given-names: Mayuri
+    affiliation: Sarvajanik College of Engineering and Technology
+license: MIT
+repository-code: "https://github.com/khamirdesai/Akash-LISS4-CR"
+url: "https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR"
+repository-artifact: "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR"
+identifiers:
+  - type: doi
+    value: 10.57967/hf/11073
+    description: "The Akash-LISS4-CR dataset on Hugging Face"
+keywords:
+  - cloud removal
+  - LISS-IV
+  - Resourcesat
+  - remote sensing
+  - SAR-optical fusion
+  - benchmark dataset
+  - multimodal
+  - Sentinel-1
+  - pretraining
+preferred-citation:
+  type: conference-paper
+  title: "Akash-LISS4-CR: A Multimodal Benchmark and Reconstruction Cascade for Cloud Removal in High-Resolution LISS-IV Imagery"
+  authors:
+    - family-names: Desai
+      given-names: Khamir
+    - family-names: Rathod
+      given-names: Daksh
+    - family-names: Tejot
+      given-names: Harshil
+    - family-names: Chouhan
+      given-names: Avinash
+    - family-names: Lyngdoh
+      given-names: Rosly B
+    - family-names: Kumar
+      given-names: Pankaj
+    - family-names: Mehta
+      given-names: Mayuri
+  collection-title: "Proceedings of the 17th Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP 2026)"
+  publisher:
+    name: ACM
+  conference:
+    name: "ICVGIP 2026"
+    city: Kolkata
+    country: IN
+  year: 2026
+  notes: "Accepted, to appear"
+references:
+  - type: data
+    title: "Akash-LISS4-CR: A Multimodal LISS-IV Cloud-Removal Dataset and Benchmark"
+    authors:
+    - family-names: Desai
+      given-names: Khamir
+    - family-names: Rathod
+      given-names: Daksh
+    - family-names: Tejot
+      given-names: Harshil
+    - family-names: Chouhan
+      given-names: Avinash
+    - family-names: Lyngdoh
+      given-names: Rosly B
+    - family-names: Kumar
+      given-names: Pankaj
+    publisher:
+      name: Hugging Face
+    year: 2026
+    doi: 10.57967/hf/11073
+    version: "1.0"
+    date-released: 2026-10-19
+    url: "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR"

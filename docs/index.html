@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash-LISS4-CR</title>
+<meta name="description" content="A multimodal benchmark and reconstruction cascade for cloud removal in high-resolution LISS-IV imagery. ICVGIP 2026.">
+<meta property="og:title" content="Akash-LISS4-CR">
+<meta property="og:description" content="Real cloud, real LISS-IV, exact ground truth: a cloud-removal benchmark over North-East India, with every model and the 4.9 TB archive.">
+<meta property="og:image" content="https://khamirdesai-akash-liss4-cr.static.hf.space/assets/hero_poster.jpg">
+<meta property="og:url" content="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR">
+<link rel="preload" as="image" href="assets/hero_poster.webp" fetchpriority="high">
+<link rel="preload" href="fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/IBMPlexMono-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/IBMPlexMono-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/IBMPlexMono-normal-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/IBMPlexMono-normal-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-italic-400-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-italic-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-italic-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Newsreader-italic-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Newsreader-italic-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --paper: #f6f5f1; --paper-2: #efede6; --card: #ffffff;
+  --ink: #15171c; --ink-2: #444952; --ink-3: #646a73; --rule: #e3e0d8; --rule-2: #cdc9bf;
+  --accent: #a3233a; --accent-soft: #f4e4e5; --base: #8d95a3; --floor: #a8740c;
+  --code-bg: #15171b; --code-ink: #e7e4dc; --code-dim: #8b8f98; --code-k: #c9a6ff; --code-s: #f2b880;
+  --shadow: 0 1px 2px rgba(20, 20, 30, .05), 0 8px 28px rgba(20, 20, 30, .06);
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1013; --paper-2: #15171b; --card: #181a1f;
+    --ink: #edebe5; --ink-2: #b9bbc1; --ink-3: #8a8e97; --rule: #25282e; --rule-2: #363a42;
+    --accent: #e5596f; --accent-soft: #2b161b; --base: #6f7786; --floor: #dca43c;
+    --code-bg: #0a0b0d; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 28px rgba(0, 0, 0, .35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1013; --paper-2: #15171b; --card: #181a1f;
+  --ink: #edebe5; --ink-2: #b9bbc1; --ink-3: #8a8e97; --rule: #25282e; --rule-2: #363a42;
+  --accent: #e5596f; --accent-soft: #2b161b; --base: #6f7786; --floor: #dca43c;
+  --code-bg: #0a0b0d; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 28px rgba(0, 0, 0, .35); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink-2); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, video, svg { display: block; max-width: 100%; }
+a { color: var(--ink); text-decoration-line: underline; text-decoration-color: var(--rule-2); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color .15s; }
+a:hover { text-decoration-color: var(--accent); }
+b, strong { color: var(--ink); font-weight: 600; }
+p code, li code { overflow-wrap: anywhere; }
+code { font: 400 .86em var(--mono); background: var(--paper-2); border: 1px solid var(--rule); border-radius: 5px; padding: .08em .36em; color: var(--ink); }
+h1, h2, h3 { color: var(--ink); margin: 0; font-weight: 500; }
+h2 { font: 500 clamp(30px, 3.6vw, 44px)/1.12 var(--serif); letter-spacing: -.012em; }
+h3 { font: 600 18px/1.35 var(--sans); }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+.prose { max-width: 700px; }
+.lead { font: 400 21px/1.55 var(--serif); color: var(--ink-2); max-width: 700px; margin-top: 16px; }
+.small { font-size: 14.5px; color: var(--ink-3); }
+
+/* header */
+.bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.bar.scrolled { border-bottom-color: var(--rule); }
+.bar .wrap { display: flex; align-items: center; gap: 28px; height: 54px; }
+.mark { font: 600 19px/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+.mark small { font: 500 12.5px var(--sans); color: var(--ink-3); margin-left: 8px; letter-spacing: 0; }
+.nav { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; flex: 1; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { font-size: 14px; color: var(--ink-3); text-decoration: none; white-space: nowrap; padding: 4px 0; border-bottom: 1.5px solid transparent; }
+.nav a:hover { color: var(--ink); }
+.nav a.on { color: var(--ink); border-bottom-color: var(--ink); }
+.barend { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.pill { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule-2); color: var(--ink); background: var(--card); font: 500 14px var(--sans); text-decoration: none; white-space: nowrap; transition: border-color .15s, background .15s; }
+.pill:hover { border-color: var(--ink-3); }
+.pill.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pill.solid:hover { opacity: .9; }
+.pill svg { width: 15px; height: 15px; flex: none; }
+.tbtn { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+
+/* hero */
+.hero { padding: 64px 0 24px; text-align: center; }
+.venue { font: 500 14px var(--sans); color: var(--accent); margin-bottom: 18px; }
+.hero h1 { font: 500 clamp(46px, 7vw, 84px)/1 var(--serif); letter-spacing: -.025em; }
+.subtitle { font: 400 clamp(20px, 2.2vw, 25px)/1.4 var(--serif); color: var(--ink-2); max-width: 760px; margin: 18px auto 0; }
+.authors { margin: 26px auto 0; max-width: 820px; font-size: 16px; color: var(--ink); line-height: 1.7; }
+.authors sup { color: var(--ink-3); font-size: 11px; margin-left: 1px; }
+.aff { margin: 4px auto 0; max-width: 860px; font-size: 14px; color: var(--ink-3); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+
+.film { margin: 44px auto 0; max-width: 1100px; text-align: left; }
+.film .frame { position: relative; border-radius: 14px; overflow: hidden; background: #d9dce0; aspect-ratio: 16 / 9; box-shadow: var(--shadow); }
+.film video, .film .frame > img { width: 100%; height: 100%; object-fit: cover; }
+.filmbar { display: flex; align-items: flex-start; gap: 18px; padding: 16px 2px 0; }
+.filmbar .cap { flex: 1; min-height: 52px; }
+.filmbar .cap b { display: block; font: 500 16px/1.4 var(--sans); }
+.filmbar .cap span { font-size: 14.5px; color: var(--ink-3); }
+.segs { display: flex; gap: 6px; padding-top: 7px; }
+.segs button { width: 34px; height: 4px; border-radius: 2px; border: 0; padding: 0; background: var(--rule-2); cursor: pointer; position: relative; overflow: hidden; }
+.segs button i { position: absolute; inset: 0; width: 0; background: var(--ink); }
+.play { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+
+/* sections */
+/* hero, two columns: the claim and its actions beside the film */
+.hero2 { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 44px; align-items: center; text-align: left; padding: 36px 0 0; }
+.hero2 .venue { margin-bottom: 14px; }
+.hero2 .venue a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.hero2 h1 { font-size: clamp(40px, 4vw, 58px); white-space: nowrap; }
+.hero2 .subtitle { margin: 14px 0 0; max-width: 34ch; font: 400 clamp(19px, 1.7vw, 23px)/1.4 var(--serif); color: var(--ink-2); }
+.lede { margin: 18px 0 0; max-width: 46ch; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--rule-2); background: var(--card);
+  color: var(--ink); font: 600 15px var(--sans); text-decoration: none; transition: transform .15s, border-color .15s, background .15s; }
+.btn:hover { border-color: var(--ink-3); transform: translateY(-1px); }
+.btn svg { width: 16px; height: 16px; }
+.btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.quick { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 20px 0 0; font-size: 14.5px; }
+.quick a { color: var(--ink-2); }
+.hero2 .film { margin: 0; max-width: none; }
+.byline { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); text-align: center; }
+.byline .authors { margin: 0 auto; max-width: none; font-size: 15px; }
+.byline .aff { font-size: 13.5px; }
+.byline + .brief { margin-top: 36px; }
+
+section { padding: 96px 0 0; }
+section[id] { content-visibility: auto; contain-intrinsic-size: auto 1200px; }   /* off-screen sections skip layout until near view */
+html.cv-off section[id] { content-visibility: visible; }   /* exact positions for in-page jumps */
+.sechead { max-width: 760px; margin-bottom: 40px; }
+.sechead .kicker { font: 500 14px var(--sans); color: var(--ink-3); margin-bottom: 12px; display: block; }
+hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+.brief { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 72px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.brief > div { padding: 30px 28px 30px 0; }
+.brief > div + div { padding-left: 28px; border-left: 1px solid var(--rule); }
+.brief b { display: block; font: 500 44px/1 var(--serif); letter-spacing: -.02em; margin-bottom: 12px; }
+.brief p { margin: 0; font-size: 16px; }
+
+figure { margin: 0; }
+.fig { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.fig img { width: 100%; height: auto; }
+.figpad img { padding: 14px; }
+figcaption, .cap2 { font-size: 15px; color: var(--ink-3); margin-top: 12px; max-width: 760px; line-height: 1.6; }
+figcaption b, .cap2 b { color: var(--ink-2); font-weight: 600; }
+
+/* anatomy of a tile */
+.anat { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: start; }
+.eqfig { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 26px; }
+.eqrow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 12px; }
+.eqrow figure img { border-radius: 8px; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.eqrow figure figcaption { margin-top: 8px; font-size: 13.5px; text-align: center; color: var(--ink-2); }
+.op { font: 400 26px var(--serif); color: var(--ink-3); padding-bottom: 26px; }
+.eqline { font: 400 italic 20px var(--serif); color: var(--ink); text-align: center; margin: 22px 0 4px; }
+.eqline span { font-style: normal; font-family: var(--sans); font-size: 14px; color: var(--ink-3); display: block; margin-top: 4px; }
+.aux { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 12px; margin-top: 22px; padding-top: 20px; border-top: 1px dashed var(--rule-2); align-items: center; }
+.aux img { border-radius: 8px; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.aux figcaption { margin-top: 6px; font-size: 13.5px; text-align: center; color: var(--ink-2); }
+.aux p { margin: 0; font-size: 14.5px; color: var(--ink-3); }
+.spec { margin: 0; display: grid; grid-template-columns: 150px 1fr; border-top: 1px solid var(--rule); }
+.spec dt, .spec dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+.spec dt { color: var(--ink-3); }
+.spec dd { color: var(--ink); }
+
+/* rules */
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; counter-reset: r; }
+.rules > div { padding: 26px 0 22px; border-top: 1px solid var(--rule); position: relative; padding-left: 52px; }
+.rules > div::before { counter-increment: r; content: counter(r); position: absolute; left: 0; top: 20px; font: 500 34px/1 var(--serif); color: var(--accent); }
+.rules h3 { margin-bottom: 8px; }
+.rules p { margin: 0; font-size: 16px; }
+
+/* chart */
+.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 24px 18px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: var(--paper-2); border: 1px solid var(--rule); }
+.seg button { border: 0; background: transparent; color: var(--ink-2); font: 500 14px var(--sans); padding: 7px 13px; border-radius: 7px; cursor: pointer; }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.ctlrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 8px; }
+.ctlrow .sp { flex: 1; }
+.legend { display: flex; gap: 16px; font-size: 14px; color: var(--ink-3); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.svgbox { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+.panel { min-width: 0; }
+.svgbox svg { width: 100%; height: auto; font-family: var(--sans); }
+.note { font-size: 14.5px; color: var(--ink-3); margin: 6px 0 0; }
+.tip { position: fixed; z-index: 30; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 13.5px; padding: 8px 11px; border-radius: 8px; max-width: 260px; line-height: 1.45; }
+.tip b { color: var(--paper); }
+
+details.more { margin-top: 16px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+details.more > summary { cursor: pointer; padding: 14px 0; font: 500 15.5px var(--sans); color: var(--ink); list-style: none; display: flex; align-items: center; gap: 10px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; font: 400 20px/1 var(--sans); color: var(--ink-3); width: 14px; }
+details.more[open] > summary::before { content: "−"; }
+details.more > div, details.more > p { padding-bottom: 18px; }
+
+.tbl { overflow-x: auto; }
+.tbl.soft td:last-child { white-space: normal; }
+.tbl.soft td:last-child a { white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font: 500 13.5px var(--sans); color: var(--ink-3); padding: 10px 12px; border-bottom: 1px solid var(--rule-2); white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); color: var(--ink); white-space: nowrap; vertical-align: top; }
+td.w { white-space: normal; color: var(--ink-2); min-width: 240px; }
+.n { text-align: right; }
+tr.ours td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
+tr.best td { font-weight: 600; }
+tr.floor td { color: var(--floor); }
+td.above { color: var(--ink); }
+td.below { color: var(--ink-3); }
+
+/* compare viewer */
+.viewer { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.ba { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; cursor: ew-resize; user-select: none; touch-action: pan-y; background: var(--paper-2); }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ba .top { clip-path: inset(0 0 0 50%); }
+.ba .line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); pointer-events: none; }
+.ba .knob { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 999px; background: #fff; color: #15171c; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); pointer-events: none; }
+.ba .tag { position: absolute; bottom: 12px; font: 500 12.5px var(--sans); color: #fff; background: rgba(15, 16, 19, .62); padding: 4px 9px; border-radius: 6px; pointer-events: none; }
+.ba .tag.l { left: 12px; } .ba .tag.r { right: 12px; }
+.side h3 { font: 500 24px/1.25 var(--serif); margin: 4px 0 6px; }
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 16px 0; }
+.thumbs button { padding: 0; border: 2px solid transparent; border-radius: 7px; overflow: hidden; cursor: pointer; background: none; aspect-ratio: 1; }
+.thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs button[aria-pressed="true"] { border-color: var(--ink); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14.5px; margin: 14px 0; }
+.kv span { color: var(--ink-3); }
+.kv b { font-weight: 500; text-align: right; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 22px 18px; display: flex; flex-direction: column; }
+.card .k { font-size: 13.5px; color: var(--ink-3); }
+.card h3 { margin: 6px 0 10px; }
+.card .score { font: 500 40px/1 var(--serif); color: var(--ink); letter-spacing: -.02em; }
+.card .score small { font: 400 16px var(--sans); color: var(--ink-3); margin-left: 4px; }
+.card p { font-size: 15px; margin: 12px 0 14px; flex: 1; }
+.card a.go { font: 500 14.5px var(--sans); text-decoration: none; color: var(--ink); }
+.card a.go::after { content: " →"; color: var(--ink-3); }
+.card.hi { border-color: var(--ink); }
+
+.code { position: relative; background: var(--code-bg); color: var(--code-ink); border-radius: 12px; }
+.code pre { margin: 0; padding: 20px 84px 20px 22px; overflow-x: auto; font: 400 13.5px/1.7 var(--mono); }
+.code .k { color: var(--code-k); } .code .s { color: var(--code-s); } .code .c { color: var(--code-dim); }
+.copy { position: absolute; top: 10px; right: 10px; border: 1px solid #3a3d44; background: #1f2126; color: #c9c6be; font: 500 12.5px var(--sans); padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+.copy:hover { color: #fff; }
+
+/* tiers */
+.tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tcard { display: flex; flex-direction: column; align-items: flex-start; text-align: left; font: inherit; color: var(--ink-2); cursor: pointer;
+  background: transparent; border: 1px solid var(--rule); border-radius: 14px; padding: 20px 20px 18px; transition: border-color .15s, background .15s, box-shadow .15s; }
+.tcard:hover { border-color: var(--rule-2); }
+.tcard[aria-pressed="true"] { background: var(--card); border-color: var(--ink); box-shadow: var(--shadow); }
+.tname { font: 500 24px/1.2 var(--serif); color: var(--ink); }
+.tcfg { font: 400 13px var(--mono); color: var(--ink-3); margin-top: 4px; }
+.tcount { font: 500 30px/1.05 var(--serif); color: var(--ink); margin-top: 22px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.tunit { font-size: 14px; color: var(--ink-3); }
+.tspec { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 7px 12px; width: 100%; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13.5px; line-height: 1.35; }
+.tspec span { color: var(--ink-3); white-space: nowrap; }
+.tspec b { color: var(--ink); font: 600 13.5px/1.35 var(--sans); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tunit { margin-bottom: 18px; }
+.tpanel { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px 40px; align-items: start;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 24px 26px; }
+.twhat { font: 400 18px/1.55 var(--serif); color: var(--ink); margin: 0 0 12px; }
+.tin { margin: 0 0 14px; padding: 0; list-style: none; font-size: 15px; }
+.tin li { padding: 5px 0 5px 22px; position: relative; border-top: 1px solid var(--rule); }
+.tin li:first-child { border-top: 0; }
+.tin li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.tcite { margin: 0; font-size: 14px; color: var(--ink-3); overflow-wrap: anywhere; }
+.tpr .small { margin: 10px 0 0; }
+.tpanel .code pre { font-size: 13px; padding: 16px 72px 16px 18px; }
+.tpanel .code .copy { top: 8px; right: 8px; }
+
+/* release */
+.rel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--rule); }
+.rel > div { padding: 24px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.rel h3 { margin-bottom: 12px; }
+.rel p { font-size: 15.5px; margin-bottom: 10px; }
+.vt { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+.vt th { text-align: left; font-weight: 500; color: var(--ink-3); border-bottom: 1px solid var(--rule); padding: 6px 10px 6px 0; }
+.vt td { padding: 8px 10px 8px 0; color: var(--ink); overflow-wrap: anywhere; }
+.doclist { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.doclist li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--rule); }
+.doclist li:first-child { border-top: 0; }
+.doclist span { color: var(--ink-3); }
+.abs p:first-child { font: 400 19px/1.65 var(--serif); color: var(--ink); text-align: justify; hyphens: auto; }
+
+.getcode { margin-bottom: 16px; }
+.links.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.flagline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 28px; padding: 18px 22px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--rule); text-decoration: none; color: var(--ink-2); box-shadow: var(--shadow); }
+.flagline:hover { border-color: var(--ink-3); }
+.flagline .badge { font: 600 12px var(--sans); letter-spacing: .03em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 3px 10px; border-radius: 999px; }
+.flagline b { font: 600 17px var(--sans); color: var(--ink); }
+.flagline span:last-child { font-size: 14.5px; }
+.dhero .cta { margin-top: 22px; }
+.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.links a { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; transition: border-color .15s; }
+.links a:hover { border-color: var(--ink-3); }
+.links a b { display: block; font-size: 15.5px; }
+.links a span { display: block; font-size: 13.5px; color: var(--ink-3); margin-top: 4px; overflow-wrap: anywhere; }
+ul.plain { margin: 0; padding-left: 18px; }
+ul.plain li { margin-bottom: 6px; }
+
+footer { margin-top: 110px; border-top: 1px solid var(--rule); padding: 28px 0 40px; font-size: 14px; color: var(--ink-3); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* data portal extras */
+.dhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 52px; align-items: center; padding: 36px 0 0; }
+.dhero h1 { font: 500 clamp(40px, 4.4vw, 58px)/1.04 var(--serif); letter-spacing: -.022em; white-space: nowrap; }
+.dhero .subtitle { margin: 18px 0 0; text-align: left; }
+.dhero .actions { justify-content: flex-start; }
+.dhero .film { margin: 0; }
+.dhero .film .frame { aspect-ratio: 1316 / 824; background: var(--paper-2); }
+.facts { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 56px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.facts div { padding: 20px 16px 18px 0; }
+.facts div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+.facts b { display: block; font: 500 28px/1.1 var(--serif); letter-spacing: -.01em; }
+.facts span { font-size: 13.5px; color: var(--ink-3); }
+.layers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.layers figure img, .layers .none { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--paper-2); }
+.layers .none { display: grid; place-items: center; font-size: 13px; color: var(--ink-3); text-align: center; padding: 10px; }
+.layers figcaption { margin-top: 8px; font-size: 13.5px; }
+.layers figcaption b { display: block; color: var(--ink); font-weight: 500; }
+.tmeta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14.5px; }
+.tmeta span { color: var(--ink-3); margin-right: 6px; }
+.dots { display: flex; gap: 4px; flex-wrap: wrap; }
+.dots button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink-2); font: 500 13px var(--sans); cursor: pointer; }
+.dots button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tall { max-height: 560px; overflow: auto; border: 1px solid var(--rule); border-radius: 12px; }
+.tall thead th { position: sticky; top: 0; background: var(--card); z-index: 1; }
+.tall table { background: var(--card); }
+.fam { font-size: 12.5px; color: var(--ink-3); }
+.dup { font-size: 12px; color: var(--ink-3); }
+th.sort { cursor: pointer; }
+th.sort:hover { color: var(--ink); }
+input[type="search"] { height: 36px; border-radius: 9px; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink); padding: 0 12px; font: 400 14.5px var(--sans); min-width: 240px; }
+.chk { font-size: 14.5px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; }
+.checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+.checks > div { padding: 18px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 26px 1fr; gap: 12px; }
+.checks .ok { width: 22px; height: 22px; border-radius: 999px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 13px; margin-top: 2px; }
+.checks .ok.wait { background: var(--rule-2); color: var(--ink-2); }
+.checks h3 { font-size: 16px; margin-bottom: 4px; }
+.checks p { margin: 0; font-size: 15px; }
+.faq details { border-top: 1px solid var(--rule); }
+.faq details:last-child { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; padding: 16px 0; font: 500 17px var(--sans); color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--ink-3); font-weight: 400; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { max-width: 760px; font-size: 16px; }
+
+@media (max-width: 980px) {
+  .hero2 { grid-template-columns: minmax(0, 1fr); }
+  .hero2 .subtitle, .lede { max-width: none; }
+  .anat, .viewer, .dhero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tpanel { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(3, 1fr); }
+  .facts div:nth-child(4) { border-left: 0; padding-left: 0; }
+  .facts div:nth-child(n+4) { border-top: 1px solid var(--rule); }
+  .layers { grid-template-columns: repeat(3, 1fr); }
+  .links, .links.three { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .nav { display: none; }
+  .mark small { display: none; }
+  .hero { padding-top: 40px; }
+  .hero2 { padding-top: 24px; gap: 22px; }
+  .cta .btn { flex: 1 1 auto; justify-content: center; }
+  .byline { text-align: left; }
+  .filmbar { flex-wrap: wrap; }
+  .filmbar .cap { flex: 1 1 100%; order: 2; }
+  .segs { flex: 1; }
+  section { padding-top: 72px; }
+  .brief, .cards, .rules, .two, .checks, .links, .links.three, .rel { grid-template-columns: minmax(0, 1fr); }
+  .doclist li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .abs p:first-child { font-size: 17.5px; text-align: left; }
+  .vt { font-size: 13px; }
+  .vt { display: block; overflow-x: auto; }
+  .vt th, .vt td { padding-right: 6px; }
+  .brief > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .eqfig { padding: 16px; }
+  .eqrow { gap: 6px; }
+  .op { font-size: 20px; }
+  .aux { grid-template-columns: 1fr 1fr; }
+  .aux p { grid-column: 1 / -1; }
+  .spec { grid-template-columns: 120px 1fr; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(n) { border-left: 0; padding-left: 0; }
+  .facts div:nth-child(odd) { padding-right: 12px; }
+  .facts div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--rule); }
+  .facts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .layers { grid-template-columns: 1fr 1fr; }
+  .tiers { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .tbl.stack { overflow: visible; }
+  .tbl.stack thead { display: none; }
+  .tbl.stack tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .tbl.stack td { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 3px 0; border: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+  .tbl.stack td::before { content: attr(data-label); color: var(--ink-3); font-size: 13px; }
+  .tbl.stack td:first-child { font-weight: 600; }
+  .tbl.soft.stack tr { padding-left: 12px; }
+  .tbl.stack tr.ours { box-shadow: inset 2px 0 0 var(--accent); padding-left: 12px; }
+  .tbl.stack tr.ours td:first-child { box-shadow: none; }
+  .tcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 16px 18px; }
+  .tname, .tcfg { grid-column: 1; }
+  .tcount { grid-column: 2; grid-row: 1; margin-top: 0; font-size: 24px; text-align: right; justify-self: end; }
+  .tunit { grid-column: 2; grid-row: 2; text-align: right; justify-self: end; }
+  .tspec { grid-column: 1 / -1; margin-top: 12px; padding-top: 12px; }
+  .tunit { margin-bottom: 0; }
+  .tpanel .code pre { font-size: 12px; }
+  .tpanel { padding: 18px 16px; }
+  .lead { font-size: 19px; }
+  .barend .pill span { display: none; }
+  input[type="search"] { min-width: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* flagship model */
+.flag { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; align-items: center; background: var(--ink); color: var(--paper); border-radius: 18px; padding: 40px 44px; box-shadow: var(--shadow); }
+.flag * { color: inherit; }
+.flag .badge { display: inline-flex; align-items: center; gap: 8px; font: 500 13px var(--sans); letter-spacing: .02em; padding: 5px 12px; border-radius: 999px; background: var(--accent); color: #fff; }
+.flag .badge svg { width: 13px; height: 13px; }
+.flag h3 { font: 500 clamp(28px, 3vw, 38px)/1.1 var(--serif); margin: 16px 0 8px; letter-spacing: -.01em; }
+.flag .sub { font-size: 15px; opacity: .72; margin: 0; }
+.flag .big { display: flex; align-items: baseline; gap: 14px; margin: 26px 0 6px; flex-wrap: wrap; }
+.flag .big b { font: 500 clamp(56px, 6vw, 76px)/1 var(--serif); letter-spacing: -.03em; color: var(--paper); }
+.flag .big span { font-size: 15px; opacity: .75; max-width: 220px; line-height: 1.4; }
+.flag .delta { display: inline-block; font: 500 14.5px var(--sans); padding: 4px 10px; border-radius: 8px; background: color-mix(in srgb, var(--paper) 12%, transparent); margin-bottom: 22px; }
+.flag .metrics { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+.flag .metrics div { padding: 12px 10px 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+.flag .metrics span { display: block; font-size: 12.5px; opacity: .65; }
+.flag .metrics b { font: 500 21px/1.3 var(--serif); color: var(--paper); }
+.flag .note2 { font-size: 13.5px; opacity: .7; margin: 14px 0 0; line-height: 1.55; }
+.flag .actions { justify-content: flex-start; margin-top: 24px; }
+.flag .pill { background: transparent; border-color: color-mix(in srgb, var(--paper) 35%, transparent); color: var(--paper); }
+.flag .pill.solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.flag .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.flag .strip img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.flag .strip figcaption { margin-top: 8px; font-size: 13px; text-align: center; opacity: .8; max-width: none; }
+.flag .stripcap { font-size: 13px; opacity: .65; margin: 14px 0 0; text-align: center; }
+.flag .arch { margin-top: 18px; background: #fff; border-radius: 10px; padding: 8px; }
+.flag .arch img { width: 100%; height: auto; border-radius: 6px; }
+.cards.two { grid-template-columns: repeat(2, 1fr); margin-top: 16px; }
+@media (max-width: 980px) { .flag { grid-template-columns: minmax(0, 1fr); padding: 30px 26px; gap: 30px; } }
+@media (max-width: 720px) { .flag { padding: 24px 18px; } .flag .metrics { grid-template-columns: repeat(2, 1fr); } .cards.two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org/", "@type": "Dataset", "name": "Akash-LISS4-CR", "alternateName": ["Akash-LISS4-CR LISS-IV cloud-removal dataset", "LISS-IV multimodal cloud-removal benchmark"], "description": "The first public paired cloud-removal dataset and benchmark for the Resourcesat-2/2A LISS-IV sensor (three VNIR bands, 5.8 m) over North-East India, 2012-2026. 2,790,692 co-registered 256 px tiles with Sentinel-1 VV/VH radar and Copernicus GLO-30 terrain; a 3,008-tile benchmark with exact same-date ground truth made by transplanting real LISS-IV cloud; a 259-tile real-cloud set; an acquisition-disjoint split; and a 4.9 TB archive of raw scenes, tile shards and every training run. Accepted at ICVGIP 2026 (ACM).", "url": "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR", "sameAs": ["https://doi.org/10.57967/hf/11073", "https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data", "https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR"], "keywords": ["LISS-IV", "Resourcesat", "cloud removal", "remote sensing", "SAR-optical fusion", "Sentinel-1", "multimodal", "benchmark", "earth observation", "India", "pretraining"], "license": "https://www.nrsc.gov.in/nrscnew/termsConditions.php", "isAccessibleForFree": true, "creator": [{"@type": "Person", "name": "Khamir Desai"}, {"@type": "Person", "name": "Daksh Rathod"}, {"@type": "Person", "name": "Harshil Tejot"}, {"@type": "Person", "name": "Avinash Chouhan"}, {"@type": "Person", "name": "Rosly B Lyngdoh"}, {"@type": "Person", "name": "Pankaj Kumar"}], "citation": "Desai, K., Rathod, D., Tejot, H., Chouhan, A., Lyngdoh, R. B., Kumar, P. and Mehta, M. Akash-LISS4-CR: A Multimodal Benchmark and Reconstruction Cascade for Cloud Removal in High-Resolution LISS-IV Imagery. ICVGIP 2026, ACM (to appear).", "spatialCoverage": {"@type": "Place", "name": "North-East India", "geo": {"@type": "GeoShape", "box": "21.7 90.9 29.0 95.9"}}, "temporalCoverage": "2012/2026", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/vnd.apache.parquet", "contentUrl": "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/tree/main/data"}], "includedInDataCatalog": {"@type": "DataCatalog", "name": "Hugging Face", "url": "https://huggingface.co/datasets"}, "identifier": "https://doi.org/10.57967/hf/11073", "version": "1.0", "datePublished": "2026-10-19", "subjectOf": [{"@type": "CreativeWork", "name": "Datasheet", "url": "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/blob/main/DATASHEET.md"}, {"@type": "CreativeWork", "name": "Croissant metadata", "url": "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/blob/main/croissant.json", "encodingFormat": "application/ld+json"}]}</script>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Akash-LISS4-CR</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#abstract">Abstract</a><a href="#who">Who it is for</a><a href="#data">Data</a><a href="#protocol">Protocol</a><a href="#results">Results</a><a href="#compare">Compare</a>
+      <a href="#models">Models</a><a href="#get">Download</a><a href="#cite">Cite</a>
+    </nav>
+    <div class="barend">
+      <a class="pill" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data" target="_blank" rel="noopener" aria-label="Data portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>Data portal</span></a>
+      <button class="tbtn" id="theme" aria-label="Switch between light and dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+<div class="hero hero2">
+  <div class="hcopy">
+    <p class="venue">ICVGIP 2026 &nbsp;·&nbsp; ACM &nbsp;·&nbsp; <a href="https://doi.org/10.57967/hf/11073" target="_blank" rel="noopener">Dataset DOI 10.57967/hf/11073</a></p>
+    <h1>Akash-LISS4-CR</h1>
+    <p class="subtitle">A multimodal benchmark and reconstruction cascade for cloud removal in high-resolution LISS-IV imagery</p>
+    <p class="lede">The first public paired corpus for India's 5.8&nbsp;m LISS-IV sensor: 3,008 test tiles with exact, same-date ground truth, 2.79&nbsp;million training tiles, and Sentinel-1 radar and terrain on every one.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data" target="_blank" rel="noopener">Get the dataset<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#submit">Benchmark your model</a>
+    </div>
+    <p class="quick">
+      <a href="#abstract">Paper · to appear</a>
+      <a href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models" target="_blank" rel="noopener">Models</a>
+      <a href="https://github.com/khamirdesai/Akash-LISS4-CR" target="_blank" rel="noopener">Code</a>
+      <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive" target="_blank" rel="noopener">Archive, 4.9&nbsp;TB</a>
+      <a href="#cite">Cite</a>
+    </p>
+  </div>
+  <figure class="film" id="film" data-start="1.5">
+    <div class="frame">
+      <video id="hv" autoplay muted loop playsinline preload="none" poster="assets/hero_poster.webp" aria-label="Three delivered LISS-IV scenes; the cloud dissolves into our reconstruction">
+        <source data-src="assets/hero.webm" type="video/webm"><source data-src="assets/hero.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="filmbar">
+      <div class="cap" id="hcap" aria-live="polite"><b>Teesta river south-east of Siliguri · 20 Jun 2025 · 97% cloud</b><span>Map mode: the ground comes from the cloud-free 4 Dec 2023 archive pass, fused with Sentinel-1 radar.</span></div>
+      <div class="segs" id="hsegs"></div>
+      <button class="play" id="hplay" aria-label="Pause the video"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg></button>
+    </div>
+  </figure>
+</div>
+
+<div class="byline">
+  <p class="authors">Khamir Desai<sup>1</sup> · Daksh Rathod<sup>2</sup> · Harshil Tejot<sup>2</sup> · Avinash Chouhan<sup>3</sup> · Rosly B Lyngdoh<sup>3</sup> · Pankaj Kumar<sup>2</sup> · Mayuri&nbsp;Mehta<sup>1</sup></p>
+  <p class="aff"><sup>1</sup> Sarvajanik College of Engineering and Technology, Surat &nbsp;·&nbsp; <sup>2</sup> Dhirubhai Ambani University, Gandhinagar &nbsp;·&nbsp; <sup>3</sup> North Eastern Space Applications Centre, Umiam</p>
+</div>
+
+<div class="brief">
+  <div><b>234 days</b><p>is the median wait from a cloudy LISS-IV scene to the next clear pass of the same ground. Only 11% have one within 90 days.</p></div>
+  <div><b>3,008 tiles</b><p>with exact, same-date ground truth, made by transplanting real LISS-IV cloud onto clear tiles of the same ground.</p></div>
+  <div><b>+1.87 dB</b><p>over a floor that reconstructs nothing. Of seven methods on the benchmark, only our released cascade clears it.</p></div>
+</div>
+
+<section id="abstract">
+  <div class="sechead"><h2>Abstract</h2></div>
+  <div class="prose abs">
+    <p>High-resolution optical Earth observation over the tropics is limited by cloud, yet cloud removal for the Indian LISS-IV sensor (three VNIR bands, 5.8&nbsp;m) has had no public paired corpus to train or measure on. We introduce Akash-LISS4-CR, a benchmark of real LISS-IV imagery built by same-location temporal pairing, co-located with Sentinel-1 radar and a DEM, and supervised with pixel-exact ground truth by cloud transplantation, which yields exact targets without first solving the ~600&nbsp;px cross-date misregistration. Its 3,008 test tiles share no acquisition with training, and every score is read against a floor that paints the tile’s own mean colour and reconstructs nothing. Sentinel-2 models do not transfer: zero-shot or fine-tuned at an equal budget, none of four published methods, re-implemented under one protocol, reaches this floor. Our multimodal cascade, whose gate returns clear pixels bit-exact and whose dehazer inverts a Beer-Lambert model in closed form, reaches 34.95&nbsp;dB against the 33.07&nbsp;dB floor and clears it by 5.1&nbsp;dB through thin cloud, but falls 2.1&nbsp;dB short under opaque cloud, the open problem the benchmark exposes. Two findings outlive the sensor: radar and terrain help only where the optical channel is dark, and the PSNR-optimal checkpoint is the flattest, not the one to release. We release the data, splits, scoring code and model, with a real-cloud subset scored without references.</p>
+    <p class="small">Keywords: cloud removal, LISS-IV, Resourcesat, remote sensing, multimodal fusion, SAR-optical, benchmark dataset, image reconstruction, physical dehazing</p>
+  </div>
+</section>
+
+<section id="who">
+  <div class="sechead"><h2>Who it is for</h2>
+    <p class="lead">The first public paired corpus for the LISS-IV sensor, with radar and terrain on every tile and a fixed benchmark with exact targets.</p></div>
+  <div class="cards">
+    <div class="card"><span class="k">Working with LISS-IV</span><h3>Any LISS-IV project</h3><p>2.79 million co-registered 256 px tiles over North-East India, 2012–2026, each with Sentinel-1 VV/VH and GLO-30 terrain at the same footprint, and every tile traceable to its raw scene. Start from <code>curated</code> or <code>pool</code>.</p><a class="go" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data#get" target="_blank" rel="noopener">Choose a tier</a></div>
+    <div class="card hi"><span class="k">Testing a new architecture</span><h3>A fixed multimodal benchmark</h3><p>3,008 test tiles with exact, same-date ground truth, optical, radar and terrain inputs, an acquisition-disjoint split, a floor that reconstructs nothing and the paper's own scorer. Report your number against the same protocol as every method in Table 2.</p><a class="go" href="#submit">Benchmark your model</a></div>
+    <div class="card"><span class="k">Pretraining at scale</span><h3>2.55M tiles, no test leakage</h3><p>The <code>pool</code> config shares no acquisition with the test pairs, so a model pretrained on it can still be scored fairly on the benchmark. Stream it shard by shard; nothing is downloaded up front.</p><a class="go" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data#use" target="_blank" rel="noopener">Loading code</a></div>
+  </div>
+  <div class="panel" id="submit" style="margin-top:20px">
+    <h3 style="font:500 24px/1.25 var(--serif);margin-bottom:10px">Add your method to the leaderboard</h3>
+    <ol class="plain" style="margin:0;padding-left:20px">
+      <li>Predict all 3,008 benchmark tiles and save them as <code>float [3008, 3, 256, 256]</code> in [0, 1], one row per <code>tile_index</code>.</li>
+      <li>Score them with <code>tools/score.py</code> from the dataset repo. It reports PSNR, cPSNR, SSIM, SAM and detail, overall and per regime, and the margin over the floor.</li>
+      <li>Open a discussion on the <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/discussions" target="_blank" rel="noopener">dataset repo</a> with the per-tile JSON and a link to your paper or code. We add verified results to the leaderboard.</li>
+    </ol>
+  </div>
+</section>
+
+
+<section id="data">
+  <div class="sechead">
+    <h2>Real cloud, exact truth</h2>
+    <p class="lead">Cross-date pairs are misregistered by about 600 pixels and the ground changes between passes, so they cannot score a pixel-level method. We keep the cloud real and the target exact: each test tile is a clear LISS-IV tile under a real cloud layer cut from another acquisition of the same place.</p>
+  </div>
+  <div class="anat">
+    <figure class="eqfig">
+      <div class="eqrow">
+        <figure><img src="tiles/2902_target.jpg" width="512" height="512" alt="Clear LISS-IV tile of forested hills above a valley of fields, in false colour" loading="lazy"><figcaption>Clear tile</figcaption></figure>
+        <span class="op">+</span>
+        <figure><img src="tiles/2902_alpha.jpg" width="512" height="512" alt="Real cloud opacity map, white where the cloud is thick" loading="lazy"><figcaption>Real cloud, α</figcaption></figure>
+        <span class="op">=</span>
+        <figure><img src="tiles/2902_cloudy.jpg" width="512" height="512" alt="The same tile under the transplanted cloud" loading="lazy"><figcaption>Benchmark input</figcaption></figure>
+      </div>
+      <p class="eqline">cloudy = (1 − α) · clear + L<span>α is the real cloud's opacity and L its radiance, both cut from a real cloudy acquisition of the same ground</span></p>
+      <div class="aux">
+        <figure><img src="tiles/2902_radar.jpg" width="512" height="512" alt="Sentinel-1 VV backscatter of the tile" loading="lazy"><figcaption>Sentinel-1 VV</figcaption></figure>
+        <figure><img src="tiles/2902_terrain.jpg" width="512" height="512" alt="Terrain hillshade of the tile" loading="lazy"><figcaption>Terrain</figcaption></figure>
+        <p>Radar sees through cloud and terrain fixes the relief. Both are joined to every footprint at 20 m, and the target is the clear tile itself.</p>
+      </div>
+    </figure>
+    <dl class="spec">
+      <dt>Sensor</dt><dd>Resourcesat-2 / 2A LISS-IV, three VNIR bands (green, red, NIR) at 5.8 m</dd>
+      <dt>Region</dt><dd>North-East India, 21.7–29.0 °N, 90.9–95.9 °E</dd>
+      <dt>Period</dt><dd>2012–2026, every month of the year</dd>
+      <dt>Scenes</dt><dd>581 acquisitions at 66 locations</dd>
+      <dt>Benchmark</dt><dd>3,008 tiles of 256 px from 46 test pairs; 576 tiles at 9 locations never seen in training</dd>
+      <dt>Real cloud</dt><dd>259 genuinely cloudy tiles with a harmonised clear partner</dd>
+      <dt>Training</dt><dd>244,473 curated tiles; 2,546,219 in the extended pool</dd>
+      <dt>Radar</dt><dd>Sentinel-1 VV and VH γ⁰ at 20 m</dd>
+      <dt>Terrain</dt><dd>Copernicus GLO-30 elevation and hillshade</dd>
+      <dt>Split</dt><dd>Train and test share no acquisition</dd>
+      <dt>Licence</dt><dd>NRSC terms (imagery); MIT (code)</dd>
+    </dl>
+  </div>
+  <figure style="margin-top:48px">
+    <div class="fig"><img src="assets/fig_stats.png" width="2200" height="733" loading="lazy" alt="Map of locations by split, acquisitions by month, histogram of days to the nearest clear date, and cloud class by split."></div>
+    <figcaption><b>Where and when.</b> (a) Locations by split; nine test pairs are at unseen locations. (b) Acquisitions in every month, peaking in the monsoon. (c) Days to the nearest clear pass, median 234. (d) The test set is weighted to heavy cloud.</figcaption>
+  </figure>
+</section>
+
+<section id="protocol">
+  <div class="sechead"><h2>Four rules keep the scores honest</h2>
+    <p class="lead">Break any of them and a number stops meaning what it says.</p></div>
+  <div class="rules">
+    <div><h3>No shared acquisitions</h3><p>Clear acquisitions recur across pairs, so a split by pair leaks: 80.4% of validation tiles would have a ground truth that is also a training target. Train and test share no acquisition.</p></div>
+    <div><h3>Identical inputs</h3><p>Every method gets the same cloudy tile, radar, terrain and reference cloud mask, and every output passes through the same composite. Differences are reconstruction only.</p></div>
+    <div><h3>Read against the floor</h3><p>Painting each tile in its target's mean colour scores 33.07 dB and reconstructs nothing. A method at or below it predicts colour, not structure.</p></div>
+    <div><h3>Intervals over pairs</h3><p>Tiles of one pair are correlated, so intervals bootstrap over the 46 test pairs. The thin, ordinary and opaque regimes, about 1,000 tiles each, are reported apart.</p></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="sechead"><span class="kicker">Results on 3,008 tiles</span><h2>Only one method clears the floor</h2>
+    <p class="lead">Each bar is a method's PSNR minus the mean-colour floor on the same tiles. Left of the line, a method does worse than painting a flat colour.</p></div>
+  <div class="panel">
+    <div class="ctlrow">
+      <div class="seg" role="group" aria-label="Cloud regime" id="regs">
+        <button data-r="all" aria-pressed="true">All tiles</button><button data-r="thin" aria-pressed="false">Thin</button><button data-r="ordinary" aria-pressed="false">Ordinary</button><button data-r="opaque" aria-pressed="false">Opaque</button><button data-r="unseen" aria-pressed="false">Unseen places</button>
+      </div>
+      <span class="sp"></span>
+      <span class="legend"><span><i style="background:var(--accent)"></i>ours</span><span><i style="background:var(--base)"></i>baselines, LISS-IV fine-tuned</span></span>
+    </div>
+    <div class="svgbox"><svg id="fc" viewBox="0 0 1100 420" role="img" aria-label="Margin over the mean-colour floor for each method"></svg></div>
+    <p class="note" id="fcnote"></p>
+  </div>
+  <details class="more"><summary>Full table: PSNR, cPSNR, SSIM, SAM, detail, regimes, zero-shot</summary>
+    <div class="tbl"><table id="lb"><thead><tr><th>Method</th><th class="n">PSNR</th><th class="n">cPSNR</th><th class="n">SSIM</th><th class="n">SAM ↓</th><th class="n">detail</th><th class="n">thin</th><th class="n">ordinary</th><th class="n">opaque</th><th class="n">unseen</th><th class="n">zero-shot</th></tr></thead><tbody></tbody></table></div>
+    <p class="small" style="margin-top:12px">PSNR at peak 1 (DN/1023); cPSNR inside cloud (α &gt; 0.5); SAM in degrees; detail = |∇ŷ|/|∇y|. DSen2-CR, GLF-CR, UnCRtainTS and DiffCR are our re-implementations, trained on SEN12MS-CR and fine-tuned at one equal LISS-IV budget; the last column is their zero-shot PSNR. Release − floor with 95% pair-bootstrap intervals: +1.87 [+1.46, +2.29] overall; thin +5.12 [+4.42, +5.81]; ordinary +2.62 [+2.35, +2.94]; opaque −2.13 [−2.60, −1.68].</p>
+  </details>
+
+  <div class="two" style="margin-top:56px">
+    <figure><div class="fig"><img src="assets/fig_bench.jpg" width="2000" height="1022" loading="lazy" alt="One benchmark tile per cloud regime: inputs, inpainting, warm-start, release and exact target."></div>
+      <figcaption><b>Where it works, and where it fails.</b> The release rebuilds the river and village under thin and ordinary cloud. Under opaque cloud it puts plausible texture in the wrong place, which is the open problem.</figcaption></figure>
+    <figure><div class="fig figpad"><img src="assets/fig_opacity.png" width="1400" height="616" loading="lazy" alt="Margin over the floor against mean cloud opacity with 95% bands; negative only for fully opaque tiles."></div>
+      <figcaption><b>Margin by cloud opacity</b>, all 3,008 tiles, with 95% pair-bootstrap bands. The deficit is confined to fully opaque tiles.</figcaption></figure>
+  </div>
+
+  <div style="margin-top:56px">
+    <h3 style="font:500 26px/1.2 var(--serif)">The proxy ranking does not carry over</h3>
+    <p class="prose" style="margin-top:10px">On SEN12MS-CR (n = 825, every model trained by us) our backbone is first. Zero-shot on LISS-IV it transfers worst. Δradar is what removing radar costs.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Method</th><th class="n">PSNR</th><th class="n">cPSNR</th><th class="n">SSIM</th><th class="n">SAM ↓</th><th class="n">NDVI err ↓</th><th class="n">Edge</th><th class="n">Δradar</th></tr></thead>
+      <tbody>
+        <tr><td>DSen2-CR</td><td class="n">29.36</td><td class="n">29.08</td><td class="n">0.859</td><td class="n">5.34</td><td class="n">0.0999</td><td class="n">0.344</td><td class="n">+10.65</td></tr>
+        <tr><td>DiffCR</td><td class="n">29.60</td><td class="n">29.45</td><td class="n">0.853</td><td class="n">5.51</td><td class="n">0.1036</td><td class="n">0.318</td><td class="n">+8.04</td></tr>
+        <tr><td>GLF-CR</td><td class="n">31.48</td><td class="n">31.32</td><td class="n">0.878</td><td class="n">4.26</td><td class="n">0.0789</td><td class="n">0.345</td><td class="n">+6.47</td></tr>
+        <tr><td>UnCRtainTS</td><td class="n">31.81</td><td class="n">31.64</td><td class="n">0.877</td><td class="n">4.10</td><td class="n">0.0760</td><td class="n">0.343</td><td class="n">+11.77</td></tr>
+        <tr class="ours"><td>FusionNet (ours)</td><td class="n">32.55</td><td class="n">32.23</td><td class="n">0.883</td><td class="n">3.77</td><td class="n">0.0698</td><td class="n">0.344</td><td class="n">−0.00</td></tr>
+        <tr class="ours best"><td>CloudBridge (ours)</td><td class="n">32.91</td><td class="n">32.61</td><td class="n">0.891</td><td class="n">3.45</td><td class="n">0.0636</td><td class="n">0.409</td><td class="n">+6.99</td></tr>
+      </tbody></table></div>
+    <figure style="margin-top:24px"><div class="fig"><img src="assets/fig_sota.jpg" width="2200" height="362" loading="lazy" alt="One SEN12MS-CR tile: cloudy input, four baselines, FusionNet, CloudBridge and target."></div>
+      <figcaption>The baselines blur the ridges and lose most of the road. Our backbone keeps road and river continuous, and CloudBridge sharpens the ridges.</figcaption></figure>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="sechead"><h2>Look for yourself</h2>
+    <p class="lead">Drag across any tile. On benchmark tiles you can swap our output for the exact target.</p></div>
+  <div class="viewer">
+    <div class="ba" id="ba" role="slider" tabindex="0" aria-label="Drag to compare the input with the output" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img id="baL" src="tiles/1621_cloudy.jpg" alt="" loading="lazy">
+      <img id="baR" class="top" src="tiles/1621_ours.jpg" alt="" loading="lazy">
+      <span class="tag l" id="tagL">Cloudy input</span><span class="tag r" id="tagR">Our output</span>
+      <div class="line"></div><div class="knob" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+    </div>
+    <div class="side">
+      <div class="seg" role="group" aria-label="Right side" id="rside"><button data-v="ours" aria-pressed="true">Our output</button><button data-v="target" aria-pressed="false">Exact target</button></div>
+      <h3 id="vtitle">Tile</h3>
+      <p class="small" id="vnote" style="margin:0"></p>
+      <div class="kv" id="vkv"></div>
+      <div class="thumbs" id="vthumbs" aria-label="Choose a tile"></div>
+      <p class="small">The twelve tiles are picked for visible structure from the highest margins in each regime, so they show the method at its best. The median tile scores 38.2 dB under thin cloud, 35.8 dB under ordinary cloud and 30.6 dB under opaque cloud. Scenes are map-mode products.</p>
+    </div>
+  </div>
+  <figure style="margin-top:56px"><div class="fig"><img src="assets/fig_gallery.jpg" width="2000" height="1537" loading="lazy" alt="Two held-out city scenes: delivered, archive pass, radar and our product, with partial and near-total cover."></div>
+    <figcaption><b>Held-out cities in map mode</b>, which also reads one cloud-free archive pass of the same ground. Top, partial cover: the fill is continuous with the surrounding ground. Bottom, near-total cover: the river network comes from that pass, and the radar shows the same course.</figcaption></figure>
+</section>
+
+<section id="models">
+  <div class="sechead"><h2>Every model, with weights and logs</h2>
+    <p class="lead">168 distinct checkpoints, 141 on LISS-IV and 27 on SEN12MS-CR. 95 safetensors files sit behind one loader: the 90 archived model weights and the 5 equal-budget fine-tunes, and 36 runs have validation curves. Downloaded back from the Hub and re-run, the 12 checkpoints with stored per-tile scores match the paper within 0.0001 dB.</p></div>
+  <div class="flag" id="flagship">
+  <div>
+    <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>Flagship model</span>
+    <h3>Akash-LISS4-CR release cascade</h3>
+    <p class="sub">FusionNet R44 with DehazeNet2 · radar- and terrain-guided · 117.4M parameters</p>
+    <div class="big"><b>34.95 dB</b><span>PSNR on all 3,008 exact-ground-truth benchmark tiles</span></div>
+    <span class="delta">+1.87 dB over the floor [+1.46, +2.29]: the only method above it</span>
+    <div class="metrics">
+      <div><span>Thin cloud</span><b>38.14</b></div>
+      <div><span>Ordinary cloud</span><b>35.80</b></div>
+      <div><span>Opaque cloud</span><b>30.89</b></div>
+      <div><span>Unseen places</span><b>34.44</b></div>
+      <div><span>cPSNR, in cloud</span><b>32.32</b></div>
+      <div><span>SSIM</span><b>0.918</b></div>
+      <div><span>SAM</span><b>4.04°</b></div>
+      <div><span>Detail kept</span><b>0.85</b></div>
+    </div>
+    <p class="note2">Every other method, including our own backbone fine-tuned alone, stays below the 33.07 dB floor. The release falls below it only under fully opaque cloud (30.89 vs 33.02 dB), where the trust map marks each filled pixel.</p>
+    <div class="actions">
+      <a class="pill solid" href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/tree/main/release" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download weights</a>
+      <a class="pill" href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models" target="_blank" rel="noopener">Model card</a>
+      <a class="pill" href="#run">Run it</a>
+    </div>
+  </div>
+  <figure>
+    <div class="strip">
+      <figure><img src="tiles/1621_cloudy.jpg" width="512" height="512" alt="Benchmark tile 1621 under ordinary cloud" loading="lazy"><figcaption>Cloudy input</figcaption></figure>
+      <figure><img src="tiles/1621_ours.jpg" width="512" height="512" alt="The release cascade's reconstruction of tile 1621" loading="lazy"><figcaption>Release output</figcaption></figure>
+      <figure><img src="tiles/1621_target.jpg" width="512" height="512" alt="The exact target of tile 1621" loading="lazy"><figcaption>Exact target</figcaption></figure>
+    </div>
+    <p class="stripcap">Benchmark tile 1621, ordinary cloud: 43.04 dB, +12.71 over the floor. One of the twelve tiles picked to show the method at its best.</p>
+    <div class="arch"><img src="assets/fig_model.jpg" width="2200" height="933" alt="The released cascade on one tile and the inside of FusionNet stage 1" loading="lazy"></div>
+  </figure>
+</div>
+
+  <div class="cards two">
+    <div class="card"><span class="k">Best on SEN12MS-CR</span><h3>CloudBridge</h3><div class="score">32.91<small>dB</small></div><p>A diffusion bridge on FusionNet, first on the proxy benchmark. It is stochastic, so it is not in the cascade.</p><a class="go" href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/sen12mscr/cloudbridge.safetensors" target="_blank" rel="noopener">weights</a></div>
+    <div class="card"><span class="k">Curriculum stage</span><h3>Warm-start R35</h3><div class="score">32.82<small>dB</small></div><p>The flatter stage before texture training, kept for ablations.</p><a class="go" href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/liss4/warmstart_R35.safetensors" target="_blank" rel="noopener">weights</a></div>
+  </div>
+  <p class="small" style="margin-top:16px"><b>The released cascade.</b> Two learned modules alternate with deterministic operators. The gate passes clear pixels through bit-exact, DehazeNet2 inverts a Beer–Lambert model, and the trust map flags every filled pixel. Inside FusionNet, optical queries attend to radar, terrain and reference keys at the bottleneck.</p>
+  <h3 id="run" style="margin:40px 0 14px">Run the flagship on one benchmark tile</h3>
+  <div class="code"><button class="copy">Copy</button><pre><span class="k">import</span> io, sys, numpy <span class="k">as</span> np, torch
+<span class="k">from</span> datasets <span class="k">import</span> load_dataset
+<span class="k">from</span> huggingface_hub <span class="k">import</span> snapshot_download
+sys.path.insert(0, snapshot_download(<span class="s">"khamirdesai/Akash-LISS4-CR-models"</span>, allow_patterns=<span class="s">"akash_cr/*"</span>))
+<span class="k">from</span> akash_cr <span class="k">import</span> load, reconstruct
+
+row = next(iter(load_dataset(<span class="s">"khamirdesai/Akash-LISS4-CR"</span>, <span class="s">"benchmark"</span>, split=<span class="s">"test"</span>, streaming=True)))
+t = <span class="k">lambda</span> k: torch.from_numpy(np.load(io.BytesIO(row[k])).astype(<span class="s">"float32"</span>))[None]
+pred = reconstruct(load(<span class="s">"release/stage1_fusionnet_R44"</span>), t(<span class="s">"cloudy"</span>), t(<span class="s">"radar"</span>), t(<span class="s">"terrain"</span>), t(<span class="s">"cloud_opacity"</span>)[:, None])
+print(10 * torch.log10(1 / ((pred - t(<span class="s">"target"</span>)) ** 2).mean()))   <span class="c"># 36.313 dB, tile 0 in the paper</span></pre></div>
+  <details class="more"><summary>The 17 checkpoints behind the paper's tables</summary>
+    <div class="tbl"><table><thead><tr><th>Checkpoint</th><th>What it is</th><th class="n">LISS-IV PSNR</th><th class="n">Parameters</th></tr></thead><tbody id="mtab"></tbody></table></div>
+    <p class="small" style="margin-top:12px">The other 151 are in the <a href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data#models" target="_blank" rel="noopener">searchable catalogue</a>, with every path, SHA-256, stored score and note. Curves and logs are under <a href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/tree/main/training" target="_blank" rel="noopener">training/</a>. <i>zs</i> = zero-shot.</p>
+  </details>
+</section>
+
+<section id="get">
+  <div class="sechead"><h2>Get the data</h2>
+    <p class="lead">Start with the benchmark; it is 3.4 GB and loads in one line. The data portal explains every tier, from the 3,008 test tiles to the 4.9 TB archive.</p></div>
+  <div class="code getcode"><button class="copy">Copy</button><pre><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"khamirdesai/Akash-LISS4-CR"</span>, <span class="s">"benchmark"</span>, split=<span class="s">"test"</span>)</pre></div>
+  <div class="links three">
+    <a href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data#get" target="_blank" rel="noopener"><b>Choose a tier →</b><span>Evaluate, train, pretrain or everything: sizes, download times and code</span></a>
+    <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR" target="_blank" rel="noopener"><b>Dataset on Hugging Face</b><span>Configs, fields, protocol, leaderboard; DOI 10.57967/hf/11073</span></a>
+    <a href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models" target="_blank" rel="noopener"><b>Model weights</b><span>The flagship and every checkpoint, in safetensors with a loader</span></a>
+  </div>
+</section>
+
+<section id="cite">
+  <div class="sechead"><h2>Cite</h2>
+    <p class="lead">If you use the data, a model or the benchmark, please cite both the dataset and the paper. The paper is accepted at ICVGIP 2026 and will appear in the ACM proceedings; until then, cite it as to appear.</p></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:880px">
+    <div><h3 style="margin-bottom:12px">The dataset</h3>
+      <div class="code"><button class="copy">Copy</button><pre>@misc{akashliss4cr_dataset,
+  title        = {Akash-{LISS4}-{CR}: A Multimodal {LISS-IV} Cloud-Removal
+                  Dataset and Benchmark},
+  author       = {Desai, Khamir and Rathod, Daksh and Tejot, Harshil and
+                  Chouhan, Avinash and Lyngdoh, Rosly B and Kumar, Pankaj},
+  year         = {2026},
+  version      = {1.0},
+  publisher    = {Hugging Face},
+  doi          = {10.57967/hf/11073},
+  howpublished = {\url{https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR}}
+}</pre></div></div>
+    <div><h3 style="margin-bottom:12px">The paper</h3>
+      <div class="code"><button class="copy">Copy</button><pre>@inproceedings{desai2026akashliss4cr,
+  title     = {Akash-{LISS4}-{CR}: A Multimodal Benchmark and Reconstruction
+               Cascade for Cloud Removal in High-Resolution {LISS-IV} Imagery},
+  author    = {Desai, Khamir and Rathod, Daksh and Tejot, Harshil and
+               Chouhan, Avinash and Lyngdoh, Rosly B and Kumar, Pankaj and
+               Mehta, Mayuri},
+  booktitle = {Proceedings of the 17th Indian Conference on Computer Vision,
+               Graphics and Image Processing (ICVGIP)},
+  year      = {2026}, address = {Kolkata, India}, publisher = {ACM},
+  note      = {Accepted, to appear}
+}</pre></div></div>
+  </div>
+  <p class="small" style="margin-top:16px;overflow-wrap:anywhere">In text: Desai, K., Rathod, D., Tejot, H., Chouhan, A., Lyngdoh, R. B. and Kumar, P. (2026). <i>Akash-LISS4-CR: A multimodal LISS-IV cloud-removal dataset and benchmark</i> (Version 1.0) [Data set]. Hugging Face. <a href="https://doi.org/10.57967/hf/11073" target="_blank" rel="noopener">https://doi.org/10.57967/hf/11073</a></p>
+
+  <div class="two" style="margin-top:44px">
+    <div><h3 style="margin-bottom:10px">Licence</h3><p>LISS-IV imagery and everything derived from it: <b>Source: NRSC, ISRO/DOS</b> (<a href="https://www.nrsc.gov.in" target="_blank" rel="noopener">www.nrsc.gov.in</a>), non-commercial use under the <a href="https://www.nrsc.gov.in/nrscnew/termsConditions.php" target="_blank" rel="noopener">NRSC terms</a>. Radar and terrain contain modified Copernicus Sentinel data and the Copernicus DEM GLO-30. Code and SEN12MS-CR-trained weights: MIT.</p></div>
+    <div><h3 style="margin-bottom:10px">Limitations</h3><ul class="plain"><li>One region, North-East India.</li><li>Transplanted cloud cannot show defects that appear only under real cloud; the <code>realcloud</code> set covers those.</li><li>9.0% of benchmark tiles have no radar; pairs before October 2014 use later Sentinel-1 passes.</li></ul></div>
+  </div>
+  <h3 style="margin:48px 0 14px">Everything in one place</h3>
+  <div class="links">
+    <a href="#abstract"><b>Paper</b><span>ICVGIP 2026 (ACM), to appear</span></a>
+    <a href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data" target="_blank" rel="noopener"><b>Data portal</b><span>Downloads, tile explorer, fields, splits, all 168 models, verification</span></a>
+    <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR" target="_blank" rel="noopener"><b>Dataset</b><span>benchmark, realcloud, curated, pool, indexes, tools, per-tile scores</span></a>
+    <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive" target="_blank" rel="noopener"><b>Archive</b><span>80,275 files, 4.90 TB, with a SHA-256 listing</span></a>
+    <a href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models" target="_blank" rel="noopener"><b>Models</b><span>Weights, loader, catalogue, training curves and logs</span></a>
+    <a href="https://github.com/khamirdesai/Akash-LISS4-CR/tree/main" target="_blank" rel="noopener"><b>Code</b><span>Benchmark harness, fine-tuning, verification, TorchGeo loader</span></a>
+  </div>
+  <p class="small" style="margin-top:36px">We thank NRSC, ISRO, for the Resourcesat-2/2A LISS-IV data distributed through Bhoonidhi, and ESA and the Copernicus programme for Sentinel-1 data and the GLO-30 DEM.</p>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>Akash-LISS4-CR · ICVGIP 2026</span><span>Imagery: Source: NRSC, ISRO/DOS · false colour, R = NIR</span></div></footer>
+<div class="tip" id="tip" hidden></div>
+<script>const HERO_CAPS = {"duration": 16.8, "scenes": [{"t0": 0.0, "t1": 5.6, "title": "Teesta river south-east of Siliguri · 20 Jun 2025 · 97% cloud", "note": "Map mode: the ground comes from the cloud-free 4 Dec 2023 archive pass, fused with Sentinel-1 radar."}, {"t0": 5.6, "t1": 11.2, "title": "Ridges east of Gangtok · 27 Jan 2025 · partial cloud", "note": "Map mode with the texture-tuned checkpoint. The faint grey patch is where the cloud bank was."}, {"t0": 11.2, "t1": 16.8, "title": "Braided channel near Siliguri · 20 Jun 2025 · 97% cloud", "note": "The same monsoon scene; ground from the 4 Dec 2023 archive pass, fused with radar."}]};
+const TILES = [{"i": 1983, "regime": "thin", "location": "P114_R52_DC", "clear": "2024-10-22", "cloudy": "2024-06-12", "cls": "heavy", "alpha": 0.188, "unseen": false, "radar_ok": true, "psnr": 40.9, "margin": 11.95}, {"i": 1473, "regime": "thin", "location": "P113_R53_DA", "clear": "2025-11-17", "cloudy": "2025-11-05", "cls": "heavy", "alpha": 0.106, "unseen": false, "radar_ok": true, "psnr": 40.37, "margin": 11.76}, {"i": 789, "regime": "thin", "location": "P110_R53_DB", "clear": "2025-12-20", "cloudy": "2025-09-15", "cls": "heavy", "alpha": 0.318, "unseen": false, "radar_ok": true, "psnr": 40.73, "margin": 11.66}, {"i": 2847, "regime": "thin", "location": "P113_R55_DB", "clear": "2017-11-06", "cloudy": "2017-08-02", "cls": "heavy", "alpha": 0.042, "unseen": true, "radar_ok": true, "psnr": 42.79, "margin": 12.66}, {"i": 847, "regime": "ordinary", "location": "P110_R54_DB", "clear": "2012-11-29", "cloudy": "2013-04-22", "cls": "heavy", "alpha": 0.208, "unseen": false, "radar_ok": true, "psnr": 42.58, "margin": 12.87}, {"i": 1621, "regime": "ordinary", "location": "P113_R53_DA", "clear": "2025-11-17", "cloudy": "2026-05-16", "cls": "heavy", "alpha": 0.21, "unseen": false, "radar_ok": true, "psnr": 43.04, "margin": 12.71}, {"i": 1537, "regime": "ordinary", "location": "P113_R53_DA", "clear": "2025-11-17", "cloudy": "2026-04-10", "cls": "heavy", "alpha": 0.24, "unseen": false, "radar_ok": true, "psnr": 40.06, "margin": 11.45}, {"i": 2902, "regime": "ordinary", "location": "P113_R55_DB", "clear": "2017-11-06", "cloudy": "2015-10-12", "cls": "heavy", "alpha": 0.189, "unseen": true, "radar_ok": true, "psnr": 42.5, "margin": 13.51}, {"i": 728, "regime": "opaque", "location": "P110_R53_DB", "clear": "2025-12-20", "cloudy": "2026-05-01", "cls": "heavy", "alpha": 0.882, "unseen": false, "radar_ok": true, "psnr": 39.8, "margin": 9.18}, {"i": 2693, "regime": "opaque", "location": "P113_R52_DB", "clear": "2016-12-17", "cloudy": "2017-08-02", "cls": "heavy", "alpha": 0.934, "unseen": false, "radar_ok": true, "psnr": 38.55, "margin": 7.52}, {"i": 1691, "regime": "opaque", "location": "P113_R53_DA", "clear": "2025-11-17", "cloudy": "2026-05-28", "cls": "heavy", "alpha": 0.969, "unseen": false, "radar_ok": true, "psnr": 36.24, "margin": 9.35}, {"i": 1076, "regime": "opaque", "location": "P111_R52_DD", "clear": "2025-11-19", "cloudy": "2024-10-19", "cls": "heavy", "alpha": 0.939, "unseen": true, "radar_ok": false, "psnr": 42.85, "margin": 12.39}];
+const DOIS = {"dataset": "10.57967/hf/11073", "archive": "", "models": ""};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const root = document.documentElement, redraw = [];
+// Sections off screen skip layout (content-visibility) until a jump needs their real heights
+if (location.hash) root.classList.add("cv-off");
+document.addEventListener("click", e => { if (e.target.closest('a[href^="#"]')) root.classList.add("cv-off"); }, true);
+
+try { const t = localStorage.getItem("akash-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+$("#theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("akash-theme", root.dataset.theme); } catch (e) {}
+  redraw.forEach(f => f());
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => redraw.forEach(f => f()));
+
+addEventListener("scroll", () => $("#bar").classList.toggle("scrolled", scrollY > 8), {passive: true});
+const navs = $$(".nav a");
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navs.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-40% 0px -55% 0px"});
+$$("section[id]").forEach(s => spy.observe(s));
+
+function stackTables() {   // phone layout: each row becomes label/value pairs
+  document.querySelectorAll(".tbl.stack table").forEach(t => {
+    const h = [...t.querySelectorAll("thead th")].map(th => th.textContent);
+    const taken = [];   // columns still held by a cell spanning rows from above
+    t.querySelectorAll("tbody tr").forEach((tr, r) => {
+      let c = 0;
+      [...tr.children].forEach(td => {
+        while (taken[c] > r) c++;
+        const span = td.colSpan || 1;
+        td.setAttribute("data-label", h[c + span - 1] || "");
+        if (td.childNodes.length > 1 && !td.querySelector(":scope > .cv")) { const v = document.createElement("span"); v.className = "cv"; v.append(...td.childNodes); td.append(v); }   // one grid cell for mixed content
+        for (let k = c; k < c + span; k++) taken[k] = r + (td.rowSpan || 1);
+        c += span;
+      });
+    });
+  });
+}
+function wireCopy(scope) {
+  (scope || document).querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+    const pre = b.parentElement.querySelector("pre");
+    try { await navigator.clipboard.writeText(pre.innerText); b.textContent = "Copied"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+    setTimeout(() => { b.textContent = "Copy"; }, 1500);
+  }));
+}
+
+/* a looping video with captions and scene marks kept in step with its clock */
+function film(video, caps, capEl, segsEl, playEl) {
+  if (!video) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const srcs = [...video.querySelectorAll("source[data-src]")];   // the poster paints first; the video loads once the page has
+  if (srcs.length) {
+    const boot = () => { srcs.forEach(s => { s.src = s.dataset.src; }); video.load(); if (!still) video.play().catch(() => {}); };
+    document.readyState === "complete" ? setTimeout(boot, 0) : addEventListener("load", () => setTimeout(boot, 0), {once: true});
+  }
+  const start = +(video.closest("[data-start]")?.dataset.start || 0);   // skip the opening frames of solid cloud
+  if (start) { const go = () => { if (video.currentTime < start) video.currentTime = start; }; video.readyState >= 1 ? go() : video.addEventListener("loadedmetadata", go, {once: true}); }
+  const scenes = caps ? caps.scenes : [], dur = caps ? caps.duration : 0;
+  if (segsEl) segsEl.innerHTML = scenes.map((s, k) => `<button aria-label="Jump to scene ${k + 1}: ${s.title}" data-k="${k}"><i></i></button>`).join("");
+  const bars = segsEl ? [...segsEl.querySelectorAll("i")] : [];
+  if (segsEl) segsEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { video.currentTime = scenes[+b.dataset.k].t0 + 0.01; video.play(); }));
+  let last = -1;
+  const tick = () => {
+    const t = video.currentTime % (dur || 1e9);
+    const k = scenes.findIndex(s => t >= s.t0 && t < s.t1);
+    if (k >= 0 && k !== last && capEl) { capEl.innerHTML = `<b>${scenes[k].title}</b><span>${scenes[k].note}</span>`; last = k; }
+    bars.forEach((b, j) => { const s = scenes[j]; b.style.width = (t >= s.t1 ? 100 : t <= s.t0 ? 0 : (t - s.t0) / (s.t1 - s.t0) * 100) + "%"; });
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  const icon = p => p ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7-4.5z"/></svg>'
+                      : '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg>';
+  const sync = () => { if (playEl) { playEl.innerHTML = icon(video.paused); playEl.setAttribute("aria-label", video.paused ? "Play the video" : "Pause the video"); } };
+  if (playEl) playEl.addEventListener("click", () => { video.paused ? video.play() : video.pause(); });
+  video.addEventListener("play", sync); video.addEventListener("pause", sync);
+  if (still) { video.removeAttribute("autoplay"); video.pause(); }
+  sync();
+}
+
+function slider(ba) {
+  const top = ba.querySelector(".top"), line = ba.querySelector(".line"), knob = ba.querySelector(".knob");
+  const set = p => { p = Math.max(0, Math.min(100, p)); top.style.clipPath = `inset(0 0 0 ${p}%)`; line.style.left = knob.style.left = p + "%"; ba.setAttribute("aria-valuenow", Math.round(p)); };
+  const at = e => { const r = ba.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  let drag = false;
+  ba.addEventListener("pointerdown", e => { drag = true; ba.setPointerCapture(e.pointerId); at(e); });
+  ba.addEventListener("pointermove", e => { if (drag) at(e); });
+  ba.addEventListener("pointerup", () => { drag = false; });
+  ba.addEventListener("keydown", e => { const v = +ba.getAttribute("aria-valuenow"); if (e.key === "ArrowLeft") set(v - 5); if (e.key === "ArrowRight") set(v + 5); });
+  set(50);
+}
+
+const ARCHIVE_BYTES = 4.9e12;
+const TIERS = [
+  {name: "Evaluate", cfg: "benchmark + realcloud", bytes: 3.43e9, size: "3.4 GB", count: "3,008 + 259", unit: "tiles", stream: false,
+   what: "The exact-ground-truth benchmark and the real-cloud set, bit-identical to the arrays the paper scored. Report this number.",
+   inside: ["3,008 test tiles with exact, same-date targets", "259 tiles under real cloud", "Thin, ordinary and opaque regimes; 576 tiles at unseen places"],
+   cmd: '<span class="k">from</span> datasets <span class="k">import</span> load_dataset\nds = load_dataset(<span class="s">"khamirdesai/Akash-LISS4-CR"</span>, <span class="s">"benchmark"</span>,\n                  split=<span class="s">"test"</span>)'},
+  {name: "Train", cfg: "curated", bytes: 7.57e10, size: "75.7 GB", count: "244,473", unit: "tiles", stream: true,
+   what: "The paper's own training, validation and test-pair tiles, ready to train on.",
+   inside: ["166,319 train, 62,799 validation, 15,355 test-pair tiles", "Radar, terrain and cloud opacity on every tile", "Per-band harmonisation, coherence flag and weight"],
+   cmd: 'ds = load_dataset(<span class="s">"khamirdesai/Akash-LISS4-CR"</span>, <span class="s">"curated"</span>,\n                  split=<span class="s">"train"</span>, streaming=True)'},
+  {name: "Pretrain", cfg: "pool", bytes: 7.92e11, size: "0.79 TB", count: "2,546,219", unit: "tiles", stream: true,
+   what: "Every distinct tile that shares no acquisition with the test pairs, so a model pretrained on it can still be scored fairly.",
+   inside: ["413 pairs at 52 locations", "Radar, terrain and cloud opacity on every tile", "No test acquisition"],
+   cmd: 'ds = load_dataset(<span class="s">"khamirdesai/Akash-LISS4-CR"</span>, <span class="s">"pool"</span>,\n                  split=<span class="s">"train"</span>, streaming=True)'},
+  {name: "Everything", cfg: "archive", bytes: 4.9e12, size: "4.90 TB", count: "80,275", unit: "files", stream: false, repo: "archive",
+   what: "The whole project archive at its original paths, for new tasks, new tilings and full provenance.",
+   inside: ["Raw NRSC LISS-IV scenes", "Every tile shard; radar and terrain stores", "Every training run, checkpoint and log"],
+   cmd: 'hf download khamirdesai/Akash-LISS4-CR-archive \\\n  --repo-type dataset --include <span class="s">"01_liss4_raw/phase_a/*"</span> \\\n  --local-dir archive'}
+];
+const dur = s => s < 3600 ? `≈ ${Math.max(1, Math.round(s / 60))} min` : s < 86400 ? `≈ ${(s / 3600).toFixed(s < 36000 ? 1 : 0)} h` : `≈ ${(s / 86400).toFixed(1)} days`;
+const share = f => f >= 1 ? "100%" : `${f < 0.01 ? (f * 100).toFixed(2) : f < 0.1 ? (f * 100).toFixed(1) : Math.round(f * 100)}%`;
+function tierCite(t) {
+  const D = (typeof DOIS !== "undefined" && DOIS) || {};
+  const doi = t.repo === "archive" ? D.archive : D.dataset;
+  const name = t.repo === "archive" ? "the archive" : "the dataset";
+  return doi ? `Cite ${name}, <a href="https://doi.org/${doi}" target="_blank" rel="noopener">doi:${doi}</a>, and the paper. <a href="#cite">BibTeX</a>`
+             : `Cite the dataset${D.dataset ? `, <a href="https://doi.org/${D.dataset}" target="_blank" rel="noopener">doi:${D.dataset}</a>,` : ""} and the paper. <a href="#cite">BibTeX</a>`;
+}
+function tiers(el) {
+  const one = matchMedia("(max-width: 720px)");
+  el.setAttribute("aria-label", "Dataset tiers");
+  el.innerHTML = TIERS.map((t, i) => {
+    const f = t.bytes / ARCHIVE_BYTES;
+    return `<button class="tcard" id="tier-tab-${i}" aria-controls="tier-panel" aria-pressed="false">
+      <span class="tname">${t.name}</span><span class="tcfg">${t.cfg}</span>
+      <span class="tcount">${t.count}</span><span class="tunit">${t.unit}</span>
+      <span class="tspec"><span>Size</span><b>${t.size}</b><span>Share of archive</span><b>${share(f)}</b><span>Download, 100 Mbit/s</span><b>${dur(t.bytes * 8 / 1e8)}</b></span>
+    </button>`; }).join("") + `<div class="tpanel" role="region" aria-live="polite" id="tier-panel"></div>`;
+  const tabs = [...el.querySelectorAll(".tcard")], panel = el.querySelector(".tpanel");
+  function pick(i, focus) {
+    const t = TIERS[i];
+    tabs.forEach((b, k) => { b.setAttribute("aria-pressed", k === i); b.style.order = 2 * k; });
+    panel.setAttribute("aria-labelledby", tabs[i].id);
+    panel.style.order = one.matches ? 2 * i + 1 : 99;
+    panel.innerHTML = `<div class="tpl"><p class="twhat">${t.what}</p><ul class="tin">${t.inside.map(x => `<li>${x}</li>`).join("")}</ul>
+        <p class="tcite">${tierCite(t)}</p></div>
+      <div class="tpr"><div class="code"><button class="copy">Copy</button><pre>${t.cmd}</pre></div>
+        <p class="small">${t.stream ? "Streaming reads shard by shard, so nothing is downloaded up front." : t.repo === "archive" ? "Use <code>--include</code> to take one folder at a time; the folder guide is on the archive card." : "Downloads once and is cached."}</p></div>`;
+    wireCopy(panel);
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => pick(i));
+    b.addEventListener("keydown", e => {
+      const n = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      if (n) { e.preventDefault(); pick((i + n + tabs.length) % tabs.length, true); }
+    });
+  });
+  one.addEventListener("change", () => pick(tabs.findIndex(b => b.getAttribute("aria-pressed") === "true")));
+  pick(0);
+}
+
+film($("#hv"), HERO_CAPS, $("#hcap"), $("#hsegs"), $("#hplay"));
+if ($("#tiers")) tiers($("#tiers"));
+wireCopy();
+
+const LB = [
+  ["Cloudy input","ref",13.980,8.040,0.498,18.640,1.191,23.335,11.296,7.301,13.873,null],
+  ["Mean-colour floor","floor",33.074,33.118,0.894,4.874,0.000,33.028,33.179,33.017,31.576,null],
+  ["Inpainting (Telea)","ref",15.790,11.051,0.536,17.564,0.993,23.336,16.725,7.301,15.720,null],
+  ["DSen2-CR","base",30.381,29.359,0.878,7.297,0.657,31.626,30.366,29.150,29.993,26.115],
+  ["GLF-CR","base",30.715,29.877,0.881,6.914,0.552,31.701,30.982,29.460,30.296,28.409],
+  ["UnCRtainTS","base",30.715,29.813,0.882,7.137,0.523,31.800,30.915,29.428,30.329,26.221],
+  ["DiffCR","base",29.736,28.415,0.857,8.841,0.766,31.388,29.663,28.157,29.276,27.506],
+  ["FusionNet (ours, fine-tuned)","base",31.198,30.681,0.890,6.067,0.514,31.897,32.090,29.606,30.865,25.365],
+  ["Cascade warm-start (ours)","ours",32.815,31.898,0.901,5.622,0.581,34.284,34.977,29.180,32.384,null],
+  ["Cascade release (ours)","ours",34.946,32.324,0.918,4.041,0.855,38.143,35.801,30.890,34.437,null]
+];
+const COL = {all: 2, thin: 7, ordinary: 8, opaque: 9, unseen: 10};
+const NAME = {all: "all 3,008 tiles", thin: "thin cloud", ordinary: "ordinary cloud", opaque: "opaque cloud", unseen: "the 576 tiles at unseen locations"};
+const tip = $("#tip"), sgn = d => (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(2);
+let REG = "all";
+
+function draw() {
+  const svg = $("#fc"), j = COL[REG], floor = LB[1][j];
+  const rows = LB.filter(r => r[1] === "base" || r[1] === "ours").map(r => ({name: r[0], kind: r[1], v: r[j], d: r[j] - floor})).sort((a, b) => b.d - a.d);
+  const W = Math.round(Math.max(330, Math.min(1100, svg.parentElement.clientWidth || 1100))), small = W < 640;
+  const L = small ? 44 : 250, R = small ? 44 : 70, top = 44, rh = small ? 46 : 42, H = top + rows.length * rh + 34, fs = small ? 12.5 : 14.5;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const lo = Math.min(-4, Math.floor(Math.min(...rows.map(r => r.d)))), hi = Math.max(4, Math.ceil(Math.max(...rows.map(r => r.d))));
+  const x = v => L + (v - lo) / (hi - lo) * (W - L - R), step = hi - lo > 10 || small ? 2 : 1;
+  let s = "";
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) {
+    s += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 6}" y2="${H - 28}" stroke="${css("--rule")}"/>`;
+    s += `<text x="${x(t)}" y="${H - 9}" text-anchor="middle" font-size="12.5" fill="${css("--ink-3")}">${t > 0 ? "+" : t < 0 ? "−" : ""}${Math.abs(t)}</text>`;
+  }
+  s += `<text x="${W - 6}" y="${H - 9}" text-anchor="end" font-size="12.5" fill="${css("--ink-3")}">dB</text>`;
+  rows.forEach((r, i) => {
+    const y = top + i * rh, w = Math.abs(x(r.d) - x(0)), ours = r.kind === "ours";
+    s += `<g class="row" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`;
+    const by = small ? y + 22 : y + 12, bh = small ? 12 : rh - 24, ty = small ? by + 10 : y + rh / 2 + 5;   // phones: name above the bar
+    s += `<text x="${small ? 4 : L - 10}" y="${small ? y + 15 : y + rh / 2 + 5}" text-anchor="${small ? "start" : "end"}" font-size="${fs}" fill="${ours ? css("--ink") : css("--ink-2")}" font-weight="${ours ? 600 : 400}"${small ? ` paint-order="stroke" stroke="${css("--card")}" stroke-width="5" stroke-linejoin="round"` : ""}>${r.name}</text>`;
+    s += `<rect x="${Math.min(x(0), x(r.d))}" y="${by}" width="${Math.max(w, 2)}" height="${bh}" rx="3" fill="${ours ? css("--accent") : css("--base")}"/>`;
+    s += `<text x="${r.d >= 0 ? x(r.d) + 8 : x(r.d) - 8}" y="${ty}" text-anchor="${r.d >= 0 ? "start" : "end"}" font-size="${small ? 11.5 : 13.5}" fill="${css("--ink")}">${sgn(r.d)}</text></g>`;
+  });
+  s += `<line x1="${x(0)}" x2="${x(0)}" y1="${top - 18}" y2="${H - 28}" stroke="${css("--floor")}" stroke-width="2"/>`;
+  s += `<text x="${small ? W - 4 : x(0) + 8}" y="${top - 22}" text-anchor="${small ? "end" : "start"}" font-size="${small ? 11.5 : 13}" fill="${css("--floor")}">mean-colour floor, ${floor.toFixed(2)} dB</text>`;
+  svg.innerHTML = s;
+  svg.querySelectorAll(".row").forEach(g => {
+    const r = rows[+g.dataset.i];
+    g.addEventListener("pointermove", e => { tip.hidden = false; tip.innerHTML = `<b>${r.name}</b><br>${r.v.toFixed(2)} dB on ${NAME[REG]}<br>${sgn(r.d)} dB against the floor`; tip.style.left = Math.min(e.clientX + 14, innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+    g.addEventListener("pointerleave", () => { tip.hidden = true; });
+  });
+  const above = rows.filter(r => r.d > 0).map(r => r.name);
+  $("#fcnote").textContent = (above.length ? `${above.length} of ${rows.length} methods clear the floor on ${NAME[REG]}: ${above.join(", ")}.` : `No method clears the floor on ${NAME[REG]}.`) + " The cloudy input and classical inpainting sit 17 to 26 dB below it; they are in the table.";
+}
+$$("#regs button").forEach(b => b.addEventListener("click", () => { $$("#regs button").forEach(o => o.setAttribute("aria-pressed", String(o === b))); REG = b.dataset.r; draw(); }));
+redraw.push(draw); draw();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(draw, 120); });
+
+$("#lb tbody").innerHTML = LB.map(r => {
+  const fl = {7: 33.028, 8: 33.179, 9: 33.017};
+  const cls = r[1] === "floor" ? "floor" : r[1] === "ours" ? "ours" + (r[0].includes("release") ? " best" : "") : "";
+  return `<tr class="${cls}"><td>${r[0]}</td>` + r.slice(2).map((v, k) => {
+    const j = k + 2, c = fl[j] && r[1] !== "floor" && v !== null ? (v > fl[j] ? " above" : " below") : "";
+    return `<td class="n${c}">${v === null ? "—" : v.toFixed(j === 4 ? 3 : 2)}</td>`;
+  }).join("") + "</tr>";
+}).join("");
+
+const HF = "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/";
+const MODELS = [
+  ["release/stage1_fusionnet_R44","Release stage 1: FusionNet with radar and terrain guidance","34.95","113,966,603"],
+  ["release/stage2_dehazenet2","Release stage 2: cloud-guided, Ångström-constrained dehazer","cascade","3,406,997"],
+  ["liss4/warmstart_R35","Warm-start of the curriculum","32.82","113,772,395"],
+  ["liss4/dev_R46_texture","Texture-tuned development checkpoint (Figures 1, 8)","—","113,966,603"],
+  ["liss4/dev_d_ref_psnr_optimal","PSNR-optimal development checkpoint","—","113,966,603"],
+  ["liss4/dehazenet_v1_fixed_alpha","Superseded fixed-α DehazeNet v1","—","1,739,110"],
+  ["liss4_equal_budget/fusionnet","FusionNet, equal-budget LISS-IV fine-tune","31.20","69,398,452"],
+  ["liss4_equal_budget/glfcr","GLF-CR, equal-budget fine-tune","30.71","7,430,931"],
+  ["liss4_equal_budget/uncrtaints","UnCRtainTS, equal-budget fine-tune","30.71","7,431,078"],
+  ["liss4_equal_budget/dsen2cr","DSen2-CR, equal-budget fine-tune","30.38","3,698,947"],
+  ["liss4_equal_budget/diffcr","DiffCR, equal-budget fine-tune","29.74","8,799,843"],
+  ["sen12mscr/cloudbridge","CloudBridge, SEN12MS-CR 32.91 dB (variant, not in the cascade)","—","8,799,843"],
+  ["sen12mscr/fusionnet","FusionNet, SEN12MS-CR 32.55 dB","25.37 zs","69,398,452"],
+  ["sen12mscr/uncrtaints","UnCRtainTS, SEN12MS-CR 31.81 dB","26.22 zs","7,431,078"],
+  ["sen12mscr/glfcr","GLF-CR, SEN12MS-CR 31.48 dB","28.41 zs","7,430,931"],
+  ["sen12mscr/diffcr","DiffCR, SEN12MS-CR 29.60 dB","27.51 zs","8,799,843"],
+  ["sen12mscr/dsen2cr","DSen2-CR, SEN12MS-CR 29.36 dB","26.11 zs","3,698,947"]
+];
+$("#mtab").innerHTML = MODELS.map(m => `<tr${m[0].startsWith("release/stage1") ? ' class="ours best"' : ""}><td><a href="${HF}${m[0]}.safetensors" target="_blank" rel="noopener">${m[0]}</a></td><td class="w">${m[1]}</td><td class="n">${m[2]}</td><td class="n">${m[3]}</td></tr>`).join("");
+
+/* compare viewer: three scenes and the twelve benchmark tiles */
+const SCN = [
+  {k: "river", t: "Teesta river, 97% cloud", b: "assets/hero_river_before.jpg", a: "assets/hero_river_after.jpg",
+   note: "20 Jun 2025, south-east of Siliguri, ≈6.6 km at 5 m. Map mode: the ground comes from the 4 Dec 2023 archive pass, fused with radar."},
+  {k: "ridges", t: "Ridges east of Gangtok", b: "assets/hero_before.jpg", a: "assets/hero_after.jpg",
+   note: "27 Jan 2025, partial cloud, ≈20 km at 20 m. Map mode with the texture-tuned checkpoint; the faint grey patch is where the cloud bank was."},
+  {k: "channel", t: "Braided channel, 97% cloud", b: "assets/hero_channel_before.jpg", a: "assets/hero_channel_after.jpg",
+   note: "20 Jun 2025, near Siliguri. Map mode, as above."}
+];
+let CUR = {kind: "tile", i: TILES.findIndex(t => t.i === 1621)}, RIGHT = "ours";
+function view() {
+  const L = $("#baL"), R = $("#baR"), seg = $("#rside");
+  if (CUR.kind === "scene") {
+    const s = SCN[CUR.i]; L.src = s.b; R.src = s.a; L.alt = "Delivered scene: " + s.t; R.alt = "Our map-mode product of the same scene";
+    $("#tagL").textContent = "Delivered"; $("#tagR").textContent = "Our product"; seg.style.visibility = "hidden";
+    $("#vtitle").textContent = s.t; $("#vnote").textContent = s.note; $("#vkv").innerHTML = "";
+  } else {
+    const t = TILES[CUR.i]; seg.style.visibility = "visible";
+    L.src = `tiles/${t.i}_cloudy.jpg`; R.src = `tiles/${t.i}_${RIGHT}.jpg`;
+    L.alt = `Benchmark tile ${t.i}, cloudy input`; R.alt = `Benchmark tile ${t.i}, ${RIGHT === "ours" ? "release output" : "exact target"}`;
+    $("#tagL").textContent = "Cloudy input"; $("#tagR").textContent = RIGHT === "ours" ? "Our output" : "Exact target";
+    $("#vtitle").textContent = `Benchmark tile ${t.i}`; $("#vnote").textContent = `${t.regime[0].toUpperCase() + t.regime.slice(1)} cloud at ${t.location}${t.unseen ? ", a location never seen in training" : ""}.`;
+    $("#vkv").innerHTML = [["Clear date", t.clear], ["Cloudy date", t.cloudy], ["Mean opacity", t.alpha.toFixed(2)], ["Release PSNR", t.psnr.toFixed(2) + " dB"], ["Over the floor", "+" + t.margin.toFixed(2) + " dB"]].map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join("");
+  }
+  $$("#vthumbs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === CUR.kind && +b.dataset.i === CUR.i)));
+}
+$("#vthumbs").innerHTML = SCN.map((s, i) => `<button data-kind="scene" data-i="${i}" aria-label="${s.t}"><img src="${s.a}" alt="" loading="lazy"></button>`).join("") +
+  TILES.map((t, i) => `<button data-kind="tile" data-i="${i}" aria-label="Benchmark tile ${t.i}, ${t.regime} cloud"><img src="tiles/${t.i}_target.jpg" alt="" loading="lazy"></button>`).join("");
+$$("#vthumbs button").forEach(b => b.addEventListener("click", () => { CUR = {kind: b.dataset.kind, i: +b.dataset.i}; view(); }));
+$$("#rside button").forEach(b => b.addEventListener("click", () => { $$("#rside button").forEach(o => o.setAttribute("aria-pressed", String(o === b))); RIGHT = b.dataset.v; view(); }));
+slider($("#ba")); view();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<section id="who">
+  <div class="sechead"><h2>Who it is for</h2>
+    <p class="lead">The first public paired corpus for the LISS-IV sensor, with radar and terrain on every tile and a fixed benchmark with exact targets.</p></div>
+  <div class="cards">
+    <div class="card"><span class="k">Working with LISS-IV</span><h3>Any LISS-IV project</h3><p>2.79 million co-registered 256 px tiles over North-East India, 2012–2026, each with Sentinel-1 VV/VH and GLO-30 terrain at the same footprint, and every tile traceable to its raw scene. Start from <code>curated</code> or <code>pool</code>.</p><a class="go" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data#get" target="_blank" rel="noopener">Choose a tier</a></div>
+    <div class="card hi"><span class="k">Testing a new architecture</span><h3>A fixed multimodal benchmark</h3><p>3,008 test tiles with exact, same-date ground truth, optical, radar and terrain inputs, an acquisition-disjoint split, a floor that reconstructs nothing and the paper's own scorer. Report your number against the same protocol as every method in Table 2.</p><a class="go" href="#submit">Benchmark your model</a></div>
+    <div class="card"><span class="k">Pretraining at scale</span><h3>2.55M tiles, no test leakage</h3><p>The <code>pool</code> config shares no acquisition with the test pairs, so a model pretrained on it can still be scored fairly on the benchmark. Stream it shard by shard; nothing is downloaded up front.</p><a class="go" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data#use" target="_blank" rel="noopener">Loading code</a></div>
+  </div>
+  <div class="panel" id="submit" style="margin-top:20px">
+    <h3 style="font:500 24px/1.25 var(--serif);margin-bottom:10px">Add your method to the leaderboard</h3>
+    <ol class="plain" style="margin:0;padding-left:20px">
+      <li>Predict all 3,008 benchmark tiles and save them as <code>float [3008, 3, 256, 256]</code> in [0, 1], one row per <code>tile_index</code>.</li>
+      <li>Score them with <code>tools/score.py</code> from the dataset repo. It reports PSNR, cPSNR, SSIM, SAM and detail, overall and per regime, and the margin over the floor.</li>
+      <li>Open a discussion on the <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/discussions" target="_blank" rel="noopener">dataset repo</a> with the per-tile JSON and a link to your paper or code. We add verified results to the leaderboard.</li>
+    </ol>
+  </div>
+</section>

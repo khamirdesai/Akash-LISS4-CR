@@ -1,0 +1,172 @@
+[
+ {
+  "file": "release/stage1_fusionnet_R44.safetensors",
+  "description": "Release Stage 1: FusionNet R44 (Table 2, Release)",
+  "tensors": 582,
+  "parameters": 113966609,
+  "bytes": 455923844,
+  "sha256": "c3ab2468cc60a945753938ba480c8c7e9c5e7b02e19fe97910b29dcd75dcc894",
+  "source": "05_isro_experiments/experiments/MODELS/stage1_cloud_R44_coarsesar.pt",
+  "source_sha256": "d1a9d185fd4c6ec867eab45f22c08ec9fa0effca28499476e6e6a4d620194945"
+ },
+ {
+  "file": "release/stage2_dehazenet2.safetensors",
+  "description": "Release Stage 2: DehazeNet2, cloud-guided, 3.41M parameters",
+  "tensors": 70,
+  "parameters": 3406997,
+  "bytes": 13633700,
+  "sha256": "993dee3457e4634090201afa3d526e0935b7b86d8f298cce395cdcb6a62ff20a",
+  "source": "05_isro_experiments/experiments/MODELS/stage2_dehaze_cloudguided.pt",
+  "source_sha256": "e075741888208e10244f268f983d9670cb2ff8091176498cafdbc1b15bc372a9"
+ },
+ {
+  "file": "liss4/warmstart_R35.safetensors",
+  "description": "Warm-start checkpoint (Table 2, Warm-start)",
+  "tensors": 576,
+  "parameters": 113772401,
+  "bytes": 455146476,
+  "sha256": "6edbac44e2a0e8f74e5b30d108e16e869cf5ce51aa02f81da4dae79c63c8186d",
+  "source": "05_isro_experiments/experiments/MODELS/baseline_R35.pt",
+  "source_sha256": "b6220cecd431c541989bf1d81716c8185246e4aea94c45b2579c7430a47da6de"
+ },
+ {
+  "file": "liss4/dev_R46_texture.safetensors",
+  "description": "Texture-tuned development checkpoint of Figures 1 and 8 (map mode)",
+  "tensors": 582,
+  "parameters": 113966609,
+  "bytes": 455923860,
+  "sha256": "05bd907427a44ee1e8616df1566574a4adc7b61c225656ac467e2fe6dddbc640",
+  "source": "05_isro_experiments/experiments/MODELS/stage1_cloud_R46_chroma10.pt",
+  "source_sha256": "43bd3c7b3a846b0ca15881b5b4d814164caa3f6631394cabb72401360b85d793"
+ },
+ {
+  "file": "liss4/dev_d_ref_psnr_optimal.safetensors",
+  "description": "PSNR-optimal development checkpoint, no adversarial term (Sections 6.5, 6.6)",
+  "tensors": 582,
+  "parameters": 113966609,
+  "bytes": 455923868,
+  "sha256": "c789aaf49815979345e25597655c1cb3259460b151887303ebe3e8534d6505d8",
+  "source": "05_isro_experiments/experiments/MODELS/stage1_cloud_d_ref_maxPSNR.pt",
+  "source_sha256": "25ecc2117d94050b03bbac149562a461146575b8241017f2e5e63195ce6c95b2"
+ },
+ {
+  "file": "liss4/dehazenet_v1_fixed_alpha.safetensors",
+  "description": "Superseded fixed-alpha DehazeNet v1 (the haze numbers of Section 6.6)",
+  "tensors": 54,
+  "parameters": 1739110,
+  "bytes": 6960848,
+  "sha256": "6cb5a710ca1f65044418b43a140bae96e7d92ea793a44b726c54c914531e7683",
+  "source": "05_isro_experiments/experiments/MODELS/stage2_dehaze.pt",
+  "source_sha256": "ec3b431d2efafe0389ddda63e813acdf236ae33c7bc3327927b11a85fbef32b8"
+ },
+ {
+  "file": "liss4_equal_budget/dsen2cr.safetensors",
+  "description": "DSen2-CR (our re-implementation) after the equal-budget LISS-IV fine-tune (Table 2, middle block)",
+  "tensors": 54,
+  "parameters": 3698947,
+  "bytes": 14800676,
+  "sha256": "e9deed15ba6fc933b476ed9046445c18902da1921457694ceddee60906e539b7",
+  "source": "the authors' working repository weights/liss4_equal_budget",
+  "source_sha256": "5a8b7b6626c229a371594ffb23405990cdccdecdc661f174e18b6cca9190fc68"
+ },
+ {
+  "file": "liss4_equal_budget/glfcr.safetensors",
+  "description": "GLF-CR (our re-implementation) after the equal-budget LISS-IV fine-tune (Table 2, middle block)",
+  "tensors": 78,
+  "parameters": 7430931,
+  "bytes": 29730484,
+  "sha256": "83c7c9274e972935f4cd9d59bb308081d618528f2ceb3a5afc5ce34575fce2a7",
+  "source": "the authors' working repository weights/liss4_equal_budget",
+  "source_sha256": "4054ba4038e73835e0e0815e0e8b36a52baae451cafef384d822f18414a4ae14"
+ },
+ {
+  "file": "liss4_equal_budget/uncrtaints.safetensors",
+  "description": "UnCRtainTS (our re-implementation) after the equal-budget LISS-IV fine-tune (Table 2, middle block)",
+  "tensors": 80,
+  "parameters": 7431078,
+  "bytes": 29731240,
+  "sha256": "4859d05a4ba90d543da8eb948d630266e3c88747e24c11ae30c4ef08edaca65e",
+  "source": "the authors' working repository weights/liss4_equal_budget",
+  "source_sha256": "d596b81f710d9d1d58db8372fdbb89fd96e41f0724fe03b3a4c82c360ad8fa23"
+ },
+ {
+  "file": "liss4_equal_budget/diffcr.safetensors",
+  "description": "DiffCR (our re-implementation) after the equal-budget LISS-IV fine-tune (Table 2, middle block)",
+  "tensors": 88,
+  "parameters": 8799843,
+  "bytes": 35207124,
+  "sha256": "8dd7bdde56990464379eb5dc58e203c856acfc2d155f9a5d6b21f23cae36ca2b",
+  "source": "the authors' working repository weights/liss4_equal_budget",
+  "source_sha256": "47d1c57da4f443d682961ab335bbd31110fbd9cb708a68c7c3f329bdc8592732"
+ },
+ {
+  "file": "liss4_equal_budget/fusionnet.safetensors",
+  "description": "FusionNet (ours) after the equal-budget LISS-IV fine-tune (Table 2, middle block)",
+  "tensors": 422,
+  "parameters": 69398458,
+  "bytes": 277636400,
+  "sha256": "1dafbfd79fbe7c736ce5a3f84730121ebabf8c27bcc0b20deadb324c7946f024",
+  "source": "the authors' working repository weights/liss4_equal_budget",
+  "source_sha256": "a688bbffcda3be949b1909a2d006f2e57d2ca55abb8520449433b3a8218e93e4"
+ },
+ {
+  "file": "sen12mscr/fusionnet.safetensors",
+  "description": "FusionNet (ours), trained by us on SEN12MS-CR (Table 3)",
+  "tensors": 422,
+  "parameters": 69398458,
+  "bytes": 277636352,
+  "sha256": "97758c4d1a8e0beb7cd42a4ee1d4d1b2d343b250cee944f7b2f182b6016eef2a",
+  "source": "09_deliverables/main/runs__fusionnet__best.pt",
+  "source_sha256": "63f6b3c2d6d6c7d1aaa4ac8504a1f9b142d553db59d3a1f1c356291bb6be0e3e"
+ },
+ {
+  "file": "sen12mscr/cloudbridge.safetensors",
+  "description": "CloudBridge (ours), trained by us on SEN12MS-CR (Table 3)",
+  "tensors": 88,
+  "parameters": 8799843,
+  "bytes": 35207060,
+  "sha256": "ada2287514b10f5a6f121c9b733852d75b40308a2c0443cc3d70d2ed3be1a886",
+  "source": "09_deliverables/main/runs__bridge__best.pt",
+  "source_sha256": "391302b5c624431eca52a017695da20794d0203dffdf3340d3b072652000c201"
+ },
+ {
+  "file": "sen12mscr/dsen2cr.safetensors",
+  "description": "DSen2-CR (our re-implementation), trained by us on SEN12MS-CR (Table 3)",
+  "tensors": 54,
+  "parameters": 3698947,
+  "bytes": 14800628,
+  "sha256": "4c58916f43d8fd93e16e001ec6055ff2b1e686db689708ccbe8c4c2bcbf3f051",
+  "source": "09_deliverables/main/runs__dsen2cr__best.pt",
+  "source_sha256": "585a7cb8092c15814e242da937dfa33cbdda68722835e0174b08fb27a9a5987d"
+ },
+ {
+  "file": "sen12mscr/glfcr.safetensors",
+  "description": "GLF-CR (our re-implementation), trained by us on SEN12MS-CR (Table 3)",
+  "tensors": 78,
+  "parameters": 7430931,
+  "bytes": 29730436,
+  "sha256": "3818f69c76fe4e6717ef634c3c23f29a1a1a245a21f930446c0af3a070b79333",
+  "source": "09_deliverables/main/runs__glfcr__best.pt",
+  "source_sha256": "4aea607d3a0ccbf4195507cac57ebb001bddd16ae983def76be082d9ffcb2922"
+ },
+ {
+  "file": "sen12mscr/uncrtaints.safetensors",
+  "description": "UnCRtainTS (our re-implementation), trained by us on SEN12MS-CR (Table 3)",
+  "tensors": 80,
+  "parameters": 7431078,
+  "bytes": 29731192,
+  "sha256": "402b09a805d6a2b935e9e4f3197e875e4e84405710e20ba8ba86a287e02da543",
+  "source": "09_deliverables/main/runs__uncrtaints__best.pt",
+  "source_sha256": "c6c1585f2db8d76a13003f4a8cb7bcc518a2080b085bf1a694786ff64fae8f5c"
+ },
+ {
+  "file": "sen12mscr/diffcr.safetensors",
+  "description": "DiffCR (our re-implementation), trained by us on SEN12MS-CR (Table 3)",
+  "tensors": 88,
+  "parameters": 8799843,
+  "bytes": 35207068,
+  "sha256": "15e267e9c28fc7ad68f409d1a2c938e52fa1d7854352b937d805c91bbbcbfb1b",
+  "source": "09_deliverables/main/runs__diffcr__best.pt",
+  "source_sha256": "66a59d0260227f258bce0b83109f5ef1920f5a1239a6cbe4d3e2b1f1149d6ea7"
+ }
+]

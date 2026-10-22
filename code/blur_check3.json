@@ -1,0 +1,57 @@
+{
+ "flat": {
+  "psnr": 33.0742,
+  "ssim": 0.8939,
+  "detail": 0.0
+ },
+ "blur1": {
+  "psnr": 46.5628,
+  "ssim": 0.9845,
+  "detail": 0.546
+ },
+ "blur2": {
+  "psnr": 41.4698,
+  "ssim": 0.9532,
+  "detail": 0.3113
+ },
+ "blur4": {
+  "psnr": 38.5312,
+  "ssim": 0.9259,
+  "detail": 0.1637
+ },
+ "blur8": {
+  "psnr": 36.6751,
+  "ssim": 0.9128,
+  "detail": 0.0833
+ },
+ "blur16": {
+  "psnr": 35.383,
+  "ssim": 0.9064,
+  "detail": 0.0412
+ },
+ "Cloudy_input": {
+  "psnr": 13.9795,
+  "ssim": 0.4978,
+  "detail": 1.1905
+ },
+ "Inpainting_(Telea)": {
+  "psnr": 15.7902,
+  "ssim": 0.536,
+  "detail": 0.9931
+ },
+ "Mean-colour_floor": {
+  "psnr": 33.0742,
+  "ssim": 0.8939,
+  "detail": 0.0
+ },
+ "R35_Stage_A": {
+  "psnr": 32.8151,
+  "ssim": 0.9007,
+  "detail": 0.5812
+ },
+ "R44_(shipped)": {
+  "psnr": 34.9462,
+  "ssim": 0.9182,
+  "detail": 0.8547
+ }
+}

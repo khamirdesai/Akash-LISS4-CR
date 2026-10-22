@@ -1,0 +1,102 @@
+{
+ "n_tiles": 1024,
+ "detector": {
+  "thin/a50": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "iou": 0.0
+  },
+  "thin/a10": {
+   "precision": 0.989615937737924,
+   "recall": 0.0037196263569227632,
+   "iou": 0.003719481185114953
+  },
+  "ordinary/a50": {
+   "precision": 0.9989506457588678,
+   "recall": 0.7660226473798265,
+   "iou": 0.7654067448544625
+  },
+  "ordinary/a10": {
+   "precision": 0.998968098418789,
+   "recall": 0.5589072653685542,
+   "iou": 0.5585847759207894
+  },
+  "opaque/a50": {
+   "precision": 1.0,
+   "recall": 0.8248212516652367,
+   "iou": 0.8248212516652367
+  },
+  "opaque/a10": {
+   "precision": 1.0,
+   "recall": 0.8248212516652367,
+   "iou": 0.8248212516652367
+  },
+  "all/a50": {
+   "precision": 0.9979757566803384,
+   "recall": 0.8039498365596741,
+   "iou": 0.8026409771409236
+  },
+  "all/a10": {
+   "precision": 0.9996339942083159,
+   "recall": 0.5406760533671638,
+   "iou": 0.5405690406859618
+  }
+ },
+ "trust": {
+  "thin/observed": {
+   "psnr_out": 21.368517435912366,
+   "psnr_floor": 32.4443679872257,
+   "pixel_share": 0.9978716914984329
+  },
+  "thin/reconstructed": {
+   "psnr_out": 24.314214208612327,
+   "psnr_floor": 27.014368235050856,
+   "pixel_share": 0.0021283085015671092
+  },
+  "ordinary/observed": {
+   "psnr_out": 18.807315201505556,
+   "psnr_floor": 32.70379117761203,
+   "pixel_share": 0.5692996584911966
+  },
+  "ordinary/reconstructed": {
+   "psnr_out": 22.102875275594197,
+   "psnr_floor": 32.5012642849898,
+   "pixel_share": 0.4139933628318584
+  },
+  "ordinary/extrapolated": {
+   "psnr_out": 28.034640887071486,
+   "psnr_floor": 32.495246226819475,
+   "pixel_share": 0.01670697867694506
+  },
+  "opaque/observed": {
+   "psnr_out": 16.042058203656417,
+   "psnr_floor": 32.22379527805895,
+   "pixel_share": 0.17517874833476338
+  },
+  "opaque/reconstructed": {
+   "psnr_out": 19.975281765459656,
+   "psnr_floor": 32.16320650234365,
+   "pixel_share": 0.761341293423162
+  },
+  "opaque/extrapolated": {
+   "psnr_out": 25.005691507592346,
+   "psnr_floor": 31.875147505169686,
+   "pixel_share": 0.0634799582420746
+  },
+  "all/observed": {
+   "psnr_out": 19.582464692086813,
+   "psnr_floor": 32.5037124621472,
+   "pixel_share": 0.5780106782913208
+  },
+  "all/reconstructed": {
+   "psnr_out": 20.60768257218577,
+   "psnr_floor": 32.259507293153256,
+   "pixel_share": 0.3950091153383255
+  },
+  "all/extrapolated": {
+   "psnr_out": 25.477471082124474,
+   "psnr_floor": 31.995254599189195,
+   "pixel_share": 0.0269802063703537
+  }
+ }
+}

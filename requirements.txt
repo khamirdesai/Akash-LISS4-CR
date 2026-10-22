@@ -1,0 +1,14 @@
+# Loading, scoring and the released models
+numpy
+torch
+datasets
+huggingface_hub
+pyarrow
+pandas
+safetensors
+timm
+opencv-python
+requests
+# Figures and the TorchGeo loader (optional)
+matplotlib
+torchgeo

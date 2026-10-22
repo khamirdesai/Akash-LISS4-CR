@@ -1,0 +1,25 @@
+{
+ "source_files": 80438,
+ "excluded": 163,
+ "excluded_present_in_source": 163,
+ "release_listing_files": 80275,
+ "source_minus_excluded_vs_listing": {
+  "missing": [],
+  "extra": [],
+  "changed": []
+ },
+ "mirror_files": 80279,
+ "mirror_vs_listing": {
+  "missing": [],
+  "missing_count": 0,
+  "mismatch": [],
+  "mismatch_count": 0,
+  "extra": [
+   ".gitattributes",
+   "README.md",
+   "_mirror/excluded.json",
+   "_mirror/listing.parquet"
+  ]
+ },
+ "mirror_bytes_by_path": 8464839968166
+}

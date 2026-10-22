@@ -1,0 +1,53 @@
+{
+ "done": true,
+ "clean": true,
+ "lead": "Every tile of curated and pool was decoded and compared with the archive it came from, and every byte of the archive was read back and hashed. Nothing failed.",
+ "checks": [
+  {
+   "ok": true,
+   "title": "Every curated and pool tile matches its source",
+   "text": "2,790,692 of 2,790,692 tiles in 5,476 Parquet files, decoded one by one. Cloudy, clear and cloud opacity equal the archive arrays bit for bit; radar and terrain equal the training crop of the scene's stores; curated's coherence, weight and harmonisation equal the source. Mismatching tiles: 0."
+  },
+  {
+   "ok": true,
+   "title": "Every row and every field is accounted for",
+   "text": "Pair, location, both dates, cloud class, position, shard and split equal the index for every row, and each of the 2,790,692 index rows appears exactly once (0 missing, 0 duplicated or extra)."
+  },
+  {
+   "ok": true,
+   "title": "The bytes are the original's",
+   "text": "The 16,712 archive files those tiles are read from hash to the SHA-256 the original archive records, and all 5,476 Parquet files hash to the SHA-256 the Hub records."
+  },
+  {
+   "ok": true,
+   "title": "The archive mirror is complete",
+   "text": "The original holds 80,438 files. All 80,275 published paths are present with the original size and hash. The other 163 files (1.6 GB: browser profiles, shell histories, assistant and transfer logs, one editor state) were withheld because they held credentials or personal data."
+  },
+  {
+   "ok": true,
+   "title": "Every archive byte was read back",
+   "text": "38,735 of 38,735 distinct contents, all 4.90 TB, streamed back from the mirror and hashed again (SHA-256 for large files, the git blob hash for small ones). Failures: 0."
+  },
+  {
+   "ok": true,
+   "title": "The checker catches a one-bit change",
+   "text": "Flipping a single bit of one source tile makes exactly that tile fail, so a pass means the arrays are identical, not merely similar."
+  },
+  {
+   "ok": true,
+   "title": "The benchmark is what the paper scored",
+   "text": "All 3,008 benchmark and 259 real-cloud tiles, downloaded anonymously, equal the arrays the paper scored, bit for bit, with every tile index present once."
+  },
+  {
+   "ok": true,
+   "title": "The released models reproduce the paper",
+   "text": "The 12 checkpoints with stored per-tile scores, downloaded from the Hub and re-run on four benchmark tiles each, match the paper within 0.0001 dB."
+  },
+  {
+   "ok": true,
+   "title": "Value ranges are sane",
+   "text": "No tile exceeds the 10-bit range (0 cloudy, 0 clear), no clear tile is empty (0), cloud opacity stays in [0, 1] (0 outside) and radar and terrain are finite (0 non-finite crops). No radar or terrain crop needed edge padding."
+  }
+ ],
+ "rows": 2790692
+}

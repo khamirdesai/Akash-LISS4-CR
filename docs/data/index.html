@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash-LISS4-CR Data</title>
+<meta name="description" content="Download and use Akash-LISS4-CR: paired cloudy and clear LISS-IV tiles over North-East India with Sentinel-1 radar, terrain and exact ground truth, from a 3.4 GB benchmark to the 4.9 TB archive, with every model trained on it.">
+<meta property="og:title" content="Akash-LISS4-CR Data">
+<meta property="og:image" content="https://khamirdesai-akash-liss4-cr-data.static.hf.space/assets/mosaic_poster.jpg">
+<meta property="og:url" content="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data">
+<link rel="preload" as="image" href="assets/mosaic_poster.webp" fetchpriority="high">
+<link rel="preload" href="fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/IBMPlexMono-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/IBMPlexMono-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/IBMPlexMono-normal-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/IBMPlexMono-normal-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-italic-400-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-italic-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-italic-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/IBMPlexSans-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Newsreader-italic-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Newsreader-italic-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Newsreader-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --paper: #f6f5f1; --paper-2: #efede6; --card: #ffffff;
+  --ink: #15171c; --ink-2: #444952; --ink-3: #646a73; --rule: #e3e0d8; --rule-2: #cdc9bf;
+  --accent: #a3233a; --accent-soft: #f4e4e5; --base: #8d95a3; --floor: #a8740c;
+  --code-bg: #15171b; --code-ink: #e7e4dc; --code-dim: #8b8f98; --code-k: #c9a6ff; --code-s: #f2b880;
+  --shadow: 0 1px 2px rgba(20, 20, 30, .05), 0 8px 28px rgba(20, 20, 30, .06);
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1013; --paper-2: #15171b; --card: #181a1f;
+    --ink: #edebe5; --ink-2: #b9bbc1; --ink-3: #8a8e97; --rule: #25282e; --rule-2: #363a42;
+    --accent: #e5596f; --accent-soft: #2b161b; --base: #6f7786; --floor: #dca43c;
+    --code-bg: #0a0b0d; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 28px rgba(0, 0, 0, .35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1013; --paper-2: #15171b; --card: #181a1f;
+  --ink: #edebe5; --ink-2: #b9bbc1; --ink-3: #8a8e97; --rule: #25282e; --rule-2: #363a42;
+  --accent: #e5596f; --accent-soft: #2b161b; --base: #6f7786; --floor: #dca43c;
+  --code-bg: #0a0b0d; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 28px rgba(0, 0, 0, .35); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink-2); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, video, svg { display: block; max-width: 100%; }
+a { color: var(--ink); text-decoration-line: underline; text-decoration-color: var(--rule-2); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color .15s; }
+a:hover { text-decoration-color: var(--accent); }
+b, strong { color: var(--ink); font-weight: 600; }
+p code, li code { overflow-wrap: anywhere; }
+code { font: 400 .86em var(--mono); background: var(--paper-2); border: 1px solid var(--rule); border-radius: 5px; padding: .08em .36em; color: var(--ink); }
+h1, h2, h3 { color: var(--ink); margin: 0; font-weight: 500; }
+h2 { font: 500 clamp(30px, 3.6vw, 44px)/1.12 var(--serif); letter-spacing: -.012em; }
+h3 { font: 600 18px/1.35 var(--sans); }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+.prose { max-width: 700px; }
+.lead { font: 400 21px/1.55 var(--serif); color: var(--ink-2); max-width: 700px; margin-top: 16px; }
+.small { font-size: 14.5px; color: var(--ink-3); }
+
+/* header */
+.bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.bar.scrolled { border-bottom-color: var(--rule); }
+.bar .wrap { display: flex; align-items: center; gap: 28px; height: 54px; }
+.mark { font: 600 19px/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+.mark small { font: 500 12.5px var(--sans); color: var(--ink-3); margin-left: 8px; letter-spacing: 0; }
+.nav { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; flex: 1; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { font-size: 14px; color: var(--ink-3); text-decoration: none; white-space: nowrap; padding: 4px 0; border-bottom: 1.5px solid transparent; }
+.nav a:hover { color: var(--ink); }
+.nav a.on { color: var(--ink); border-bottom-color: var(--ink); }
+.barend { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.pill { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule-2); color: var(--ink); background: var(--card); font: 500 14px var(--sans); text-decoration: none; white-space: nowrap; transition: border-color .15s, background .15s; }
+.pill:hover { border-color: var(--ink-3); }
+.pill.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pill.solid:hover { opacity: .9; }
+.pill svg { width: 15px; height: 15px; flex: none; }
+.tbtn { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+
+/* hero */
+.hero { padding: 64px 0 24px; text-align: center; }
+.venue { font: 500 14px var(--sans); color: var(--accent); margin-bottom: 18px; }
+.hero h1 { font: 500 clamp(46px, 7vw, 84px)/1 var(--serif); letter-spacing: -.025em; }
+.subtitle { font: 400 clamp(20px, 2.2vw, 25px)/1.4 var(--serif); color: var(--ink-2); max-width: 760px; margin: 18px auto 0; }
+.authors { margin: 26px auto 0; max-width: 820px; font-size: 16px; color: var(--ink); line-height: 1.7; }
+.authors sup { color: var(--ink-3); font-size: 11px; margin-left: 1px; }
+.aff { margin: 4px auto 0; max-width: 860px; font-size: 14px; color: var(--ink-3); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+
+.film { margin: 44px auto 0; max-width: 1100px; text-align: left; }
+.film .frame { position: relative; border-radius: 14px; overflow: hidden; background: #d9dce0; aspect-ratio: 16 / 9; box-shadow: var(--shadow); }
+.film video, .film .frame > img { width: 100%; height: 100%; object-fit: cover; }
+.filmbar { display: flex; align-items: flex-start; gap: 18px; padding: 16px 2px 0; }
+.filmbar .cap { flex: 1; min-height: 52px; }
+.filmbar .cap b { display: block; font: 500 16px/1.4 var(--sans); }
+.filmbar .cap span { font-size: 14.5px; color: var(--ink-3); }
+.segs { display: flex; gap: 6px; padding-top: 7px; }
+.segs button { width: 34px; height: 4px; border-radius: 2px; border: 0; padding: 0; background: var(--rule-2); cursor: pointer; position: relative; overflow: hidden; }
+.segs button i { position: absolute; inset: 0; width: 0; background: var(--ink); }
+.play { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+
+/* sections */
+/* hero, two columns: the claim and its actions beside the film */
+.hero2 { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 44px; align-items: center; text-align: left; padding: 36px 0 0; }
+.hero2 .venue { margin-bottom: 14px; }
+.hero2 .venue a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.hero2 h1 { font-size: clamp(40px, 4vw, 58px); white-space: nowrap; }
+.hero2 .subtitle { margin: 14px 0 0; max-width: 34ch; font: 400 clamp(19px, 1.7vw, 23px)/1.4 var(--serif); color: var(--ink-2); }
+.lede { margin: 18px 0 0; max-width: 46ch; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--rule-2); background: var(--card);
+  color: var(--ink); font: 600 15px var(--sans); text-decoration: none; transition: transform .15s, border-color .15s, background .15s; }
+.btn:hover { border-color: var(--ink-3); transform: translateY(-1px); }
+.btn svg { width: 16px; height: 16px; }
+.btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.quick { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 20px 0 0; font-size: 14.5px; }
+.quick a { color: var(--ink-2); }
+.hero2 .film { margin: 0; max-width: none; }
+.byline { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); text-align: center; }
+.byline .authors { margin: 0 auto; max-width: none; font-size: 15px; }
+.byline .aff { font-size: 13.5px; }
+.byline + .brief { margin-top: 36px; }
+
+section { padding: 96px 0 0; }
+section[id] { content-visibility: auto; contain-intrinsic-size: auto 1200px; }   /* off-screen sections skip layout until near view */
+html.cv-off section[id] { content-visibility: visible; }   /* exact positions for in-page jumps */
+.sechead { max-width: 760px; margin-bottom: 40px; }
+.sechead .kicker { font: 500 14px var(--sans); color: var(--ink-3); margin-bottom: 12px; display: block; }
+hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+.brief { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 72px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.brief > div { padding: 30px 28px 30px 0; }
+.brief > div + div { padding-left: 28px; border-left: 1px solid var(--rule); }
+.brief b { display: block; font: 500 44px/1 var(--serif); letter-spacing: -.02em; margin-bottom: 12px; }
+.brief p { margin: 0; font-size: 16px; }
+
+figure { margin: 0; }
+.fig { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.fig img { width: 100%; height: auto; }
+.figpad img { padding: 14px; }
+figcaption, .cap2 { font-size: 15px; color: var(--ink-3); margin-top: 12px; max-width: 760px; line-height: 1.6; }
+figcaption b, .cap2 b { color: var(--ink-2); font-weight: 600; }
+
+/* anatomy of a tile */
+.anat { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: start; }
+.eqfig { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 26px; }
+.eqrow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 12px; }
+.eqrow figure img { border-radius: 8px; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.eqrow figure figcaption { margin-top: 8px; font-size: 13.5px; text-align: center; color: var(--ink-2); }
+.op { font: 400 26px var(--serif); color: var(--ink-3); padding-bottom: 26px; }
+.eqline { font: 400 italic 20px var(--serif); color: var(--ink); text-align: center; margin: 22px 0 4px; }
+.eqline span { font-style: normal; font-family: var(--sans); font-size: 14px; color: var(--ink-3); display: block; margin-top: 4px; }
+.aux { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 12px; margin-top: 22px; padding-top: 20px; border-top: 1px dashed var(--rule-2); align-items: center; }
+.aux img { border-radius: 8px; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.aux figcaption { margin-top: 6px; font-size: 13.5px; text-align: center; color: var(--ink-2); }
+.aux p { margin: 0; font-size: 14.5px; color: var(--ink-3); }
+.spec { margin: 0; display: grid; grid-template-columns: 150px 1fr; border-top: 1px solid var(--rule); }
+.spec dt, .spec dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+.spec dt { color: var(--ink-3); }
+.spec dd { color: var(--ink); }
+
+/* rules */
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; counter-reset: r; }
+.rules > div { padding: 26px 0 22px; border-top: 1px solid var(--rule); position: relative; padding-left: 52px; }
+.rules > div::before { counter-increment: r; content: counter(r); position: absolute; left: 0; top: 20px; font: 500 34px/1 var(--serif); color: var(--accent); }
+.rules h3 { margin-bottom: 8px; }
+.rules p { margin: 0; font-size: 16px; }
+
+/* chart */
+.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 24px 18px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: var(--paper-2); border: 1px solid var(--rule); }
+.seg button { border: 0; background: transparent; color: var(--ink-2); font: 500 14px var(--sans); padding: 7px 13px; border-radius: 7px; cursor: pointer; }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.ctlrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 8px; }
+.ctlrow .sp { flex: 1; }
+.legend { display: flex; gap: 16px; font-size: 14px; color: var(--ink-3); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.svgbox { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+.panel { min-width: 0; }
+.svgbox svg { width: 100%; height: auto; font-family: var(--sans); }
+.note { font-size: 14.5px; color: var(--ink-3); margin: 6px 0 0; }
+.tip { position: fixed; z-index: 30; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 13.5px; padding: 8px 11px; border-radius: 8px; max-width: 260px; line-height: 1.45; }
+.tip b { color: var(--paper); }
+
+details.more { margin-top: 16px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+details.more > summary { cursor: pointer; padding: 14px 0; font: 500 15.5px var(--sans); color: var(--ink); list-style: none; display: flex; align-items: center; gap: 10px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; font: 400 20px/1 var(--sans); color: var(--ink-3); width: 14px; }
+details.more[open] > summary::before { content: "−"; }
+details.more > div, details.more > p { padding-bottom: 18px; }
+
+.tbl { overflow-x: auto; }
+.tbl.soft td:last-child { white-space: normal; }
+.tbl.soft td:last-child a { white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font: 500 13.5px var(--sans); color: var(--ink-3); padding: 10px 12px; border-bottom: 1px solid var(--rule-2); white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); color: var(--ink); white-space: nowrap; vertical-align: top; }
+td.w { white-space: normal; color: var(--ink-2); min-width: 240px; }
+.n { text-align: right; }
+tr.ours td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
+tr.best td { font-weight: 600; }
+tr.floor td { color: var(--floor); }
+td.above { color: var(--ink); }
+td.below { color: var(--ink-3); }
+
+/* compare viewer */
+.viewer { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.ba { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; cursor: ew-resize; user-select: none; touch-action: pan-y; background: var(--paper-2); }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ba .top { clip-path: inset(0 0 0 50%); }
+.ba .line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); pointer-events: none; }
+.ba .knob { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 999px; background: #fff; color: #15171c; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); pointer-events: none; }
+.ba .tag { position: absolute; bottom: 12px; font: 500 12.5px var(--sans); color: #fff; background: rgba(15, 16, 19, .62); padding: 4px 9px; border-radius: 6px; pointer-events: none; }
+.ba .tag.l { left: 12px; } .ba .tag.r { right: 12px; }
+.side h3 { font: 500 24px/1.25 var(--serif); margin: 4px 0 6px; }
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 16px 0; }
+.thumbs button { padding: 0; border: 2px solid transparent; border-radius: 7px; overflow: hidden; cursor: pointer; background: none; aspect-ratio: 1; }
+.thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs button[aria-pressed="true"] { border-color: var(--ink); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14.5px; margin: 14px 0; }
+.kv span { color: var(--ink-3); }
+.kv b { font-weight: 500; text-align: right; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 22px 18px; display: flex; flex-direction: column; }
+.card .k { font-size: 13.5px; color: var(--ink-3); }
+.card h3 { margin: 6px 0 10px; }
+.card .score { font: 500 40px/1 var(--serif); color: var(--ink); letter-spacing: -.02em; }
+.card .score small { font: 400 16px var(--sans); color: var(--ink-3); margin-left: 4px; }
+.card p { font-size: 15px; margin: 12px 0 14px; flex: 1; }
+.card a.go { font: 500 14.5px var(--sans); text-decoration: none; color: var(--ink); }
+.card a.go::after { content: " →"; color: var(--ink-3); }
+.card.hi { border-color: var(--ink); }
+
+.code { position: relative; background: var(--code-bg); color: var(--code-ink); border-radius: 12px; }
+.code pre { margin: 0; padding: 20px 84px 20px 22px; overflow-x: auto; font: 400 13.5px/1.7 var(--mono); }
+.code .k { color: var(--code-k); } .code .s { color: var(--code-s); } .code .c { color: var(--code-dim); }
+.copy { position: absolute; top: 10px; right: 10px; border: 1px solid #3a3d44; background: #1f2126; color: #c9c6be; font: 500 12.5px var(--sans); padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+.copy:hover { color: #fff; }
+
+/* tiers */
+.tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tcard { display: flex; flex-direction: column; align-items: flex-start; text-align: left; font: inherit; color: var(--ink-2); cursor: pointer;
+  background: transparent; border: 1px solid var(--rule); border-radius: 14px; padding: 20px 20px 18px; transition: border-color .15s, background .15s, box-shadow .15s; }
+.tcard:hover { border-color: var(--rule-2); }
+.tcard[aria-pressed="true"] { background: var(--card); border-color: var(--ink); box-shadow: var(--shadow); }
+.tname { font: 500 24px/1.2 var(--serif); color: var(--ink); }
+.tcfg { font: 400 13px var(--mono); color: var(--ink-3); margin-top: 4px; }
+.tcount { font: 500 30px/1.05 var(--serif); color: var(--ink); margin-top: 22px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.tunit { font-size: 14px; color: var(--ink-3); }
+.tspec { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 7px 12px; width: 100%; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13.5px; line-height: 1.35; }
+.tspec span { color: var(--ink-3); white-space: nowrap; }
+.tspec b { color: var(--ink); font: 600 13.5px/1.35 var(--sans); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tunit { margin-bottom: 18px; }
+.tpanel { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px 40px; align-items: start;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 24px 26px; }
+.twhat { font: 400 18px/1.55 var(--serif); color: var(--ink); margin: 0 0 12px; }
+.tin { margin: 0 0 14px; padding: 0; list-style: none; font-size: 15px; }
+.tin li { padding: 5px 0 5px 22px; position: relative; border-top: 1px solid var(--rule); }
+.tin li:first-child { border-top: 0; }
+.tin li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.tcite { margin: 0; font-size: 14px; color: var(--ink-3); overflow-wrap: anywhere; }
+.tpr .small { margin: 10px 0 0; }
+.tpanel .code pre { font-size: 13px; padding: 16px 72px 16px 18px; }
+.tpanel .code .copy { top: 8px; right: 8px; }
+
+/* release */
+.rel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--rule); }
+.rel > div { padding: 24px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.rel h3 { margin-bottom: 12px; }
+.rel p { font-size: 15.5px; margin-bottom: 10px; }
+.vt { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+.vt th { text-align: left; font-weight: 500; color: var(--ink-3); border-bottom: 1px solid var(--rule); padding: 6px 10px 6px 0; }
+.vt td { padding: 8px 10px 8px 0; color: var(--ink); overflow-wrap: anywhere; }
+.doclist { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.doclist li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--rule); }
+.doclist li:first-child { border-top: 0; }
+.doclist span { color: var(--ink-3); }
+.abs p:first-child { font: 400 19px/1.65 var(--serif); color: var(--ink); text-align: justify; hyphens: auto; }
+
+.getcode { margin-bottom: 16px; }
+.links.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.flagline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 28px; padding: 18px 22px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--rule); text-decoration: none; color: var(--ink-2); box-shadow: var(--shadow); }
+.flagline:hover { border-color: var(--ink-3); }
+.flagline .badge { font: 600 12px var(--sans); letter-spacing: .03em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 3px 10px; border-radius: 999px; }
+.flagline b { font: 600 17px var(--sans); color: var(--ink); }
+.flagline span:last-child { font-size: 14.5px; }
+.dhero .cta { margin-top: 22px; }
+.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.links a { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; transition: border-color .15s; }
+.links a:hover { border-color: var(--ink-3); }
+.links a b { display: block; font-size: 15.5px; }
+.links a span { display: block; font-size: 13.5px; color: var(--ink-3); margin-top: 4px; overflow-wrap: anywhere; }
+ul.plain { margin: 0; padding-left: 18px; }
+ul.plain li { margin-bottom: 6px; }
+
+footer { margin-top: 110px; border-top: 1px solid var(--rule); padding: 28px 0 40px; font-size: 14px; color: var(--ink-3); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* data portal extras */
+.dhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 52px; align-items: center; padding: 36px 0 0; }
+.dhero h1 { font: 500 clamp(40px, 4.4vw, 58px)/1.04 var(--serif); letter-spacing: -.022em; white-space: nowrap; }
+.dhero .subtitle { margin: 18px 0 0; text-align: left; }
+.dhero .actions { justify-content: flex-start; }
+.dhero .film { margin: 0; }
+.dhero .film .frame { aspect-ratio: 1316 / 824; background: var(--paper-2); }
+.facts { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 56px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.facts div { padding: 20px 16px 18px 0; }
+.facts div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+.facts b { display: block; font: 500 28px/1.1 var(--serif); letter-spacing: -.01em; }
+.facts span { font-size: 13.5px; color: var(--ink-3); }
+.layers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.layers figure img, .layers .none { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--paper-2); }
+.layers .none { display: grid; place-items: center; font-size: 13px; color: var(--ink-3); text-align: center; padding: 10px; }
+.layers figcaption { margin-top: 8px; font-size: 13.5px; }
+.layers figcaption b { display: block; color: var(--ink); font-weight: 500; }
+.tmeta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14.5px; }
+.tmeta span { color: var(--ink-3); margin-right: 6px; }
+.dots { display: flex; gap: 4px; flex-wrap: wrap; }
+.dots button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink-2); font: 500 13px var(--sans); cursor: pointer; }
+.dots button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tall { max-height: 560px; overflow: auto; border: 1px solid var(--rule); border-radius: 12px; }
+.tall thead th { position: sticky; top: 0; background: var(--card); z-index: 1; }
+.tall table { background: var(--card); }
+.fam { font-size: 12.5px; color: var(--ink-3); }
+.dup { font-size: 12px; color: var(--ink-3); }
+th.sort { cursor: pointer; }
+th.sort:hover { color: var(--ink); }
+input[type="search"] { height: 36px; border-radius: 9px; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink); padding: 0 12px; font: 400 14.5px var(--sans); min-width: 240px; }
+.chk { font-size: 14.5px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; }
+.checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+.checks > div { padding: 18px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 26px 1fr; gap: 12px; }
+.checks .ok { width: 22px; height: 22px; border-radius: 999px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 13px; margin-top: 2px; }
+.checks .ok.wait { background: var(--rule-2); color: var(--ink-2); }
+.checks h3 { font-size: 16px; margin-bottom: 4px; }
+.checks p { margin: 0; font-size: 15px; }
+.faq details { border-top: 1px solid var(--rule); }
+.faq details:last-child { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; padding: 16px 0; font: 500 17px var(--sans); color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--ink-3); font-weight: 400; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { max-width: 760px; font-size: 16px; }
+
+@media (max-width: 980px) {
+  .hero2 { grid-template-columns: minmax(0, 1fr); }
+  .hero2 .subtitle, .lede { max-width: none; }
+  .anat, .viewer, .dhero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tpanel { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(3, 1fr); }
+  .facts div:nth-child(4) { border-left: 0; padding-left: 0; }
+  .facts div:nth-child(n+4) { border-top: 1px solid var(--rule); }
+  .layers { grid-template-columns: repeat(3, 1fr); }
+  .links, .links.three { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .nav { display: none; }
+  .mark small { display: none; }
+  .hero { padding-top: 40px; }
+  .hero2 { padding-top: 24px; gap: 22px; }
+  .cta .btn { flex: 1 1 auto; justify-content: center; }
+  .byline { text-align: left; }
+  .filmbar { flex-wrap: wrap; }
+  .filmbar .cap { flex: 1 1 100%; order: 2; }
+  .segs { flex: 1; }
+  section { padding-top: 72px; }
+  .brief, .cards, .rules, .two, .checks, .links, .links.three, .rel { grid-template-columns: minmax(0, 1fr); }
+  .doclist li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .abs p:first-child { font-size: 17.5px; text-align: left; }
+  .vt { font-size: 13px; }
+  .vt { display: block; overflow-x: auto; }
+  .vt th, .vt td { padding-right: 6px; }
+  .brief > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .eqfig { padding: 16px; }
+  .eqrow { gap: 6px; }
+  .op { font-size: 20px; }
+  .aux { grid-template-columns: 1fr 1fr; }
+  .aux p { grid-column: 1 / -1; }
+  .spec { grid-template-columns: 120px 1fr; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(n) { border-left: 0; padding-left: 0; }
+  .facts div:nth-child(odd) { padding-right: 12px; }
+  .facts div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--rule); }
+  .facts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .layers { grid-template-columns: 1fr 1fr; }
+  .tiers { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .tbl.stack { overflow: visible; }
+  .tbl.stack thead { display: none; }
+  .tbl.stack tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .tbl.stack td { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 3px 0; border: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+  .tbl.stack td::before { content: attr(data-label); color: var(--ink-3); font-size: 13px; }
+  .tbl.stack td:first-child { font-weight: 600; }
+  .tbl.soft.stack tr { padding-left: 12px; }
+  .tbl.stack tr.ours { box-shadow: inset 2px 0 0 var(--accent); padding-left: 12px; }
+  .tbl.stack tr.ours td:first-child { box-shadow: none; }
+  .tcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 16px 18px; }
+  .tname, .tcfg { grid-column: 1; }
+  .tcount { grid-column: 2; grid-row: 1; margin-top: 0; font-size: 24px; text-align: right; justify-self: end; }
+  .tunit { grid-column: 2; grid-row: 2; text-align: right; justify-self: end; }
+  .tspec { grid-column: 1 / -1; margin-top: 12px; padding-top: 12px; }
+  .tunit { margin-bottom: 0; }
+  .tpanel .code pre { font-size: 12px; }
+  .tpanel { padding: 18px 16px; }
+  .lead { font-size: 19px; }
+  .barend .pill span { display: none; }
+  input[type="search"] { min-width: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* flagship model */
+.flag { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; align-items: center; background: var(--ink); color: var(--paper); border-radius: 18px; padding: 40px 44px; box-shadow: var(--shadow); }
+.flag * { color: inherit; }
+.flag .badge { display: inline-flex; align-items: center; gap: 8px; font: 500 13px var(--sans); letter-spacing: .02em; padding: 5px 12px; border-radius: 999px; background: var(--accent); color: #fff; }
+.flag .badge svg { width: 13px; height: 13px; }
+.flag h3 { font: 500 clamp(28px, 3vw, 38px)/1.1 var(--serif); margin: 16px 0 8px; letter-spacing: -.01em; }
+.flag .sub { font-size: 15px; opacity: .72; margin: 0; }
+.flag .big { display: flex; align-items: baseline; gap: 14px; margin: 26px 0 6px; flex-wrap: wrap; }
+.flag .big b { font: 500 clamp(56px, 6vw, 76px)/1 var(--serif); letter-spacing: -.03em; color: var(--paper); }
+.flag .big span { font-size: 15px; opacity: .75; max-width: 220px; line-height: 1.4; }
+.flag .delta { display: inline-block; font: 500 14.5px var(--sans); padding: 4px 10px; border-radius: 8px; background: color-mix(in srgb, var(--paper) 12%, transparent); margin-bottom: 22px; }
+.flag .metrics { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+.flag .metrics div { padding: 12px 10px 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+.flag .metrics span { display: block; font-size: 12.5px; opacity: .65; }
+.flag .metrics b { font: 500 21px/1.3 var(--serif); color: var(--paper); }
+.flag .note2 { font-size: 13.5px; opacity: .7; margin: 14px 0 0; line-height: 1.55; }
+.flag .actions { justify-content: flex-start; margin-top: 24px; }
+.flag .pill { background: transparent; border-color: color-mix(in srgb, var(--paper) 35%, transparent); color: var(--paper); }
+.flag .pill.solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.flag .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.flag .strip img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.flag .strip figcaption { margin-top: 8px; font-size: 13px; text-align: center; opacity: .8; max-width: none; }
+.flag .stripcap { font-size: 13px; opacity: .65; margin: 14px 0 0; text-align: center; }
+.flag .arch { margin-top: 18px; background: #fff; border-radius: 10px; padding: 8px; }
+.flag .arch img { width: 100%; height: auto; border-radius: 6px; }
+.cards.two { grid-template-columns: repeat(2, 1fr); margin-top: 16px; }
+@media (max-width: 980px) { .flag { grid-template-columns: minmax(0, 1fr); padding: 30px 26px; gap: 30px; } }
+@media (max-width: 720px) { .flag { padding: 24px 18px; } .flag .metrics { grid-template-columns: repeat(2, 1fr); } .cards.two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org/", "@type": "Dataset", "name": "Akash-LISS4-CR", "alternateName": ["Akash-LISS4-CR LISS-IV cloud-removal dataset", "LISS-IV multimodal cloud-removal benchmark"], "description": "The first public paired cloud-removal dataset and benchmark for the Resourcesat-2/2A LISS-IV sensor (three VNIR bands, 5.8 m) over North-East India, 2012-2026. 2,790,692 co-registered 256 px tiles with Sentinel-1 VV/VH radar and Copernicus GLO-30 terrain; a 3,008-tile benchmark with exact same-date ground truth made by transplanting real LISS-IV cloud; a 259-tile real-cloud set; an acquisition-disjoint split; and a 4.9 TB archive of raw scenes, tile shards and every training run. Accepted at ICVGIP 2026 (ACM).", "url": "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR", "sameAs": ["https://doi.org/10.57967/hf/11073", "https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data", "https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR"], "keywords": ["LISS-IV", "Resourcesat", "cloud removal", "remote sensing", "SAR-optical fusion", "Sentinel-1", "multimodal", "benchmark", "earth observation", "India", "pretraining"], "license": "https://www.nrsc.gov.in/nrscnew/termsConditions.php", "isAccessibleForFree": true, "creator": [{"@type": "Person", "name": "Khamir Desai"}, {"@type": "Person", "name": "Daksh Rathod"}, {"@type": "Person", "name": "Harshil Tejot"}, {"@type": "Person", "name": "Avinash Chouhan"}, {"@type": "Person", "name": "Rosly B Lyngdoh"}, {"@type": "Person", "name": "Pankaj Kumar"}], "citation": "Desai, K., Rathod, D., Tejot, H., Chouhan, A., Lyngdoh, R. B., Kumar, P. and Mehta, M. Akash-LISS4-CR: A Multimodal Benchmark and Reconstruction Cascade for Cloud Removal in High-Resolution LISS-IV Imagery. ICVGIP 2026, ACM (to appear).", "spatialCoverage": {"@type": "Place", "name": "North-East India", "geo": {"@type": "GeoShape", "box": "21.7 90.9 29.0 95.9"}}, "temporalCoverage": "2012/2026", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/vnd.apache.parquet", "contentUrl": "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/tree/main/data"}], "includedInDataCatalog": {"@type": "DataCatalog", "name": "Hugging Face", "url": "https://huggingface.co/datasets"}, "identifier": "https://doi.org/10.57967/hf/11073", "version": "1.0", "datePublished": "2026-10-19", "subjectOf": [{"@type": "CreativeWork", "name": "Datasheet", "url": "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/blob/main/DATASHEET.md"}, {"@type": "CreativeWork", "name": "Croissant metadata", "url": "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/blob/main/croissant.json", "encodingFormat": "application/ld+json"}]}</script>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Akash-LISS4-CR<small>Data</small></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#get">Download</a><a href="#explore">Explore</a><a href="#use">Use</a><a href="#fields">Fields</a><a href="#splits">Splits</a>
+      <a href="#models">Models</a><a href="#verify">Checks</a><a href="#release">Release</a><a href="#faq">FAQ</a><a href="#cite">Cite</a>
+    </nav>
+    <div class="barend">
+      <a class="pill" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR" target="_blank" rel="noopener" aria-label="Project page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><span>Project page</span></a>
+      <button class="tbtn" id="theme" aria-label="Switch between light and dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+<div class="dhero">
+  <div>
+    <p class="venue" style="margin-bottom:14px">Dataset · version 1.0 · <a href="https://doi.org/10.57967/hf/11073" target="_blank" rel="noopener">DOI 10.57967/hf/11073</a></p>
+    <h1>Akash-LISS4-CR</h1>
+    <p class="subtitle">Paired cloudy and clear LISS-IV tiles over North-East India, each with Sentinel-1 radar, terrain and, for the benchmark, an exact same-date target.</p>
+    <div class="code" style="margin-top:26px"><button class="copy">Copy</button><pre><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"khamirdesai/Akash-LISS4-CR"</span>, <span class="s">"benchmark"</span>,
+                  split=<span class="s">"test"</span>)</pre></div>
+    <div class="cta">
+      <a class="btn primary" href="#get">Choose a tier<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR" target="_blank" rel="noopener">Dataset repo</a>
+    </div>
+    <p class="quick">
+      <a href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR#submit" target="_blank" rel="noopener">Benchmark your model</a>
+      <a href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models" target="_blank" rel="noopener">Models</a>
+      <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive" target="_blank" rel="noopener">Archive, 4.9&nbsp;TB</a>
+      <a href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR#abstract" target="_blank" rel="noopener">Paper · to appear</a>
+    </p>
+  </div>
+  <figure class="film">
+    <div class="frame"><video id="mv" autoplay muted loop playsinline preload="none" poster="assets/mosaic_poster.webp" aria-label="Forty benchmark tiles turning from their real-cloud input into their exact clear target">
+      <source data-src="assets/mosaic.webm" type="video/webm"><source data-src="assets/mosaic.mp4" type="video/mp4"></video></div>
+    <div class="filmbar"><div class="cap"><b>Forty benchmark tiles from across the test set</b><span>Each tile turns from its real-cloud input into its exact clear target, straight from the benchmark config. No model is involved.</span></div>
+      <button class="play" id="mplay" aria-label="Pause the video"></button></div>
+  </figure>
+</div>
+
+<div class="facts">
+  <div><b>3,008</b><span>benchmark tiles, exact target</span></div>
+  <div><b>259</b><span>genuinely cloudy tiles</span></div>
+  <div><b>244,473</b><span>curated tiles</span></div>
+  <div><b>2,546,219</b><span>pool tiles</span></div>
+  <div><b>66</b><span>locations, 2012–2026</span></div>
+  <div><b>4.90 TB</b><span>full archive</span></div>
+</div>
+
+
+<section id="get">
+  <div class="sechead"><h2>Choose by what you want to do</h2>
+    <p class="lead">Every tier is the same data at a different scope. Each tile carries its location, both acquisition dates, archive shard and position, so you can always trace it back to the raw scene.</p></div>
+  <div class="tiers" id="tiers"></div>
+  <p class="small" style="margin-top:16px">Download times are for the whole tier at 100 Mbit/s; the three Parquet tiers also stream, so nothing is downloaded up front.</p>
+</section>
+
+<section id="explore">
+  <div class="sechead"><h2>Inside one tile</h2>
+    <p class="lead">Twelve benchmark tiles straight from the published Parquet, with the release model's output beside the exact target.</p></div>
+  <div class="panel">
+    <div class="ctlrow">
+      <div class="seg" role="group" aria-label="Cloud regime" id="eregs"><button data-r="thin" aria-pressed="true">Thin</button><button data-r="ordinary" aria-pressed="false">Ordinary</button><button data-r="opaque" aria-pressed="false">Opaque</button></div>
+      <span class="sp"></span><div class="dots" id="tilepick" aria-label="Tile"></div>
+    </div>
+    <div class="layers" id="layers" style="margin-top:14px"></div>
+    <div class="tmeta" id="tmeta"></div>
+  </div>
+  <p class="small" style="margin-top:14px">The tiles are picked for visible structure from the highest margins over the floor in each regime, so they show the method at its best. The median tile scores 38.2 dB under thin cloud, 35.8 dB under ordinary cloud and 30.6 dB under opaque cloud.</p>
+</section>
+
+<section id="use">
+  <div class="sechead"><h2>Copy, paste, run</h2></div>
+  <div class="seg" role="tablist" id="tabs" style="margin-bottom:14px"></div>
+  <div class="code"><button class="copy">Copy</button><pre id="snippet"></pre></div>
+  <p class="small" id="snipnote" style="margin-top:12px"></p>
+</section>
+
+<section id="fields">
+  <div class="sechead"><h2>Fields</h2>
+    <p class="lead">Arrays are stored as <code>.npy</code> bytes, so values and dtypes are exact. Decode with <code>numpy.load(io.BytesIO(row[column]))</code>.</p></div>
+  <div class="tbl stack"><table>
+    <thead><tr><th>Column</th><th>benchmark · realcloud</th><th>curated · pool</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>cloudy</td><td>float16 [3,256,256], DN/1023</td><td>uint16 [3,256,256], 10-bit DN</td><td class="w">Cloudy LISS-IV tile, bands B2 B3 B4 (green, red, NIR)</td></tr>
+      <tr><td>target · clear</td><td>float16 [3,256,256]</td><td>uint16 [3,256,256]</td><td class="w">Exact ground truth (benchmark) or the clear acquisition of the same ground</td></tr>
+      <tr><td>cloud_opacity · alpha</td><td>float16 [256,256]</td><td>float16 [256,256]</td><td class="w">Real cloud opacity α in [0, 1]</td></tr>
+      <tr><td>radar</td><td>float16 [2,256,256]</td><td>float16 [2,64,64], 20 m</td><td class="w">Sentinel-1 VV, VH γ⁰ (dB in [−25, 0] scaled to [0, 1])</td></tr>
+      <tr><td>terrain</td><td>float16 [2,256,256]</td><td>float16 [2,64,64], 20 m</td><td class="w">GLO-30 elevation and hillshade. Curated and pool store elevation with 1.5 headroom: divide by 1.5 and clip to [0, 1]</td></tr>
+      <tr><td>pair_id, pair_name, location</td><td>string</td><td>string</td><td class="w">Pair key (location | clear date | cloudy date) and path/row/sub-scene</td></tr>
+      <tr><td>clear_date, cloudy_date</td><td>string</td><td>string</td><td class="w">Acquisition dates, ISO 8601</td></tr>
+      <tr><td>cloud_class, regime</td><td>string</td><td>cloud_class</td><td class="w">heavy / moderate / light, from pairing; regime thin / ordinary / opaque (benchmark)</td></tr>
+      <tr><td>archive_shard, shard_tile, y, x</td><td>string, int</td><td>string, int</td><td class="w">Where the tile lives in the archive and its position in the scene</td></tr>
+      <tr><td>split, coherent, weight, harmonisation_gain_bias</td><td>—</td><td>curated only</td><td class="w">Training split, coherence flag, sampling weight, per-band gain and bias [3,2]</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="splits">
+  <div class="sechead"><h2>Train and test share no acquisition</h2>
+    <p class="lead">Clear acquisitions recur across pairs, so a split by pair leaks: 80.4% of validation tiles would have a ground truth that is also a training target. Every set here is acquisition-disjoint from the 46 test pairs.</p></div>
+  <div class="tbl stack"><table>
+    <thead><tr><th>Set</th><th class="n">Tiles</th><th class="n">Pairs</th><th class="n">Locations</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>benchmark</td><td class="n">3,008</td><td class="n">46</td><td class="n">—</td><td class="w">Exact targets by cloud transplantation; 576 tiles from 9 pairs at locations absent from training</td></tr>
+      <tr><td>realcloud</td><td class="n">259</td><td class="n">9</td><td class="n">—</td><td class="w">Genuinely cloudy tiles with a harmonised clear partner; scored without a pixel reference</td></tr>
+      <tr><td>curated train</td><td class="n">166,319</td><td class="n" rowspan="3">270</td><td class="n" rowspan="3">53</td><td class="w">Heavy 107,193 · moderate 73,819 · light 63,461 across all three</td></tr>
+      <tr><td>curated validation</td><td class="n">62,799</td><td class="w">18 tiles also in train, counted there</td></tr>
+      <tr><td>curated test_pair</td><td class="n">15,355</td><td class="w">Tiles of the test pairs (not the benchmark itself)</td></tr>
+      <tr><td>pool</td><td class="n">2,546,219</td><td class="n">413</td><td class="n">52</td><td class="w">Every distinct tile sharing no acquisition with the test pairs</td></tr>
+    </tbody></table></div>
+  <div class="two" style="margin-top:40px">
+    <div><h3 style="margin-bottom:10px">Licence</h3><p>LISS-IV imagery and everything derived from it: <b>Source: NRSC, ISRO/DOS</b> (<a href="https://www.nrsc.gov.in" target="_blank" rel="noopener">www.nrsc.gov.in</a>), non-commercial use under the <a href="https://www.nrsc.gov.in/nrscnew/termsConditions.php" target="_blank" rel="noopener">NRSC terms</a>. Radar and terrain contain modified Copernicus Sentinel data and the Copernicus DEM GLO-30. Code: MIT.</p></div>
+    <div><h3 style="margin-bottom:10px">Known limits</h3><ul class="plain"><li>One region, North-East India, 2012–2026.</li><li>9.0% of benchmark tiles have no radar; pairs before October 2014 use later Sentinel-1 passes.</li><li>Cloud classes come from a quicklook at pairing time, not a calibrated cloud product.</li></ul></div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="sechead"><h2>Every model trained on this data</h2>
+    <p class="lead">From the release cascade down to every intermediate run, on LISS-IV and on SEN12MS-CR: 168 distinct checkpoints, with weights for 90 of them in safetensors behind one loader.</p></div>
+  <a class="flagline" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR#flagship" target="_blank" rel="noopener"><span class="badge">Flagship</span><b>Release cascade · 34.95 dB</b><span>FusionNet R44 + DehazeNet2, the only method above the 33.07 dB floor. Results, weights and code on the project page →</span></a>
+  <div class="cards two">
+    <div class="card"><span class="k">Best on SEN12MS-CR</span><h3>CloudBridge</h3><div class="score">32.91<small>dB</small></div><p>A diffusion bridge on FusionNet, first on the proxy benchmark. It is stochastic, so it is not in the cascade.</p><a class="go" href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/sen12mscr/cloudbridge.safetensors" target="_blank" rel="noopener">weights</a></div>
+    <div class="card"><span class="k">Best fine-tuned baseline</span><h3>FusionNet, equal budget</h3><div class="score">31.20<small>dB</small></div><p>Best of the five LISS-IV fine-tunes, and still below the floor.</p><a class="go" href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/liss4_equal_budget/fusionnet.safetensors" target="_blank" rel="noopener">weights</a></div>
+  </div>
+  <h3 style="margin:44px 0 12px">Scored in the paper</h3>
+  <div class="tbl soft stack"><table>
+    <thead><tr><th>Model</th><th>Trained on</th><th class="n">LISS-IV PSNR</th><th class="n">LISS-IV zero-shot</th><th class="n">SEN12MS-CR PSNR</th><th>Weights</th></tr></thead>
+    <tbody id="paper"></tbody></table></div>
+  <p class="small" style="margin-top:10px">LISS-IV: 3,008 benchmark tiles, floor 33.07 dB. SEN12MS-CR: n = 825, every model trained by us. DSen2-CR, GLF-CR, UnCRtainTS and DiffCR are our re-implementations.</p>
+
+  <h3 style="margin:44px 0 12px">All 168 checkpoints</h3>
+  <div class="ctlrow" id="catctl">
+    <div class="seg" role="group" aria-label="Training data"><button data-f="all" aria-pressed="true">All</button><button data-f="LISS-IV" aria-pressed="false">LISS-IV</button><button data-f="SEN12MS-CR" aria-pressed="false">SEN12MS-CR</button></div>
+    <label class="chk"><input type="checkbox" id="wonly"> weights only</label>
+    <span class="sp"></span><input id="q" type="search" placeholder="Search runs or architectures" aria-label="Search checkpoints">
+  </div>
+  <div class="tall" style="margin-top:12px"><table id="cat">
+    <thead><tr><th data-s="0" class="sort">Checkpoint</th><th data-s="2" class="sort">Architecture</th><th data-s="3" class="sort n">Parameters</th><th data-s="5" class="sort n">Run best</th><th>Download</th></tr></thead>
+    <tbody></tbody></table></div>
+  <p class="small" id="catnote" style="margin-top:10px"></p>
+</section>
+
+<section id="verify">
+  <div class="sechead"><h2>How we checked it</h2>
+    <p class="lead" id="vlead"></p></div>
+  <div class="checks" id="checks"></div>
+  <p class="small" style="margin-top:16px">The checks are scripts in the code repository: <a href="https://github.com/khamirdesai/Akash-LISS4-CR/blob/main/code/hf_release/verify_tiles.py" target="_blank" rel="noopener">verify_tiles.py</a> and <a href="https://github.com/khamirdesai/Akash-LISS4-CR/blob/main/code/hf_release/verify_archive.py" target="_blank" rel="noopener">verify_archive.py</a>. They read the Hub anonymously, as any user would.</p>
+</section>
+
+<section id="release">
+  <div class="sechead"><h2>Release, terms and maintenance</h2>
+    <p class="lead">Version 1.0 is fixed by its DOI. Everything a reviewer or a data steward needs to check is linked here.</p></div>
+  <div class="rel">
+    <div><h3>Version</h3>
+      <table class="vt"><thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Revision</th></tr></thead>
+        <tbody><tr><td>1.0</td><td>19 Oct 2026</td><td><a href="https://doi.org/10.57967/hf/11073" target="_blank" rel="noopener">10.57967/hf/11073</a></td><td><code>8563a37</code></td></tr></tbody></table>
+      <p>First release: <code>benchmark</code>, <code>realcloud</code>, <code>curated</code>, <code>pool</code>, the indexes, the scorer and the tools. Later commits add documentation and metadata only; the data files are unchanged.</p></div>
+    <div><h3>Documentation</h3>
+      <ul class="doclist">
+        <li><a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR" target="_blank" rel="noopener">Dataset card</a><span>configs, fields, protocol, leaderboard</span></li>
+        <li><a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/blob/main/DATASHEET.md" target="_blank" rel="noopener">Datasheet</a><span>the Datasheets for Datasets questions, answered</span></li>
+        <li><a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/blob/main/croissant.json" target="_blank" rel="noopener">Croissant metadata</a><span>machine-readable, with the Responsible AI fields</span></li>
+        <li><a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/viewer/archive_manifest" target="_blank" rel="noopener">Archive manifest</a><span>all 80,275 archive files with size and SHA-256</span></li>
+        <li><a href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR#abstract" target="_blank" rel="noopener">Paper</a><span>ICVGIP 2026, ACM, to appear</span></li>
+        <li><a href="https://github.com/khamirdesai/Akash-LISS4-CR/tree/main" target="_blank" rel="noopener">Code</a><span>builders, training, scorer, verification</span></li>
+      </ul></div>
+    <div><h3>Terms of use</h3>
+      <p><b>Imagery:</b> non-commercial use under the <a href="https://www.nrsc.gov.in/nrscnew/termsConditions.php" target="_blank" rel="noopener">NRSC terms</a>, with the attribution “Source: NRSC, ISRO/DOS”.</p>
+      <p><b>Radar and terrain:</b> contain modified Copernicus Sentinel data and the Copernicus DEM GLO-30.</p>
+      <p><b>Code:</b> MIT. <b>Citation:</b> the dataset and the paper, <a href="#cite">BibTeX below</a>.</p></div>
+    <div><h3>Maintenance and contact</h3>
+      <p>The authors maintain the dataset. Report a problem or submit a method in the <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/discussions" target="_blank" rel="noopener">dataset discussions</a> or as a <a href="https://github.com/khamirdesai/Akash-LISS4-CR/issues" target="_blank" rel="noopener">GitHub issue</a>; author emails are on page 1 of the paper.</p>
+      <p>Corrections are released as new versions with a changelog entry. Every earlier revision stays available by its commit, and the repository cannot be deleted while it carries a DOI.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="sechead"><h2>Questions</h2></div>
+  <div class="faq">
+    <details><summary>Is there a public dataset for cloud removal on LISS-IV imagery?</summary><p>Yes. Akash-LISS4-CR is the first public paired corpus for the Resourcesat-2/2A LISS-IV sensor: 2,790,692 co-registered 256 px tiles over North-East India, 2012–2026, each with Sentinel-1 radar and GLO-30 terrain, plus a 3,008-tile benchmark with exact, same-date ground truth. It is on Hugging Face as <code>khamirdesai/Akash-LISS4-CR</code>.</p></details>
+    <details><summary>How does it differ from SEN12MS-CR and AllClear?</summary><p>Both are built on Sentinel-2 (AllClear adds Landsat 8/9) and pair a cloudy image with a separate cloud-free acquisition. Akash-LISS4-CR is the only one on LISS-IV at 5.8 m, and its benchmark targets are exact: the same tile on the same date, under a real cloud layer cut from another acquisition of the same ground. Every method on it is read against a mean-colour floor and scored with one fixed scorer.</p></details>
+    <details><summary>Can I benchmark a new optical, SAR and DEM fusion architecture on it?</summary><p>Yes; that is what the benchmark is for. Every tile gives the cloudy LISS-IV image, Sentinel-1 VV/VH, terrain and the cloud opacity, the split shares no acquisition between train and test, and <code>tools/score.py</code> reports PSNR, cPSNR, SSIM, SAM and detail overall and per regime. Add your result to the leaderboard through a discussion on the dataset repo.</p></details>
+    <details><summary>Why transplant cloud instead of using real cloudy and clear pairs?</summary><p>The nearest clear pass of a cloudy scene is a median 234 days away, so the ground changes in between, and cross-date pairs are misregistered by about 600 pixels. Neither can score a pixel-level method. Transplanting a real cloud layer onto a clear tile of the same ground keeps the cloud real and makes the target exact. The <code>realcloud</code> set covers what transplantation cannot show.</p></details>
+    <details><summary>Which tier should I start with?</summary><p>Start with <code>benchmark</code> (3.4 GB) to score a method; it is bit-identical to what the paper scored. Train on <code>curated</code>. Use <code>pool</code> for pretraining at scale. Take the archive only if you need raw scenes, other tile shards or the original runs.</p></details>
+    <details><summary>Can I get a subset without downloading a whole config?</summary><p>Yes. Stream with <code>streaming=True</code>, or use <code>tools/fetch_tiles.py</code> in the dataset repo to read any selection by split, cloud class or location straight from the archive, radar and terrain included.</p></details>
+    <details><summary>Why are radar and terrain 64 × 64 in curated and pool?</summary><p>They are stored at their native 20 m, the crop the training code reads before resizing to 256. The benchmark stores them already resized, exactly as scored.</p></details>
+    <details><summary>Some tiles have no radar. Why?</summary><p>9.0% of benchmark tiles have no radar, and pairs from before October 2014 use later Sentinel-1 passes, since the mission began operating in 2014. Every method on the benchmark sees exactly the same inputs, so the comparison stays fair.</p></details>
+    <details><summary>Can I use it commercially?</summary><p>No. The imagery is distributed under the NRSC terms for non-commercial use, with the attribution "Source: NRSC, ISRO/DOS". The code is MIT.</p></details>
+    <details><summary>How should I cite it?</summary><p>Cite both the dataset and the paper; the BibTeX for each is <a href="#cite">below</a>. The paper is accepted at ICVGIP 2026 and will appear in the ACM proceedings, so until then cite it as to appear. The dataset's DOI is permanent and resolves to this release.</p></details>
+    <details><summary>Can I use it for pretraining a foundation model?</summary><p>Yes, under the non-commercial NRSC terms. Use <code>pool</code> or <code>curated</code> train: neither shares an acquisition with the benchmark's test pairs, so the pretrained model can still be scored fairly on <code>benchmark</code>. Please cite the dataset in the model card.</p></details>
+    <details><summary>How do I report a problem?</summary><p>Open a discussion on the <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/discussions" target="_blank" rel="noopener">dataset repo</a>, with the config, split and <code>index_row</code> or <code>tile_index</code> of the tile.</p></details>
+  </div>
+</section>
+
+<section id="cite">
+  <div class="sechead"><h2>Cite</h2>
+    <p class="lead">If you use the data, a model or the benchmark, please cite both the dataset and the paper. The paper is accepted at ICVGIP 2026 and will appear in the ACM proceedings; until then, cite it as to appear.</p></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:880px">
+    <div><h3 style="margin-bottom:12px">The dataset</h3>
+      <div class="code"><button class="copy">Copy</button><pre>@misc{akashliss4cr_dataset,
+  title        = {Akash-{LISS4}-{CR}: A Multimodal {LISS-IV} Cloud-Removal
+                  Dataset and Benchmark},
+  author       = {Desai, Khamir and Rathod, Daksh and Tejot, Harshil and
+                  Chouhan, Avinash and Lyngdoh, Rosly B and Kumar, Pankaj},
+  year         = {2026},
+  version      = {1.0},
+  publisher    = {Hugging Face},
+  doi          = {10.57967/hf/11073},
+  howpublished = {\url{https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR}}
+}</pre></div></div>
+    <div><h3 style="margin-bottom:12px">The paper</h3>
+      <div class="code"><button class="copy">Copy</button><pre>@inproceedings{desai2026akashliss4cr,
+  title     = {Akash-{LISS4}-{CR}: A Multimodal Benchmark and Reconstruction
+               Cascade for Cloud Removal in High-Resolution {LISS-IV} Imagery},
+  author    = {Desai, Khamir and Rathod, Daksh and Tejot, Harshil and
+               Chouhan, Avinash and Lyngdoh, Rosly B and Kumar, Pankaj and
+               Mehta, Mayuri},
+  booktitle = {Proceedings of the 17th Indian Conference on Computer Vision,
+               Graphics and Image Processing (ICVGIP)},
+  year      = {2026}, address = {Kolkata, India}, publisher = {ACM},
+  note      = {Accepted, to appear}
+}</pre></div></div>
+  </div>
+  <p class="small" style="margin-top:16px;overflow-wrap:anywhere">In text: Desai, K., Rathod, D., Tejot, H., Chouhan, A., Lyngdoh, R. B. and Kumar, P. (2026). <i>Akash-LISS4-CR: A multimodal LISS-IV cloud-removal dataset and benchmark</i> (Version 1.0) [Data set]. Hugging Face. <a href="https://doi.org/10.57967/hf/11073" target="_blank" rel="noopener">https://doi.org/10.57967/hf/11073</a></p>
+
+  <p class="small" style="margin-top:20px">Khamir Desai¹, Daksh Rathod², Harshil Tejot², Avinash Chouhan³, Rosly B Lyngdoh³, Pankaj Kumar², Mayuri Mehta¹ · ¹ SCET Surat · ² Dhirubhai Ambani University · ³ NESAC, Umiam. We thank NRSC, ISRO, for the LISS-IV data distributed through Bhoonidhi, and ESA and the Copernicus programme for Sentinel-1 and GLO-30.</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>Akash-LISS4-CR data · ICVGIP 2026</span><span>Imagery: Source: NRSC, ISRO/DOS · false colour, R = NIR</span></div></footer>
+<div class="tip" id="tip" hidden></div>
+<script>const TILES = [{"i": 1983, "regime": "thin", "location": "P114_R52_DC", "clear": "2024-10-22", "cloudy": "2024-06-12", "cls": "heavy", "alpha": 0.188, "unseen": false, "radar_ok": true, "psnr": 40.9, "margin": 11.95}, {"i": 1473, "regime": "thin", "location": "P113_R53_DA", "clear": "2025-11-17", "cloudy": "2025-11-05", "cls": "heavy", "alpha": 0.106, "unseen": false, "radar_ok": true, "psnr": 40.37, "margin": 11.76}, {"i": 789, "regime": "thin", "location": "P110_R53_DB", "clear": "2025-12-20", "cloudy": "2025-09-15", "cls": "heavy", "alpha": 0.318, "unseen": false, "radar_ok": true, "psnr": 40.73, "margin": 11.66}, {"i": 2847, "regime": "thin", "location": "P113_R55_DB", "clear": "2017-11-06", "cloudy": "2017-08-02", "cls": "heavy", "alpha": 0.042, "unseen": true, "radar_ok": true, "psnr": 42.79, "margin": 12.66}, {"i": 847, "regime": "ordinary", "location": "P110_R54_DB", "clear": "2012-11-29", "cloudy": "2013-04-22", "cls": "heavy", "alpha": 0.208, "unseen": false, "radar_ok": true, "psnr": 42.58, "margin": 12.87}, {"i": 1621, "regime": "ordinary", "location": "P113_R53_DA", "clear": "2025-11-17", "cloudy": "2026-05-16", "cls": "heavy", "alpha": 0.21, "unseen": false, "radar_ok": true, "psnr": 43.04, "margin": 12.71}, {"i": 1537, "regime": "ordinary", "location": "P113_R53_DA", "clear": "2025-11-17", "cloudy": "2026-04-10", "cls": "heavy", "alpha": 0.24, "unseen": false, "radar_ok": true, "psnr": 40.06, "margin": 11.45}, {"i": 2902, "regime": "ordinary", "location": "P113_R55_DB", "clear": "2017-11-06", "cloudy": "2015-10-12", "cls": "heavy", "alpha": 0.189, "unseen": true, "radar_ok": true, "psnr": 42.5, "margin": 13.51}, {"i": 728, "regime": "opaque", "location": "P110_R53_DB", "clear": "2025-12-20", "cloudy": "2026-05-01", "cls": "heavy", "alpha": 0.882, "unseen": false, "radar_ok": true, "psnr": 39.8, "margin": 9.18}, {"i": 2693, "regime": "opaque", "location": "P113_R52_DB", "clear": "2016-12-17", "cloudy": "2017-08-02", "cls": "heavy", "alpha": 0.934, "unseen": false, "radar_ok": true, "psnr": 38.55, "margin": 7.52}, {"i": 1691, "regime": "opaque", "location": "P113_R53_DA", "clear": "2025-11-17", "cloudy": "2026-05-28", "cls": "heavy", "alpha": 0.969, "unseen": false, "radar_ok": true, "psnr": 36.24, "margin": 9.35}, {"i": 1076, "regime": "opaque", "location": "P111_R52_DD", "clear": "2025-11-19", "cloudy": "2024-10-19", "cls": "heavy", "alpha": 0.939, "unseen": true, "radar_ok": false, "psnr": 42.85, "margin": 12.39}];
+const CAT = [["R35_SOTA/stage_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, true, 29.605757821895594, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/liss4/warmstart_R35.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/stage_a/best.pt", "Warm-start checkpoint (Table 2, Warm-start)", 1], ["R36_FUSION/d_ref/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 25.67335314181543, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/liss4/dev_d_ref_psnr_optimal.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/d_ref/best.pt", "PSNR-optimal development checkpoint, no adversarial term (Sections 6.5, 6.6)", 2], ["R38_HAZE/best.pt", "LISS-IV", "dehazer v1 (base 48)", 1739110, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/liss4/dehazenet_v1_fixed_alpha.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R38_HAZE/best.pt", "Superseded fixed-alpha DehazeNet v1 (the haze numbers of Section 6.6)", 1], ["R41_HAZECG/best.pt", "LISS-IV", "DehazeNet2, cloud-guided", 3406997, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/release/stage2_dehazenet2.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R41_HAZECG/best.pt", "Release Stage 2: DehazeNet2, cloud-guided, 3.41M parameters", 6], ["R44_SARSCALE/coarse/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 28.04935699463688, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/release/stage1_fusionnet_R44.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R44_SARSCALE/coarse/best.pt", "Release Stage 1: FusionNet R44 (Table 2, Release)", 4], ["R46_CHROMA/c10/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 29.13514016800934, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/liss4/dev_R46_texture.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R46_CHROMA/c10/best.pt", "Texture-tuned development checkpoint of Figures 1 and 8 (map mode)", 1], ["FINAL/best.pt", "LISS-IV", "FusionNet stage 1, gen 2, 6 auxiliary channels", 69473969, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/FINAL/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/FINAL/best.pt", "", 0], ["FINAL/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 2, 6 auxiliary channels", 69473969, false, null, 38.2290319442749, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/FINAL/last_full.pt", "", 0], ["R34_BRIDGE/bridge/best.pt", "LISS-IV", "diffusion bridge (18 input channels)", 8805027, true, 33.55694180443173, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R34_BRIDGE/bridge/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R34_BRIDGE/bridge/best.pt", "", 0], ["R34_BRIDGE/bridge/last.pt", "LISS-IV", "diffusion bridge (18 input channels)", 8805027, false, 33.55694180443173, 33.55694180443173, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R34_BRIDGE/bridge/last.pt", "", 0], ["R34_BRIDGE/stage_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, true, 33.46529533749535, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R34_BRIDGE/stage_a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R34_BRIDGE/stage_a/best.pt", "", 0], ["R34_BRIDGE/stage_a/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, false, 33.46529533749535, 33.46529533749535, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R34_BRIDGE/stage_a/last.pt", "", 0], ["R35_SOTA/abl_full/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, true, 28.540008416430503, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R35_SOTA/abl_full/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/abl_full/best.pt", "", 0], ["R35_SOTA/abl_full/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, false, 28.540008416430503, 28.540008416430503, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/abl_full/last.pt", "", 0], ["R35_SOTA/abl_grad15/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, true, 28.32597508954206, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R35_SOTA/abl_grad15/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/abl_grad15/best.pt", "", 0], ["R35_SOTA/abl_grad15/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, false, 28.32597508954206, 28.32597508954206, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/abl_grad15/last.pt", "", 0], ["R35_SOTA/abl_nodem/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, true, 28.501422318062353, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R35_SOTA/abl_nodem/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/abl_nodem/best.pt", "", 0], ["R35_SOTA/abl_nodem/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, false, 28.501422318062353, 28.501422318062353, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/abl_nodem/last.pt", "", 0], ["R35_SOTA/abl_none/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, true, 28.56527633774413, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R35_SOTA/abl_none/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/abl_none/best.pt", "", 0], ["R35_SOTA/abl_none/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, false, 28.56527633774413, 28.56527633774413, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/abl_none/last.pt", "", 0], ["R35_SOTA/abl_nosar/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, true, 28.579509801314344, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R35_SOTA/abl_nosar/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/abl_nosar/best.pt", "", 0], ["R35_SOTA/abl_nosar/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, false, 28.579509801314344, 28.579509801314344, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/abl_nosar/last.pt", "", 0], ["R35_SOTA/bridge/best.pt", "LISS-IV", "diffusion bridge (18 input channels)", 8805027, true, 30.076522199214686, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R35_SOTA/bridge/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/bridge/best.pt", "", 0], ["R35_SOTA/bridge/last.pt", "LISS-IV", "diffusion bridge (18 input channels)", 8805027, false, 30.076522199214686, 30.076522199214686, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/bridge/last.pt", "", 0], ["R35_SOTA/bridge_v2/best.pt", "LISS-IV", "diffusion bridge (18 input channels)", 8805027, true, 29.731240086533877, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R35_SOTA/bridge_v2/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/bridge_v2/best.pt", "", 0], ["R35_SOTA/bridge_v2/last.pt", "LISS-IV", "diffusion bridge (18 input channels)", 8805027, false, 29.731240086533877, 29.731240086533877, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/bridge_v2/last.pt", "", 0], ["R35_SOTA/stage_a/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, false, 29.605757821895594, 29.605757821895594, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/stage_a/last.pt", "", 0], ["R35_SOTA/stage_a_attempt1_ffc_ringing/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, true, 29.87400645566161, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R35_SOTA/stage_a_attempt1_ffc_ringing/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/stage_a_attempt1_ffc_ringing/best.pt", "", 0], ["R35_SOTA/stage_a_attempt1_ffc_ringing/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, false, 29.87400645566161, 29.87400645566161, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R35_SOTA/stage_a_attempt1_ffc_ringing/last.pt", "", 0], ["R36_FUSION/a_cur/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, true, 27.357957771970685, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R36_FUSION/a_cur/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/a_cur/best.pt", "", 0], ["R36_FUSION/a_cur/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks", 113772401, false, 27.357957771970685, 27.357957771970685, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/a_cur/last.pt", "", 0], ["R36_FUSION/b_fus/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 27.321020897975174, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R36_FUSION/b_fus/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/b_fus/best.pt", "opaque curriculum + SAR decoder skips Use: reproducing the ablation chain", 1], ["R36_FUSION/b_fus/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 27.321020897975174, 27.299982022317028, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/b_fus/last.pt", "", 0], ["R36_FUSION/bridge_v3/best.pt", "LISS-IV", "diffusion bridge (18 input channels)", 8805027, true, 26.972180894875823, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R36_FUSION/bridge_v3/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/bridge_v3/best.pt", "diffusion bridge on d_ref Use: optional texture refiner; Stage A alone scored better", 1], ["R36_FUSION/bridge_v3/last.pt", "LISS-IV", "diffusion bridge (18 input channels)", 8805027, false, 26.972180894875823, 26.972180894875823, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/bridge_v3/last.pt", "", 0], ["R36_FUSION/c_hard/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 25.633369215227717, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R36_FUSION/c_hard/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/c_hard/best.pt", "before the map-mode fine-tune Use: reproducing the ablation chain", 1], ["R36_FUSION/c_hard/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 25.633369215227717, 25.62959488981107, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/c_hard/last.pt", "", 0], ["R36_FUSION/d_ref/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 25.67335314181543, 25.659167447876833, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/d_ref/last.pt", "", 0], ["R36_FUSION/no_sar/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 25.51749806506149, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R36_FUSION/no_sar/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/no_sar/best.pt", "trained no-SAR control, same protocol Use: the SAR-value claim rests on this", 1], ["R36_FUSION/no_sar/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 25.51749806506149, 25.51749806506149, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/no_sar/last.pt", "", 0], ["R36_FUSION/rim_ft/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 27.521882343900998, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R36_FUSION/rim_ft/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/rim_ft/best.pt", "", 0], ["R36_FUSION/rim_ft/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 27.521882343900998, 27.484755491396754, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R36_FUSION/rim_ft/last.pt", "", 0], ["R37_TEX/adv_hi/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 28.698564072249656, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R37_TEX/adv_hi/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R37_TEX/adv_hi/best.pt", "two defaults ago. Adversarial (w_adv 0.05) on the full R36 lineage Use: -1.37 dB visPSNR vs R41 thin", 1], ["R37_TEX/adv_hi/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 28.698564072249656, 28.486993075099665, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R37_TEX/adv_hi/last.pt", "", 0], ["R37_TEX/adv_lo/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 26.830574269868848, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R37_TEX/adv_lo/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R37_TEX/adv_lo/best.pt", "milder adversarial (w_adv 0.015) Use: middle of the perception/distortion trade", 1], ["R37_TEX/adv_lo/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 26.830574269868848, 26.704822576498994, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R37_TEX/adv_lo/last.pt", "", 0], ["R40_FINAL/opq/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 28.518970784034103, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R40_FINAL/opq/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R40_FINAL/opq/best.pt", "", 0], ["R40_FINAL/opq/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 28.518970784034103, 28.465668718823828, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R40_FINAL/opq/last.pt", "", 0], ["R40_FINAL/sar/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 28.56527105364063, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R40_FINAL/sar/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R40_FINAL/sar/best.pt", "", 0], ["R40_FINAL/sar/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 28.56527105364063, 28.50505706027703, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R40_FINAL/sar/last.pt", "", 0], ["R41_EDGE/despeckle/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 28.485588180188923, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R41_EDGE/despeckle/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R41_EDGE/despeckle/best.pt", "", 0], ["R41_EDGE/despeckle/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 28.485588180188923, 28.46335505878938, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R41_EDGE/despeckle/last.pt", "", 0], ["R41_EDGE/lvl_only/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, null, -1000000000.0, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R41_EDGE/lvl_only/last.pt", "", 0], ["R41_EDGE/thin/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 28.512506357529332, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R41_EDGE/thin/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R41_EDGE/thin/best.pt", "previous default. adv_hi + thin-cloud curriculum, fill level anchor, detector head threshold 0.10 Use: more detail (0.797 vs 0.719), 61% more invented texture", 1], ["R41_EDGE/thin/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 28.512506357529332, 28.512506357529332, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R41_EDGE/thin/last.pt", "", 0], ["R43_BIGTILE/big/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 28.05153815491904, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R43_BIGTILE/big/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R43_BIGTILE/big/best.pt", "", 0], ["R43_BIGTILE/big/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 28.05153815491904, 28.010190022455326, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R43_BIGTILE/big/last.pt", "", 0], ["R43_BIGTILE/bigopq/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 28.11146752033739, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R43_BIGTILE/bigopq/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R43_BIGTILE/bigopq/best.pt", "", 0], ["R43_BIGTILE/bigopq/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 28.11146752033739, 28.11146752033739, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R43_BIGTILE/bigopq/last.pt", "", 0], ["R44_SARSCALE/coarse/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 28.04935699463688, 27.67290693775567, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R44_SARSCALE/coarse/last.pt", "", 0], ["R44_SARSCALE/lowsar/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 28.105724790313843, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R44_SARSCALE/lowsar/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R44_SARSCALE/lowsar/best.pt", "", 0], ["R44_SARSCALE/lowsar/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 28.105724790313843, 27.65201454131765, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R44_SARSCALE/lowsar/last.pt", "", 0], ["R45_SKIRT/wide/best.pt", "LISS-IV", "DehazeNet2, cloud-guided", 3406997, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R45_SKIRT/wide/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R45_SKIRT/wide/best.pt", "", 0], ["R46_CHROMA/c1/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 29.084770544412144, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R46_CHROMA/c1/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R46_CHROMA/c1/best.pt", "", 1], ["R46_CHROMA/c1/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 29.084770544412144, 28.940478890772575, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R46_CHROMA/c1/last.pt", "", 0], ["R46_CHROMA/c10/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 29.13514016800934, 28.9635742525621, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R46_CHROMA/c10/last.pt", "", 0], ["R46_CHROMA/c3/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 29.104168672486725, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R46_CHROMA/c3/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R46_CHROMA/c3/best.pt", "", 1], ["R46_CHROMA/c3/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 29.104168672486725, 28.971239592420076, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R46_CHROMA/c3/last.pt", "", 0], ["R46_CHROMA/w1/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 29.00152818340632, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R46_CHROMA/w1/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R46_CHROMA/w1/best.pt", "", 1], ["R46_CHROMA/w1/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 29.00152818340632, 28.90148165074404, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R46_CHROMA/w1/last.pt", "", 0], ["R46_CHROMA/w3/best.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, true, 29.10054514168497, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/R46_CHROMA/w3/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R46_CHROMA/w3/best.pt", "", 1], ["R46_CHROMA/w3/last.pt", "LISS-IV", "FusionNet stage 1, gen 3, 8 auxiliary channels (reference, terrain, radar), FFC blocks, radar skips", 113966609, false, 29.10054514168497, 28.936932773586616, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/R46_CHROMA/w3/last.pt", "", 0], ["ULTIMATE/best.pt", "LISS-IV", "FusionNet stage 1, gen 2, 6 auxiliary channels", 69473969, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/ULTIMATE/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ULTIMATE/best.pt", "", 0], ["ULTIMATE/best_STALE_0802_1330.pt", "LISS-IV", "FusionNet stage 1, gen 2, 6 auxiliary channels", 69473969, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/ULTIMATE/best_STALE_0802_1330.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ULTIMATE/best_STALE_0802_1330.pt", "", 0], ["ULTIMATE/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 2, 6 auxiliary channels", 69473969, false, null, 38.58708353042603, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ULTIMATE/last_full.pt", "", 0], ["ULTIMATE_A/best.pt", "LISS-IV", "FusionNet stage 1, gen 2, 6 auxiliary channels, FFC blocks", 113770673, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/ULTIMATE_A/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ULTIMATE_A/best.pt", "", 0], ["ULTIMATE_A/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 2, 6 auxiliary channels, FFC blocks", 113770673, false, null, 38.46929140090943, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ULTIMATE_A/last_full.pt", "", 0], ["det2.pt", "LISS-IV", "cloud detector", 266522, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/det2.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/det2.pt", "", 0], ["hazenet2_best.pt", "LISS-IV", "dehazer v1 (base 48)", 1905572, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/hazenet2_best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/hazenet2_best.pt", "", 1], ["hazenet3_best.pt", "LISS-IV", "dehazer v1 (base 48)", 1905572, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/hazenet3_best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/hazenet3_best.pt", "", 0], ["hazenet4_best.pt", "LISS-IV", "dehazer v1 (base 48)", 1905572, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/hazenet4_best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/hazenet4_best.pt", "", 1], ["hazenet_best.pt", "LISS-IV", "dehazer v1 (base 32)", 851140, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/hazenet_best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/hazenet_best.pt", "", 2], ["r24_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r24_a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r24_a/best.pt", "", 1], ["r24_a/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 35.92407646179199, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r24_a/last_full.pt", "", 0], ["r24_gan/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r24_gan/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r24_gan/best.pt", "", 1], ["r24_gan/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 35.4770968914032, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r24_gan/last_full.pt", "", 0], ["r24_init.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r24_init.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r24_init.pt", "", 0], ["r25_p1/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r25_p1/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r25_p1/best.pt", "", 1], ["r25_p1/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 32.904064083099364, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r25_p1/last_full.pt", "", 0], ["r26_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69406330, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r26_a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r26_a/best.pt", "", 1], ["r26_a/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69406330, false, null, 33.957695198059085, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r26_a/last_full.pt", "", 0], ["r26_gan/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69406330, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r26_gan/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r26_gan/best.pt", "", 1], ["r26_gan/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69406330, false, null, 33.27813868522644, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r26_gan/last_full.pt", "", 0], ["r26_p1/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69406330, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r26_p1/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r26_p1/best.pt", "", 1], ["r26_p1/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69406330, false, null, 32.86861667633057, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r26_p1/last_full.pt", "", 0], ["r27_p1/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69472241, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r27_p1/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r27_p1/best.pt", "", 0], ["r27_p1/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69472241, false, null, 33.01325507164002, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r27_p1/last_full.pt", "", 0], ["r28_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69469169, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r28_a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r28_a/best.pt", "", 2], ["r28_a/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69469169, false, null, 35.917650842666625, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r28_a/last_full.pt", "", 0], ["r28c_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69469169, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r28c_a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r28c_a/best.pt", "", 0], ["r28c_a/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69469169, false, null, 36.16028327941895, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r28c_a/last_full.pt", "", 0], ["r28d_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69469169, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r28d_a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r28d_a/best.pt", "", 0], ["r28d_a/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69469169, false, null, 36.63508591651917, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r28d_a/last_full.pt", "", 0], ["r34_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69472241, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r34_a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r34_a/best.pt", "", 1], ["r34_a/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69472241, false, null, 34.00035843849182, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r34_a/last_full.pt", "", 0], ["r34_gan/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69472241, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r34_gan/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r34_gan/best.pt", "", 1], ["r34_gan/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69472241, false, null, 33.90000734329224, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r34_gan/last_full.pt", "", 0], ["r35_border/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69472241, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/r35_border/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r35_border/best.pt", "", 3], ["r35_border/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69472241, false, null, 33.55195393562317, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/r35_border/last_full.pt", "", 0], ["experiments/liss4/runs/ip_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/liss4/runs/ip_a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/liss4/runs/ip_a/best.pt", "", 4], ["experiments/liss4/runs/ip_gan/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/liss4/runs/ip_gan/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/liss4/runs/ip_gan/best.pt", "", 4], ["experiments/runs/ip_a_v1/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs/ip_a_v1/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/ip_a_v1/best.pt", "", 3], ["experiments/runs/ip_a_v1/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 48.854085731506345, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/ip_a_v1/last_full.pt", "", 0], ["experiments/runs/ip_a_v2small/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 45.00426979064942, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/ip_a_v2small/last_full.pt", "", 0], ["experiments/runs/ip_b/best.pt", "LISS-IV", "diffusion bridge (14 input channels)", 8801571, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs/ip_b/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/ip_b/best.pt", "", 3], ["experiments/runs/ip_b/last_full.pt", "LISS-IV", "diffusion bridge (14 input channels)", 8801571, false, null, 45.65176095962524, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/ip_b/last_full.pt", "", 0], ["experiments/runs/ip_gan/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs/ip_gan/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/ip_gan/best.pt", "", 0], ["experiments/runs/ip_gan/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 42.12042388916016, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/ip_gan/last_full.pt", "", 0], ["experiments/runs/ip_gan_pre21/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 44.54189500808716, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/ip_gan_pre21/last_full.pt", "", 0], ["experiments/runs/ip_gan_v1/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs/ip_gan_v1/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/ip_gan_v1/best.pt", "", 3], ["experiments/runs/ip_gan_v1/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 50.10926885604859, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/ip_gan_v1/last_full.pt", "", 0], ["experiments/runs/rf_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs/rf_a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/rf_a/best.pt", "", 0], ["experiments/runs/rf_a/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 39.20598220825195, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/rf_a/last_full.pt", "", 0], ["experiments/runs/rf_gan/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs/rf_gan/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/rf_gan/best.pt", "", 0], ["experiments/runs/rf_gan/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 38.313957118988036, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs/rf_gan/last_full.pt", "", 0], ["experiments/runs_a/l4_a/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs_a/l4_a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/l4_a/best.pt", "", 0], ["experiments/runs_a/l4_a/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 26.35874818166097, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/l4_a/last_full.pt", "", 0], ["experiments/runs_a/l4_b/best.pt", "LISS-IV", "diffusion bridge (14 input channels)", 8801571, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs_a/l4_b/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/l4_b/best.pt", "", 0], ["experiments/runs_a/l4_b/last_full.pt", "LISS-IV", "diffusion bridge (14 input channels)", 8801571, false, null, 22.986226399739582, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/l4_b/last_full.pt", "", 0], ["experiments/runs_a/l4_gan/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs_a/l4_gan/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/l4_gan/best.pt", "", 0], ["experiments/runs_a/l4_gan/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 25.551792081197103, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/l4_gan/last_full.pt", "", 0], ["experiments/runs_a/m1_noref/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs_a/m1_noref/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/m1_noref/best.pt", "", 0], ["experiments/runs_a/m1_noref/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 26.567778650919596, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/m1_noref/last_full.pt", "", 0], ["experiments/runs_a/m2_scratch/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs_a/m2_scratch/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/m2_scratch/best.pt", "", 0], ["experiments/runs_a/m2_scratch/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 8.151138353347779, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/m2_scratch/last_full.pt", "", 0], ["experiments/runs_a/m3_realonly/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs_a/m3_realonly/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/m3_realonly/best.pt", "", 0], ["experiments/runs_a/m3_realonly/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 6.059879000981649, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/m3_realonly/last_full.pt", "", 0], ["experiments/runs_a/m4_ssl/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs_a/m4_ssl/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/m4_ssl/best.pt", "", 0], ["experiments/runs_a/m4_ssl/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 7.950677824020386, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/m4_ssl/last_full.pt", "", 0], ["experiments/runs_a/m5_sslft/best.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/liss4/experiments/runs_a/m5_sslft/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/m5_sslft/best.pt", "", 0], ["experiments/runs_a/m5_sslft/last_full.pt", "LISS-IV", "FusionNet stage 1, gen 1, 4 auxiliary channels", 69400186, false, null, 8.578251345952351, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/05_isro_experiments/experiments/runs_a/m5_sslft/last_full.pt", "", 0], ["bridge/best.pt", "SEN12MS-CR", "CloudBridge diffusion bridge", 8799843, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/sen12mscr/cloudbridge.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/bridge/best.pt", "CloudBridge (ours), trained by us on SEN12MS-CR (Table 3)", 1], ["diffcr/best.pt", "SEN12MS-CR", "DiffCR (our re-implementation)", 8799843, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/sen12mscr/diffcr.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/diffcr/best.pt", "DiffCR (our re-implementation), trained by us on SEN12MS-CR (Table 3)", 1], ["dsen2cr/best.pt", "SEN12MS-CR", "DSen2-CR (our re-implementation)", 3698947, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/sen12mscr/dsen2cr.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/dsen2cr/best.pt", "DSen2-CR (our re-implementation), trained by us on SEN12MS-CR (Table 3)", 1], ["fusionnet/best.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/sen12mscr/fusionnet.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/fusionnet/best.pt", "FusionNet (ours), trained by us on SEN12MS-CR (Table 3)", 5], ["glfcr/best.pt", "SEN12MS-CR", "GLF-CR (our re-implementation)", 7430931, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/sen12mscr/glfcr.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/glfcr/best.pt", "GLF-CR (our re-implementation), trained by us on SEN12MS-CR (Table 3)", 1], ["uncrtaints/best.pt", "SEN12MS-CR", "UnCRtainTS (our re-implementation)", 7431078, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/sen12mscr/uncrtaints.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/uncrtaints/best.pt", "UnCRtainTS (our re-implementation), trained by us on SEN12MS-CR (Table 3)", 1], ["checkpoints/best.pt", "SEN12MS-CR", "CloudBridge diffusion bridge", 8799843, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/sen12mscr/checkpoints/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/checkpoints/best.pt", "", 4], ["checkpoints/stageA_best.pt", "SEN12MS-CR", "early fusion network (train_ddp_v4)", 40807875, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/sen12mscr/checkpoints/stageA_best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/checkpoints/stageA_best.pt", "", 1], ["checkpoints/stageB_best.pt", "SEN12MS-CR", "CloudBridge diffusion bridge", 8799843, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/sen12mscr/checkpoints/stageB_best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/checkpoints/stageB_best.pt", "", 1], ["a/best.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/sen12mscr/a/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/a/best.pt", "", 3], ["a/last_full.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, false, null, 30.548853969573976, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/a/last_full.pt", "", 0], ["b/last_full.pt", "SEN12MS-CR", "CloudBridge diffusion bridge", 8799843, false, null, 30.995229864120482, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/b/last_full.pt", "", 0], ["bridge/last_full.pt", "SEN12MS-CR", "CloudBridge diffusion bridge", 8799843, false, null, 30.655050897598265, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/bridge/last_full.pt", "", 0], ["diffcr/last_full.pt", "SEN12MS-CR", "DiffCR (our re-implementation)", 8799843, false, null, 27.143523502349854, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/diffcr/last_full.pt", "", 0], ["dsen2cr/last_full.pt", "SEN12MS-CR", "DSen2-CR (our re-implementation)", 3698947, false, null, 26.51476979936872, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/dsen2cr/last_full.pt", "", 0], ["ens_s101/best.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/sen12mscr/ens_s101/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ens_s101/best.pt", "", 1], ["ens_s101/last_full.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, false, null, 30.25589699745178, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ens_s101/last_full.pt", "", 0], ["ens_s202/best.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/sen12mscr/ens_s202/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ens_s202/best.pt", "", 1], ["ens_s202/last_full.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, false, null, 30.274499225616456, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ens_s202/last_full.pt", "", 0], ["ens_s303/best.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/sen12mscr/ens_s303/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ens_s303/best.pt", "", 1], ["ens_s303/last_full.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, false, null, 30.34263367652893, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/ens_s303/last_full.pt", "", 0], ["fusionnet/last_full.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, false, null, 30.389339256286622, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/fusionnet/last_full.pt", "", 0], ["glfcr/last_full.pt", "SEN12MS-CR", "GLF-CR (our re-implementation)", 7430931, false, null, 29.52863664627075, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/glfcr/last_full.pt", "", 0], ["smoke/best.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/sen12mscr/smoke/best.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/smoke/best.pt", "", 1], ["smoke/last_full.pt", "SEN12MS-CR", "FusionNet (optical + Sentinel-1)", 69398458, false, null, 9.582157611846924, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/smoke/last_full.pt", "", 0], ["uncrtaints/last_full.pt", "SEN12MS-CR", "UnCRtainTS (our re-implementation)", 7431078, false, null, 29.87292084693909, "", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs/uncrtaints/last_full.pt", "", 0], ["runs_research/dsen2cr.pt", "SEN12MS-CR", "DSen2-CR research variant", 3612515, true, null, null, "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/checkpoints/sen12mscr/runs_research/dsen2cr.safetensors", "https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive/blob/main/04_models_and_runs/runs_research/dsen2cr.pt", "", 0]];
+const VERIFY = {"done": true, "clean": true, "lead": "Every tile of curated and pool was decoded and compared with the archive it came from, and every byte of the archive was read back and hashed. Nothing failed.", "checks": [{"ok": true, "title": "Every curated and pool tile matches its source", "text": "2,790,692 of 2,790,692 tiles in 5,476 Parquet files, decoded one by one. Cloudy, clear and cloud opacity equal the archive arrays bit for bit; radar and terrain equal the training crop of the scene's stores; curated's coherence, weight and harmonisation equal the source. Mismatching tiles: 0."}, {"ok": true, "title": "Every row and every field is accounted for", "text": "Pair, location, both dates, cloud class, position, shard and split equal the index for every row, and each of the 2,790,692 index rows appears exactly once (0 missing, 0 duplicated or extra)."}, {"ok": true, "title": "The bytes are the original's", "text": "The 16,712 archive files those tiles are read from hash to the SHA-256 the original archive records, and all 5,476 Parquet files hash to the SHA-256 the Hub records."}, {"ok": true, "title": "The archive mirror is complete", "text": "The original holds 80,438 files. All 80,275 published paths are present with the original size and hash. The other 163 files (1.6 GB: browser profiles, shell histories, assistant and transfer logs, one editor state) were withheld because they held credentials or personal data."}, {"ok": true, "title": "Every archive byte was read back", "text": "38,735 of 38,735 distinct contents, all 4.90 TB, streamed back from the mirror and hashed again (SHA-256 for large files, the git blob hash for small ones). Failures: 0."}, {"ok": true, "title": "The checker catches a one-bit change", "text": "Flipping a single bit of one source tile makes exactly that tile fail, so a pass means the arrays are identical, not merely similar."}, {"ok": true, "title": "The benchmark is what the paper scored", "text": "All 3,008 benchmark and 259 real-cloud tiles, downloaded anonymously, equal the arrays the paper scored, bit for bit, with every tile index present once."}, {"ok": true, "title": "The released models reproduce the paper", "text": "The flagship, downloaded from the Hub and re-run on all 3,008 benchmark tiles, scores 34.9462 dB against the paper's 34.9462 dB, with every tile within 0.0005 dB of its stored score. The other 11 checkpoints with stored per-tile scores, re-run on four tiles each, match within 0.0001 dB."}, {"ok": true, "title": "Value ranges are sane", "text": "No tile exceeds the 10-bit range (0 cloudy, 0 clear), no clear tile is empty (0), cloud opacity stays in [0, 1] (0 outside) and radar and terrain are finite (0 non-finite crops). No radar or terrain crop needed edge padding."}], "rows": 2790692};
+const DOIS = {"dataset": "10.57967/hf/11073", "archive": "", "models": ""};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const root = document.documentElement, redraw = [];
+// Sections off screen skip layout (content-visibility) until a jump needs their real heights
+if (location.hash) root.classList.add("cv-off");
+document.addEventListener("click", e => { if (e.target.closest('a[href^="#"]')) root.classList.add("cv-off"); }, true);
+
+try { const t = localStorage.getItem("akash-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+$("#theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("akash-theme", root.dataset.theme); } catch (e) {}
+  redraw.forEach(f => f());
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => redraw.forEach(f => f()));
+
+addEventListener("scroll", () => $("#bar").classList.toggle("scrolled", scrollY > 8), {passive: true});
+const navs = $$(".nav a");
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navs.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-40% 0px -55% 0px"});
+$$("section[id]").forEach(s => spy.observe(s));
+
+function stackTables() {   // phone layout: each row becomes label/value pairs
+  document.querySelectorAll(".tbl.stack table").forEach(t => {
+    const h = [...t.querySelectorAll("thead th")].map(th => th.textContent);
+    const taken = [];   // columns still held by a cell spanning rows from above
+    t.querySelectorAll("tbody tr").forEach((tr, r) => {
+      let c = 0;
+      [...tr.children].forEach(td => {
+        while (taken[c] > r) c++;
+        const span = td.colSpan || 1;
+        td.setAttribute("data-label", h[c + span - 1] || "");
+        if (td.childNodes.length > 1 && !td.querySelector(":scope > .cv")) { const v = document.createElement("span"); v.className = "cv"; v.append(...td.childNodes); td.append(v); }   // one grid cell for mixed content
+        for (let k = c; k < c + span; k++) taken[k] = r + (td.rowSpan || 1);
+        c += span;
+      });
+    });
+  });
+}
+function wireCopy(scope) {
+  (scope || document).querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+    const pre = b.parentElement.querySelector("pre");
+    try { await navigator.clipboard.writeText(pre.innerText); b.textContent = "Copied"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+    setTimeout(() => { b.textContent = "Copy"; }, 1500);
+  }));
+}
+
+/* a looping video with captions and scene marks kept in step with its clock */
+function film(video, caps, capEl, segsEl, playEl) {
+  if (!video) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const srcs = [...video.querySelectorAll("source[data-src]")];   // the poster paints first; the video loads once the page has
+  if (srcs.length) {
+    const boot = () => { srcs.forEach(s => { s.src = s.dataset.src; }); video.load(); if (!still) video.play().catch(() => {}); };
+    document.readyState === "complete" ? setTimeout(boot, 0) : addEventListener("load", () => setTimeout(boot, 0), {once: true});
+  }
+  const start = +(video.closest("[data-start]")?.dataset.start || 0);   // skip the opening frames of solid cloud
+  if (start) { const go = () => { if (video.currentTime < start) video.currentTime = start; }; video.readyState >= 1 ? go() : video.addEventListener("loadedmetadata", go, {once: true}); }
+  const scenes = caps ? caps.scenes : [], dur = caps ? caps.duration : 0;
+  if (segsEl) segsEl.innerHTML = scenes.map((s, k) => `<button aria-label="Jump to scene ${k + 1}: ${s.title}" data-k="${k}"><i></i></button>`).join("");
+  const bars = segsEl ? [...segsEl.querySelectorAll("i")] : [];
+  if (segsEl) segsEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { video.currentTime = scenes[+b.dataset.k].t0 + 0.01; video.play(); }));
+  let last = -1;
+  const tick = () => {
+    const t = video.currentTime % (dur || 1e9);
+    const k = scenes.findIndex(s => t >= s.t0 && t < s.t1);
+    if (k >= 0 && k !== last && capEl) { capEl.innerHTML = `<b>${scenes[k].title}</b><span>${scenes[k].note}</span>`; last = k; }
+    bars.forEach((b, j) => { const s = scenes[j]; b.style.width = (t >= s.t1 ? 100 : t <= s.t0 ? 0 : (t - s.t0) / (s.t1 - s.t0) * 100) + "%"; });
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  const icon = p => p ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7-4.5z"/></svg>'
+                      : '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg>';
+  const sync = () => { if (playEl) { playEl.innerHTML = icon(video.paused); playEl.setAttribute("aria-label", video.paused ? "Play the video" : "Pause the video"); } };
+  if (playEl) playEl.addEventListener("click", () => { video.paused ? video.play() : video.pause(); });
+  video.addEventListener("play", sync); video.addEventListener("pause", sync);
+  if (still) { video.removeAttribute("autoplay"); video.pause(); }
+  sync();
+}
+
+function slider(ba) {
+  const top = ba.querySelector(".top"), line = ba.querySelector(".line"), knob = ba.querySelector(".knob");
+  const set = p => { p = Math.max(0, Math.min(100, p)); top.style.clipPath = `inset(0 0 0 ${p}%)`; line.style.left = knob.style.left = p + "%"; ba.setAttribute("aria-valuenow", Math.round(p)); };
+  const at = e => { const r = ba.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  let drag = false;
+  ba.addEventListener("pointerdown", e => { drag = true; ba.setPointerCapture(e.pointerId); at(e); });
+  ba.addEventListener("pointermove", e => { if (drag) at(e); });
+  ba.addEventListener("pointerup", () => { drag = false; });
+  ba.addEventListener("keydown", e => { const v = +ba.getAttribute("aria-valuenow"); if (e.key === "ArrowLeft") set(v - 5); if (e.key === "ArrowRight") set(v + 5); });
+  set(50);
+}
+
+const ARCHIVE_BYTES = 4.9e12;
+const TIERS = [
+  {name: "Evaluate", cfg: "benchmark + realcloud", bytes: 3.43e9, size: "3.4 GB", count: "3,008 + 259", unit: "tiles", stream: false,
+   what: "The exact-ground-truth benchmark and the real-cloud set, bit-identical to the arrays the paper scored. Report this number.",
+   inside: ["3,008 test tiles with exact, same-date targets", "259 tiles under real cloud", "Thin, ordinary and opaque regimes; 576 tiles at unseen places"],
+   cmd: '<span class="k">from</span> datasets <span class="k">import</span> load_dataset\nds = load_dataset(<span class="s">"khamirdesai/Akash-LISS4-CR"</span>, <span class="s">"benchmark"</span>,\n                  split=<span class="s">"test"</span>)'},
+  {name: "Train", cfg: "curated", bytes: 7.57e10, size: "75.7 GB", count: "244,473", unit: "tiles", stream: true,
+   what: "The paper's own training, validation and test-pair tiles, ready to train on.",
+   inside: ["166,319 train, 62,799 validation, 15,355 test-pair tiles", "Radar, terrain and cloud opacity on every tile", "Per-band harmonisation, coherence flag and weight"],
+   cmd: 'ds = load_dataset(<span class="s">"khamirdesai/Akash-LISS4-CR"</span>, <span class="s">"curated"</span>,\n                  split=<span class="s">"train"</span>, streaming=True)'},
+  {name: "Pretrain", cfg: "pool", bytes: 7.92e11, size: "0.79 TB", count: "2,546,219", unit: "tiles", stream: true,
+   what: "Every distinct tile that shares no acquisition with the test pairs, so a model pretrained on it can still be scored fairly.",
+   inside: ["413 pairs at 52 locations", "Radar, terrain and cloud opacity on every tile", "No test acquisition"],
+   cmd: 'ds = load_dataset(<span class="s">"khamirdesai/Akash-LISS4-CR"</span>, <span class="s">"pool"</span>,\n                  split=<span class="s">"train"</span>, streaming=True)'},
+  {name: "Everything", cfg: "archive", bytes: 4.9e12, size: "4.90 TB", count: "80,275", unit: "files", stream: false, repo: "archive",
+   what: "The whole project archive at its original paths, for new tasks, new tilings and full provenance.",
+   inside: ["Raw NRSC LISS-IV scenes", "Every tile shard; radar and terrain stores", "Every training run, checkpoint and log"],
+   cmd: 'hf download khamirdesai/Akash-LISS4-CR-archive \\\n  --repo-type dataset --include <span class="s">"01_liss4_raw/phase_a/*"</span> \\\n  --local-dir archive'}
+];
+const dur = s => s < 3600 ? `≈ ${Math.max(1, Math.round(s / 60))} min` : s < 86400 ? `≈ ${(s / 3600).toFixed(s < 36000 ? 1 : 0)} h` : `≈ ${(s / 86400).toFixed(1)} days`;
+const share = f => f >= 1 ? "100%" : `${f < 0.01 ? (f * 100).toFixed(2) : f < 0.1 ? (f * 100).toFixed(1) : Math.round(f * 100)}%`;
+function tierCite(t) {
+  const D = (typeof DOIS !== "undefined" && DOIS) || {};
+  const doi = t.repo === "archive" ? D.archive : D.dataset;
+  const name = t.repo === "archive" ? "the archive" : "the dataset";
+  return doi ? `Cite ${name}, <a href="https://doi.org/${doi}" target="_blank" rel="noopener">doi:${doi}</a>, and the paper. <a href="#cite">BibTeX</a>`
+             : `Cite the dataset${D.dataset ? `, <a href="https://doi.org/${D.dataset}" target="_blank" rel="noopener">doi:${D.dataset}</a>,` : ""} and the paper. <a href="#cite">BibTeX</a>`;
+}
+function tiers(el) {
+  const one = matchMedia("(max-width: 720px)");
+  el.setAttribute("aria-label", "Dataset tiers");
+  el.innerHTML = TIERS.map((t, i) => {
+    const f = t.bytes / ARCHIVE_BYTES;
+    return `<button class="tcard" id="tier-tab-${i}" aria-controls="tier-panel" aria-pressed="false">
+      <span class="tname">${t.name}</span><span class="tcfg">${t.cfg}</span>
+      <span class="tcount">${t.count}</span><span class="tunit">${t.unit}</span>
+      <span class="tspec"><span>Size</span><b>${t.size}</b><span>Share of archive</span><b>${share(f)}</b><span>Download, 100 Mbit/s</span><b>${dur(t.bytes * 8 / 1e8)}</b></span>
+    </button>`; }).join("") + `<div class="tpanel" role="region" aria-live="polite" id="tier-panel"></div>`;
+  const tabs = [...el.querySelectorAll(".tcard")], panel = el.querySelector(".tpanel");
+  function pick(i, focus) {
+    const t = TIERS[i];
+    tabs.forEach((b, k) => { b.setAttribute("aria-pressed", k === i); b.style.order = 2 * k; });
+    panel.setAttribute("aria-labelledby", tabs[i].id);
+    panel.style.order = one.matches ? 2 * i + 1 : 99;
+    panel.innerHTML = `<div class="tpl"><p class="twhat">${t.what}</p><ul class="tin">${t.inside.map(x => `<li>${x}</li>`).join("")}</ul>
+        <p class="tcite">${tierCite(t)}</p></div>
+      <div class="tpr"><div class="code"><button class="copy">Copy</button><pre>${t.cmd}</pre></div>
+        <p class="small">${t.stream ? "Streaming reads shard by shard, so nothing is downloaded up front." : t.repo === "archive" ? "Use <code>--include</code> to take one folder at a time; the folder guide is on the archive card." : "Downloads once and is cached."}</p></div>`;
+    wireCopy(panel);
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => pick(i));
+    b.addEventListener("keydown", e => {
+      const n = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      if (n) { e.preventDefault(); pick((i + n + tabs.length) % tabs.length, true); }
+    });
+  });
+  one.addEventListener("change", () => pick(tabs.findIndex(b => b.getAttribute("aria-pressed") === "true")));
+  pick(0);
+}
+
+film($("#mv"), null, null, null, $("#mplay"));
+tiers($("#tiers"));
+stackTables();
+wireCopy();
+
+const LAYERS = [["cloudy", "Cloudy input", "false colour"], ["ours", "Release output", "FusionNet R44"], ["target", "Exact target", "same stretch"],
+                ["alpha", "Cloud opacity α", "√ scale, 0 to 1"], ["radar", "Sentinel-1 VV", "γ⁰, 20 m"], ["terrain", "Terrain", "GLO-30 hillshade"]];
+let EREG = "thin", EIDX = 0;
+function showTile() {
+  const set = TILES.filter(t => t.regime === EREG), t = set[EIDX % set.length];
+  $("#tilepick").innerHTML = set.map((s, k) => `<button aria-label="${k + 1}: benchmark tile ${s.i}" aria-pressed="${k === EIDX % set.length}" data-k="${k}">${k + 1}</button>`).join("");
+  $$("#tilepick button").forEach(b => b.addEventListener("click", () => { EIDX = +b.dataset.k; showTile(); }));
+  $("#layers").innerHTML = LAYERS.map(([k, lab, sub]) => `<figure>${k === "radar" && !t.radar_ok ? '<div class="none">No radar for this pair</div>' : `<img src="tiles/${t.i}_${k}.jpg" width="512" height="512" loading="lazy" alt="${lab}, benchmark tile ${t.i}">`}<figcaption><b>${lab}</b>${sub}</figcaption></figure>`).join("");
+  $("#tmeta").innerHTML = [["Tile", "#" + t.i], ["Regime", t.regime], ["Location", t.location + (t.unseen ? " (unseen)" : "")], ["Clear", t.clear], ["Cloudy", t.cloudy],
+    ["Pair class", t.cls], ["Mean α", t.alpha.toFixed(3)], ["Release PSNR", t.psnr.toFixed(2) + " dB"], ["Over the floor", "+" + t.margin.toFixed(2) + " dB"]].map(([a, b]) => `<div><span>${a}</span>${b}</div>`).join("");
+}
+$$("#eregs button").forEach(b => b.addEventListener("click", () => { $$("#eregs button").forEach(o => o.setAttribute("aria-pressed", String(o === b))); EREG = b.dataset.r; EIDX = 0; showTile(); }));
+showTile();
+
+const SNIPS = [
+  ["Stream", `import io, numpy as np
+from datasets import load_dataset
+
+ds = load_dataset("khamirdesai/Akash-LISS4-CR", "benchmark", split="test", streaming=True)
+row = next(iter(ds))
+arr = lambda k: np.load(io.BytesIO(row[k]))
+print(row["pair_id"], row["regime"], arr("cloudy").shape, arr("radar").shape)`,
+   "Streaming reads shard by shard; nothing is downloaded up front."],
+  ["PyTorch", `import io, numpy as np, torch
+from datasets import load_dataset
+
+ds = load_dataset("khamirdesai/Akash-LISS4-CR", "curated", split="train", streaming=True)
+t = lambda r, k: torch.from_numpy(np.load(io.BytesIO(r[k])).astype("float32"))
+
+class Tiles(torch.utils.data.IterableDataset):
+    def __iter__(self):
+        for r in ds:
+            yield {"cloudy": t(r, "cloudy") / 1023, "clear": t(r, "clear") / 1023, "alpha": t(r, "alpha"),
+                   "radar": t(r, "radar"), "terrain": t(r, "terrain")}   # radar, terrain: 64 x 64 at 20 m
+
+loader = torch.utils.data.DataLoader(Tiles(), batch_size=16)
+batch = next(iter(loader))`,
+   "curated and pool store 10-bit DN, so divide by 1023. Training resizes radar and terrain to 256 and divides elevation by 1.5, as tools/loader.py does."],
+  ["Score", `hf download khamirdesai/Akash-LISS4-CR --repo-type dataset --include "tools/*" --include "metadata/*" --local-dir akash-liss4-cr
+cd akash-liss4-cr
+python tools/materialize.py --root akash          # benchmark + realcloud as .npy (needs ~13 GB free)
+python tools/score.py --root akash --pred my_method.npy --name "My method"
+python tools/score_real.py --root akash --pred my_method_real.npy`,
+   "my_method.npy is float [3008, 3, 256, 256] in [0, 1], one row per tile_index. The scorer is the paper's own metric code and reports every regime."],
+  ["Subset", `# from the dataset repo's tools/: read any selection straight from the archive, radar and terrain included
+python tools/fetch_tiles.py --index pool --cloud-class heavy --limit 20000 --aux --out pool_heavy.npz
+python tools/fetch_tiles.py --index curated --split train --limit 5000 --aux --out train_5k.npz`,
+   "fetch_tiles.py reproduces the benchmark's targets, radar and terrain bit for bit from the archive."],
+  ["Archive", `# one folder of the 4.9 TB archive
+hf download khamirdesai/Akash-LISS4-CR-archive --repo-type dataset --include "01_liss4_raw/sorted_b1/*" --local-dir archive
+# every training log and best score, no checkpoints
+hf download khamirdesai/Akash-LISS4-CR-archive --repo-type dataset --include "04_models_and_runs/runs/**/*.json*" --local-dir archive`,
+   "_mirror/listing.parquet lists every file with its SHA-256."]
+];
+let TAB = 0;
+function showTab() {
+  $("#tabs").innerHTML = SNIPS.map((s, k) => `<button role="tab" aria-selected="${k === TAB}" data-k="${k}">${s[0]}</button>`).join("");
+  $$("#tabs button").forEach(b => b.addEventListener("click", () => { TAB = +b.dataset.k; showTab(); }));
+  $("#snippet").textContent = SNIPS[TAB][1]; $("#snipnote").textContent = SNIPS[TAB][2];
+}
+showTab();
+
+const HF = "https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/";
+const PAPER = [
+  ["Release cascade: FusionNet R44 + DehazeNet2", "LISS-IV", "34.95", "—", "—", "release/stage1_fusionnet_R44", true],
+  ["Cascade warm-start R35", "LISS-IV", "32.82", "—", "—", "liss4/warmstart_R35", true],
+  ["FusionNet (ours)", "SEN12MS-CR → LISS-IV", "31.20", "25.37", "32.55", "liss4_equal_budget/fusionnet", true],
+  ["GLF-CR", "SEN12MS-CR → LISS-IV", "30.71", "28.41", "31.48", "liss4_equal_budget/glfcr"],
+  ["UnCRtainTS", "SEN12MS-CR → LISS-IV", "30.71", "26.22", "31.81", "liss4_equal_budget/uncrtaints"],
+  ["DSen2-CR", "SEN12MS-CR → LISS-IV", "30.38", "26.11", "29.36", "liss4_equal_budget/dsen2cr"],
+  ["DiffCR", "SEN12MS-CR → LISS-IV", "29.74", "27.51", "29.60", "liss4_equal_budget/diffcr"],
+  ["CloudBridge (ours)", "SEN12MS-CR", "—", "—", "32.91", "sen12mscr/cloudbridge", true]
+];
+$("#paper").innerHTML = PAPER.map((m, k) => `<tr${m[6] ? ` class="ours${k === 0 ? " best" : ""}"` : ""}><td>${m[0]}</td><td>${m[1]}</td><td class="n">${m[2]}</td><td class="n">${m[3]}</td><td class="n">${m[4]}</td><td>${m[1].includes("→") ? `<a href="${HF}${m[5]}.safetensors" target="_blank" rel="noopener">LISS-IV</a> · <a href="${HF}${m[5].replace("liss4_equal_budget", "sen12mscr")}.safetensors" target="_blank" rel="noopener">SEN12MS-CR</a>` : `<a href="${HF}${m[5]}.safetensors" target="_blank" rel="noopener">${m[1] === "SEN12MS-CR" ? "SEN12MS-CR" : "LISS-IV"}</a>`}</td></tr>`).join("");
+stackTables();   // label the rows just filled
+
+let F = "all", SORT = null, DIR = 1;
+const fmtN = n => n == null ? "—" : n.toLocaleString("en-US");
+function showCat() {
+  const q = $("#q").value.toLowerCase(), w = $("#wonly").checked;
+  let rows = CAT.filter(r => (F === "all" || r[1] === F) && (!w || r[4]) && (!q || (r[0] + " " + r[2] + " " + r[9]).toLowerCase().includes(q)));
+  if (SORT !== null) rows = rows.slice().sort((a, b) => { const x = a[SORT], y = b[SORT]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "number" ? x - y : String(x).localeCompare(y)) * DIR; });
+  $("#cat tbody").innerHTML = rows.map(r => `<tr><td><a href="${r[8]}" target="_blank" rel="noopener" title="${r[9].replace(/"/g, "&quot;")}">${r[0]}</a>${r[10] ? ` <span class="dup">+${r[10]}</span>` : ""}<div class="fam">${r[1]}</div></td><td class="w">${r[2]}</td><td class="n">${fmtN(r[3])}</td><td class="n">${r[5] == null ? "—" : r[5].toFixed(2)}</td><td>${r[7] ? `<a href="${r[7]}" target="_blank" rel="noopener">safetensors</a>` : `<a href="${r[8]}" target="_blank" rel="noopener">training state</a>`}</td></tr>`).join("");
+  $("#catnote").textContent = `${rows.length} of ${CAT.length} checkpoints shown. "+n" marks byte-identical copies at other archive paths. "Run best" is that run's own selection score, so compare it only within a run series. Training states (model, EMA and optimiser) stay in the archive.`;
+}
+$$("#catctl .seg button").forEach(b => b.addEventListener("click", () => { $$("#catctl .seg button").forEach(o => o.setAttribute("aria-pressed", String(o === b))); F = b.dataset.f; showCat(); }));
+$("#wonly").addEventListener("change", showCat);
+$("#q").addEventListener("input", showCat);
+$$("#cat th.sort").forEach(th => th.addEventListener("click", () => { const s = +th.dataset.s; DIR = SORT === s ? -DIR : (s >= 3 ? -1 : 1); SORT = s; showCat(); }));
+showCat();
+
+$("#vlead").textContent = VERIFY.lead;
+$("#checks").innerHTML = VERIFY.checks.map(c => `<div><span class="ok${c.ok ? "" : " wait"}" aria-label="${c.ok ? "passed" : "running"}">${c.ok ? "✓" : "…"}</span><div><h3>${c.title}</h3><p>${c.text}</p></div></div>`).join("");
+
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash-LISS4-CR Data</title>
+<meta name="description" content="Download and use Akash-LISS4-CR: paired cloudy and clear LISS-IV tiles over North-East India with Sentinel-1 radar, terrain and exact ground truth, from a 3.4 GB benchmark to the 4.9 TB archive, with every model trained on it.">
+<meta property="og:title" content="Akash-LISS4-CR Data">
+<meta property="og:image" content="https://khamirdesai-akash-liss4-cr-data.static.hf.space/assets/mosaic_poster.jpg">
+<meta property="og:url" content="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data">
+<link rel="preload" as="image" href="assets/mosaic_poster.webp" fetchpriority="high">
+<link rel="preload" href="fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{STYLE}}</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Akash-LISS4-CR<small>Data</small></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#get">Download</a><a href="#explore">Explore</a><a href="#use">Use</a><a href="#fields">Fields</a><a href="#splits">Splits</a>
+      <a href="#models">Models</a><a href="#verify">Checks</a><a href="#release">Release</a><a href="#faq">FAQ</a><a href="#cite">Cite</a>
+    </nav>
+    <div class="barend">
+      <a class="pill" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR" target="_blank" rel="noopener" aria-label="Project page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><span>Project page</span></a>
+      <button class="tbtn" id="theme" aria-label="Switch between light and dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+<div class="dhero">
+  <div>
+    <p class="venue" style="margin-bottom:14px">Dataset · version 1.0 · <a href="https://doi.org/10.57967/hf/11073" target="_blank" rel="noopener">DOI 10.57967/hf/11073</a></p>
+    <h1>Akash-LISS4-CR</h1>
+    <p class="subtitle">Paired cloudy and clear LISS-IV tiles over North-East India, each with Sentinel-1 radar, terrain and, for the benchmark, an exact same-date target.</p>
+    <div class="code" style="margin-top:26px"><button class="copy">Copy</button><pre><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+ds = load_dataset(<span class="s">"khamirdesai/Akash-LISS4-CR"</span>, <span class="s">"benchmark"</span>,
+                  split=<span class="s">"test"</span>)</pre></div>
+    <div class="cta">
+      <a class="btn primary" href="#get">Choose a tier<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR" target="_blank" rel="noopener">Dataset repo</a>
+    </div>
+    <p class="quick">
+      <a href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR#submit" target="_blank" rel="noopener">Benchmark your model</a>
+      <a href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models" target="_blank" rel="noopener">Models</a>
+      <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR-archive" target="_blank" rel="noopener">Archive, 4.9&nbsp;TB</a>
+      <a href="{{PAPER_EXT}}" target="_blank" rel="noopener">Paper · {{PAPER_NOTE}}</a>
+    </p>
+  </div>
+  <figure class="film">
+    <div class="frame"><video id="mv" autoplay muted loop playsinline preload="none" poster="assets/mosaic_poster.webp" aria-label="Forty benchmark tiles turning from their real-cloud input into their exact clear target">
+      <source data-src="assets/mosaic.webm" type="video/webm"><source data-src="assets/mosaic.mp4" type="video/mp4"></video></div>
+    <div class="filmbar"><div class="cap"><b>Forty benchmark tiles from across the test set</b><span>Each tile turns from its real-cloud input into its exact clear target, straight from the benchmark config. No model is involved.</span></div>
+      <button class="play" id="mplay" aria-label="Pause the video"></button></div>
+  </figure>
+</div>
+
+<div class="facts">
+  <div><b>3,008</b><span>benchmark tiles, exact target</span></div>
+  <div><b>259</b><span>genuinely cloudy tiles</span></div>
+  <div><b>244,473</b><span>curated tiles</span></div>
+  <div><b>2,546,219</b><span>pool tiles</span></div>
+  <div><b>66</b><span>locations, 2012–2026</span></div>
+  <div><b>4.90 TB</b><span>full archive</span></div>
+</div>
+
+
+<section id="get">
+  <div class="sechead"><h2>Choose by what you want to do</h2>
+    <p class="lead">Every tier is the same data at a different scope. Each tile carries its location, both acquisition dates, archive shard and position, so you can always trace it back to the raw scene.</p></div>
+  <div class="tiers" id="tiers"></div>
+  <p class="small" style="margin-top:16px">Download times are for the whole tier at 100 Mbit/s; the three Parquet tiers also stream, so nothing is downloaded up front.</p>
+</section>
+
+<section id="explore">
+  <div class="sechead"><h2>Inside one tile</h2>
+    <p class="lead">Twelve benchmark tiles straight from the published Parquet, with the release model's output beside the exact target.</p></div>
+  <div class="panel">
+    <div class="ctlrow">
+      <div class="seg" role="group" aria-label="Cloud regime" id="eregs"><button data-r="thin" aria-pressed="true">Thin</button><button data-r="ordinary" aria-pressed="false">Ordinary</button><button data-r="opaque" aria-pressed="false">Opaque</button></div>
+      <span class="sp"></span><div class="dots" id="tilepick" aria-label="Tile"></div>
+    </div>
+    <div class="layers" id="layers" style="margin-top:14px"></div>
+    <div class="tmeta" id="tmeta"></div>
+  </div>
+  <p class="small" style="margin-top:14px">The tiles are picked for visible structure from the highest margins over the floor in each regime, so they show the method at its best. The median tile scores 38.2 dB under thin cloud, 35.8 dB under ordinary cloud and 30.6 dB under opaque cloud.</p>
+</section>
+
+<section id="use">
+  <div class="sechead"><h2>Copy, paste, run</h2></div>
+  <div class="seg" role="tablist" id="tabs" style="margin-bottom:14px"></div>
+  <div class="code"><button class="copy">Copy</button><pre id="snippet"></pre></div>
+  <p class="small" id="snipnote" style="margin-top:12px"></p>
+</section>
+
+<section id="fields">
+  <div class="sechead"><h2>Fields</h2>
+    <p class="lead">Arrays are stored as <code>.npy</code> bytes, so values and dtypes are exact. Decode with <code>numpy.load(io.BytesIO(row[column]))</code>.</p></div>
+  <div class="tbl stack"><table>
+    <thead><tr><th>Column</th><th>benchmark · realcloud</th><th>curated · pool</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>cloudy</td><td>float16 [3,256,256], DN/1023</td><td>uint16 [3,256,256], 10-bit DN</td><td class="w">Cloudy LISS-IV tile, bands B2 B3 B4 (green, red, NIR)</td></tr>
+      <tr><td>target · clear</td><td>float16 [3,256,256]</td><td>uint16 [3,256,256]</td><td class="w">Exact ground truth (benchmark) or the clear acquisition of the same ground</td></tr>
+      <tr><td>cloud_opacity · alpha</td><td>float16 [256,256]</td><td>float16 [256,256]</td><td class="w">Real cloud opacity α in [0, 1]</td></tr>
+      <tr><td>radar</td><td>float16 [2,256,256]</td><td>float16 [2,64,64], 20 m</td><td class="w">Sentinel-1 VV, VH γ⁰ (dB in [−25, 0] scaled to [0, 1])</td></tr>
+      <tr><td>terrain</td><td>float16 [2,256,256]</td><td>float16 [2,64,64], 20 m</td><td class="w">GLO-30 elevation and hillshade. Curated and pool store elevation with 1.5 headroom: divide by 1.5 and clip to [0, 1]</td></tr>
+      <tr><td>pair_id, pair_name, location</td><td>string</td><td>string</td><td class="w">Pair key (location | clear date | cloudy date) and path/row/sub-scene</td></tr>
+      <tr><td>clear_date, cloudy_date</td><td>string</td><td>string</td><td class="w">Acquisition dates, ISO 8601</td></tr>
+      <tr><td>cloud_class, regime</td><td>string</td><td>cloud_class</td><td class="w">heavy / moderate / light, from pairing; regime thin / ordinary / opaque (benchmark)</td></tr>
+      <tr><td>archive_shard, shard_tile, y, x</td><td>string, int</td><td>string, int</td><td class="w">Where the tile lives in the archive and its position in the scene</td></tr>
+      <tr><td>split, coherent, weight, harmonisation_gain_bias</td><td>—</td><td>curated only</td><td class="w">Training split, coherence flag, sampling weight, per-band gain and bias [3,2]</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="splits">
+  <div class="sechead"><h2>Train and test share no acquisition</h2>
+    <p class="lead">Clear acquisitions recur across pairs, so a split by pair leaks: 80.4% of validation tiles would have a ground truth that is also a training target. Every set here is acquisition-disjoint from the 46 test pairs.</p></div>
+  <div class="tbl stack"><table>
+    <thead><tr><th>Set</th><th class="n">Tiles</th><th class="n">Pairs</th><th class="n">Locations</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>benchmark</td><td class="n">3,008</td><td class="n">46</td><td class="n">—</td><td class="w">Exact targets by cloud transplantation; 576 tiles from 9 pairs at locations absent from training</td></tr>
+      <tr><td>realcloud</td><td class="n">259</td><td class="n">9</td><td class="n">—</td><td class="w">Genuinely cloudy tiles with a harmonised clear partner; scored without a pixel reference</td></tr>
+      <tr><td>curated train</td><td class="n">166,319</td><td class="n" rowspan="3">270</td><td class="n" rowspan="3">53</td><td class="w">Heavy 107,193 · moderate 73,819 · light 63,461 across all three</td></tr>
+      <tr><td>curated validation</td><td class="n">62,799</td><td class="w">18 tiles also in train, counted there</td></tr>
+      <tr><td>curated test_pair</td><td class="n">15,355</td><td class="w">Tiles of the test pairs (not the benchmark itself)</td></tr>
+      <tr><td>pool</td><td class="n">2,546,219</td><td class="n">413</td><td class="n">52</td><td class="w">Every distinct tile sharing no acquisition with the test pairs</td></tr>
+    </tbody></table></div>
+  <div class="two" style="margin-top:40px">
+    <div><h3 style="margin-bottom:10px">Licence</h3><p>LISS-IV imagery and everything derived from it: <b>Source: NRSC, ISRO/DOS</b> (<a href="https://www.nrsc.gov.in" target="_blank" rel="noopener">www.nrsc.gov.in</a>), non-commercial use under the <a href="https://www.nrsc.gov.in/nrscnew/termsConditions.php" target="_blank" rel="noopener">NRSC terms</a>. Radar and terrain contain modified Copernicus Sentinel data and the Copernicus DEM GLO-30. Code: MIT.</p></div>
+    <div><h3 style="margin-bottom:10px">Known limits</h3><ul class="plain"><li>One region, North-East India, 2012–2026.</li><li>9.0% of benchmark tiles have no radar; pairs before October 2014 use later Sentinel-1 passes.</li><li>Cloud classes come from a quicklook at pairing time, not a calibrated cloud product.</li></ul></div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="sechead"><h2>Every model trained on this data</h2>
+    <p class="lead">From the release cascade down to every intermediate run, on LISS-IV and on SEN12MS-CR: 168 distinct checkpoints, with weights for 90 of them in safetensors behind one loader.</p></div>
+  <a class="flagline" href="https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR#flagship" target="_blank" rel="noopener"><span class="badge">Flagship</span><b>Release cascade · 34.95 dB</b><span>FusionNet R44 + DehazeNet2, the only method above the 33.07 dB floor. Results, weights and code on the project page →</span></a>
+  <div class="cards two">
+    <div class="card"><span class="k">Best on SEN12MS-CR</span><h3>CloudBridge</h3><div class="score">32.91<small>dB</small></div><p>A diffusion bridge on FusionNet, first on the proxy benchmark. It is stochastic, so it is not in the cascade.</p><a class="go" href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/sen12mscr/cloudbridge.safetensors" target="_blank" rel="noopener">weights</a></div>
+    <div class="card"><span class="k">Best fine-tuned baseline</span><h3>FusionNet, equal budget</h3><div class="score">31.20<small>dB</small></div><p>Best of the five LISS-IV fine-tunes, and still below the floor.</p><a class="go" href="https://huggingface.co/khamirdesai/Akash-LISS4-CR-models/blob/main/liss4_equal_budget/fusionnet.safetensors" target="_blank" rel="noopener">weights</a></div>
+  </div>
+  <h3 style="margin:44px 0 12px">Scored in the paper</h3>
+  <div class="tbl soft stack"><table>
+    <thead><tr><th>Model</th><th>Trained on</th><th class="n">LISS-IV PSNR</th><th class="n">LISS-IV zero-shot</th><th class="n">SEN12MS-CR PSNR</th><th>Weights</th></tr></thead>
+    <tbody id="paper"></tbody></table></div>
+  <p class="small" style="margin-top:10px">LISS-IV: 3,008 benchmark tiles, floor 33.07 dB. SEN12MS-CR: n = 825, every model trained by us. DSen2-CR, GLF-CR, UnCRtainTS and DiffCR are our re-implementations.</p>
+
+  <h3 style="margin:44px 0 12px">All 168 checkpoints</h3>
+  <div class="ctlrow" id="catctl">
+    <div class="seg" role="group" aria-label="Training data"><button data-f="all" aria-pressed="true">All</button><button data-f="LISS-IV" aria-pressed="false">LISS-IV</button><button data-f="SEN12MS-CR" aria-pressed="false">SEN12MS-CR</button></div>
+    <label class="chk"><input type="checkbox" id="wonly"> weights only</label>
+    <span class="sp"></span><input id="q" type="search" placeholder="Search runs or architectures" aria-label="Search checkpoints">
+  </div>
+  <div class="tall" style="margin-top:12px"><table id="cat">
+    <thead><tr><th data-s="0" class="sort">Checkpoint</th><th data-s="2" class="sort">Architecture</th><th data-s="3" class="sort n">Parameters</th><th data-s="5" class="sort n">Run best</th><th>Download</th></tr></thead>
+    <tbody></tbody></table></div>
+  <p class="small" id="catnote" style="margin-top:10px"></p>
+</section>
+
+<section id="verify">
+  <div class="sechead"><h2>How we checked it</h2>
+    <p class="lead" id="vlead"></p></div>
+  <div class="checks" id="checks"></div>
+  <p class="small" style="margin-top:16px">The checks are scripts in the code repository: <a href="https://github.com/khamirdesai/Akash-LISS4-CR/blob/main/code/hf_release/verify_tiles.py" target="_blank" rel="noopener">verify_tiles.py</a> and <a href="https://github.com/khamirdesai/Akash-LISS4-CR/blob/main/code/hf_release/verify_archive.py" target="_blank" rel="noopener">verify_archive.py</a>. They read the Hub anonymously, as any user would.</p>
+</section>
+
+<section id="release">
+  <div class="sechead"><h2>Release, terms and maintenance</h2>
+    <p class="lead">Version 1.0 is fixed by its DOI. Everything a reviewer or a data steward needs to check is linked here.</p></div>
+  <div class="rel">
+    <div><h3>Version</h3>
+      <table class="vt"><thead><tr><th>Version</th><th>Date</th><th>DOI</th><th>Revision</th></tr></thead>
+        <tbody><tr><td>1.0</td><td>19 Oct 2026</td><td><a href="https://doi.org/10.57967/hf/11073" target="_blank" rel="noopener">10.57967/hf/11073</a></td><td><code>8563a37</code></td></tr></tbody></table>
+      <p>First release: <code>benchmark</code>, <code>realcloud</code>, <code>curated</code>, <code>pool</code>, the indexes, the scorer and the tools. Later commits add documentation and metadata only; the data files are unchanged.</p></div>
+    <div><h3>Documentation</h3>
+      <ul class="doclist">
+        <li><a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR" target="_blank" rel="noopener">Dataset card</a><span>configs, fields, protocol, leaderboard</span></li>
+        <li><a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/blob/main/DATASHEET.md" target="_blank" rel="noopener">Datasheet</a><span>the Datasheets for Datasets questions, answered</span></li>
+        <li><a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/blob/main/croissant.json" target="_blank" rel="noopener">Croissant metadata</a><span>machine-readable, with the Responsible AI fields</span></li>
+        <li><a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/viewer/archive_manifest" target="_blank" rel="noopener">Archive manifest</a><span>all 80,275 archive files with size and SHA-256</span></li>
+        <li><a href="{{PAPER_EXT}}" target="_blank" rel="noopener">Paper</a><span>ICVGIP 2026, ACM, to appear</span></li>
+        <li><a href="https://github.com/khamirdesai/Akash-LISS4-CR/tree/main" target="_blank" rel="noopener">Code</a><span>builders, training, scorer, verification</span></li>
+      </ul></div>
+    <div><h3>Terms of use</h3>
+      <p><b>Imagery:</b> non-commercial use under the <a href="https://www.nrsc.gov.in/nrscnew/termsConditions.php" target="_blank" rel="noopener">NRSC terms</a>, with the attribution “Source: NRSC, ISRO/DOS”.</p>
+      <p><b>Radar and terrain:</b> contain modified Copernicus Sentinel data and the Copernicus DEM GLO-30.</p>
+      <p><b>Code:</b> MIT. <b>Citation:</b> the dataset and the paper, <a href="#cite">BibTeX below</a>.</p></div>
+    <div><h3>Maintenance and contact</h3>
+      <p>The authors maintain the dataset. Report a problem or submit a method in the <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/discussions" target="_blank" rel="noopener">dataset discussions</a> or as a <a href="https://github.com/khamirdesai/Akash-LISS4-CR/issues" target="_blank" rel="noopener">GitHub issue</a>; author emails are on page 1 of the paper.</p>
+      <p>Corrections are released as new versions with a changelog entry. Every earlier revision stays available by its commit, and the repository cannot be deleted while it carries a DOI.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="sechead"><h2>Questions</h2></div>
+  <div class="faq">
+    <details><summary>Is there a public dataset for cloud removal on LISS-IV imagery?</summary><p>Yes. Akash-LISS4-CR is the first public paired corpus for the Resourcesat-2/2A LISS-IV sensor: 2,790,692 co-registered 256 px tiles over North-East India, 2012–2026, each with Sentinel-1 radar and GLO-30 terrain, plus a 3,008-tile benchmark with exact, same-date ground truth. It is on Hugging Face as <code>khamirdesai/Akash-LISS4-CR</code>.</p></details>
+    <details><summary>How does it differ from SEN12MS-CR and AllClear?</summary><p>Both are built on Sentinel-2 (AllClear adds Landsat 8/9) and pair a cloudy image with a separate cloud-free acquisition. Akash-LISS4-CR is the only one on LISS-IV at 5.8 m, and its benchmark targets are exact: the same tile on the same date, under a real cloud layer cut from another acquisition of the same ground. Every method on it is read against a mean-colour floor and scored with one fixed scorer.</p></details>
+    <details><summary>Can I benchmark a new optical, SAR and DEM fusion architecture on it?</summary><p>Yes; that is what the benchmark is for. Every tile gives the cloudy LISS-IV image, Sentinel-1 VV/VH, terrain and the cloud opacity, the split shares no acquisition between train and test, and <code>tools/score.py</code> reports PSNR, cPSNR, SSIM, SAM and detail overall and per regime. Add your result to the leaderboard through a discussion on the dataset repo.</p></details>
+    <details><summary>Why transplant cloud instead of using real cloudy and clear pairs?</summary><p>The nearest clear pass of a cloudy scene is a median 234 days away, so the ground changes in between, and cross-date pairs are misregistered by about 600 pixels. Neither can score a pixel-level method. Transplanting a real cloud layer onto a clear tile of the same ground keeps the cloud real and makes the target exact. The <code>realcloud</code> set covers what transplantation cannot show.</p></details>
+    <details><summary>Which tier should I start with?</summary><p>Start with <code>benchmark</code> (3.4 GB) to score a method; it is bit-identical to what the paper scored. Train on <code>curated</code>. Use <code>pool</code> for pretraining at scale. Take the archive only if you need raw scenes, other tile shards or the original runs.</p></details>
+    <details><summary>Can I get a subset without downloading a whole config?</summary><p>Yes. Stream with <code>streaming=True</code>, or use <code>tools/fetch_tiles.py</code> in the dataset repo to read any selection by split, cloud class or location straight from the archive, radar and terrain included.</p></details>
+    <details><summary>Why are radar and terrain 64 × 64 in curated and pool?</summary><p>They are stored at their native 20 m, the crop the training code reads before resizing to 256. The benchmark stores them already resized, exactly as scored.</p></details>
+    <details><summary>Some tiles have no radar. Why?</summary><p>9.0% of benchmark tiles have no radar, and pairs from before October 2014 use later Sentinel-1 passes, since the mission began operating in 2014. Every method on the benchmark sees exactly the same inputs, so the comparison stays fair.</p></details>
+    <details><summary>Can I use it commercially?</summary><p>No. The imagery is distributed under the NRSC terms for non-commercial use, with the attribution "Source: NRSC, ISRO/DOS". The code is MIT.</p></details>
+    <details><summary>How should I cite it?</summary><p>Cite both the dataset and the paper; the BibTeX for each is <a href="#cite">below</a>. The paper is accepted at ICVGIP 2026 and will appear in the ACM proceedings, so until then cite it as to appear. The dataset's DOI is permanent and resolves to this release.</p></details>
+    <details><summary>Can I use it for pretraining a foundation model?</summary><p>Yes, under the non-commercial NRSC terms. Use <code>pool</code> or <code>curated</code> train: neither shares an acquisition with the benchmark's test pairs, so the pretrained model can still be scored fairly on <code>benchmark</code>. Please cite the dataset in the model card.</p></details>
+    <details><summary>How do I report a problem?</summary><p>Open a discussion on the <a href="https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/discussions" target="_blank" rel="noopener">dataset repo</a>, with the config, split and <code>index_row</code> or <code>tile_index</code> of the tile.</p></details>
+  </div>
+</section>
+
+{{CITE}}
+  <p class="small" style="margin-top:20px">Khamir Desai¹, Daksh Rathod², Harshil Tejot², Avinash Chouhan³, Rosly B Lyngdoh³, Pankaj Kumar², Mayuri Mehta¹ · ¹ SCET Surat · ² Dhirubhai Ambani University · ³ NESAC, Umiam. We thank NRSC, ISRO, for the LISS-IV data distributed through Bhoonidhi, and ESA and the Copernicus programme for Sentinel-1 and GLO-30.</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>Akash-LISS4-CR data · ICVGIP 2026</span><span>Imagery: Source: NRSC, ISRO/DOS · false colour, R = NIR</span></div></footer>
+<div class="tip" id="tip" hidden></div>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

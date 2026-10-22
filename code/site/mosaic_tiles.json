@@ -1,0 +1,202 @@
+[
+ {
+  "pair": "sorted_b1/GOLD/P111_R53_DC__12OCT2013_vs_21MAY2013_25pct",
+  "tile_index": 355,
+  "mean_opacity": 0.89
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P111_R52_DD__19NOV2025_vs_01SEP2024_33pct",
+  "tile_index": 958,
+  "mean_opacity": 0.757
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P113_R52_DD__26JAN2014_vs_03OCT2012_92pct",
+  "tile_index": 1378,
+  "mean_opacity": 0.701
+ },
+ {
+  "pair": "phase_e/PLATINUM/PLATINUM__P112_R55_DA__06FEB2021_vs_02JAN2020",
+  "tile_index": 208,
+  "mean_opacity": 0.428
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P114_R52_DC__22OCT2024_vs_12JUN2024_58pct",
+  "tile_index": 1924,
+  "mean_opacity": 0.432
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P112_R54_DD__29JAN2017_vs_14SEP2017_62pct",
+  "tile_index": 2426,
+  "mean_opacity": 0.89
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P114_R52_DC__22OCT2024_vs_18JUL2024_80pct",
+  "tile_index": 2047,
+  "mean_opacity": 0.793
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P113_R52_DB__17DEC2016_vs_02AUG2017_97pct",
+  "tile_index": 2693,
+  "mean_opacity": 0.934
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P110_R54_DB__29NOV2012_vs_22APR2013_95pct",
+  "tile_index": 893,
+  "mean_opacity": 0.916
+ },
+ {
+  "pair": "sorted_b1/GOLD/P113_R54_DC__19FEB2014_vs_20MAR2013_27pct",
+  "tile_index": 590,
+  "mean_opacity": 0.948
+ },
+ {
+  "pair": "phase_c/PLATINUM/P114_R52_DC__07MAR2022_vs_12JUL2023_100pct",
+  "tile_index": 136,
+  "mean_opacity": 0.584
+ },
+ {
+  "pair": "phase_c/PLATINUM/P114_R52_DC__07MAR2022_vs_06MAR2019_40pct",
+  "tile_index": 69,
+  "mean_opacity": 0.354
+ },
+ {
+  "pair": "sorted_b1/GOLD/P114_R52_DC__22OCT2024_vs_25APR2024_28pct",
+  "tile_index": 670,
+  "mean_opacity": 0.656
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P112_R54_DD__29JAN2017_vs_28JUL2017_79pct",
+  "tile_index": 2438,
+  "mean_opacity": 0.921
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P110_R53_DB__20DEC2025_vs_01MAY2026_47pct",
+  "tile_index": 724,
+  "mean_opacity": 0.781
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P113_R53_DA__17NOV2025_vs_10APR2026_92pct",
+  "tile_index": 1588,
+  "mean_opacity": 0.562
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P112_R52_DC__10NOV2013_vs_25FEB2012_57pct",
+  "tile_index": 1216,
+  "mean_opacity": 0.863
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P113_R52_DD__28DEC2024_vs_25AUG2025_54pct",
+  "tile_index": 1432,
+  "mean_opacity": 0.679
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P112_R56_DD__24NOV2015_vs_01NOV2017_37pct",
+  "tile_index": 2591,
+  "mean_opacity": 0.946
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P112_R56_DB__17JAN2017_vs_28JUL2017_33pct",
+  "tile_index": 2536,
+  "mean_opacity": 0.474
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P113_R53_DA__17NOV2025_vs_05NOV2025_82pct",
+  "tile_index": 1519,
+  "mean_opacity": 0.458
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P110_R53_DB__20DEC2025_vs_15SEP2025_90pct",
+  "tile_index": 775,
+  "mean_opacity": 0.742
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P114_R52_DC__22OCT2024_vs_06AUG2025_43pct",
+  "tile_index": 1849,
+  "mean_opacity": 0.814
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P113_R55_DB__26JAN2014_vs_02MAY2014_38pct",
+  "tile_index": 1735,
+  "mean_opacity": 0.585
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P111_R55_DD__14DEC2017_vs_23JUL2017_89pct",
+  "tile_index": 2222,
+  "mean_opacity": 0.916
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P113_R55_DB__06NOV2017_vs_19SEP2017_92pct",
+  "tile_index": 2957,
+  "mean_opacity": 0.914
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P113_R53_DA__17NOV2025_vs_16MAY2026_61pct",
+  "tile_index": 1636,
+  "mean_opacity": 0.654
+ },
+ {
+  "pair": "sorted_b1/GOLD/P111_R55_DC__22APR2014_vs_25AUG2013_24pct",
+  "tile_index": 433,
+  "mean_opacity": 0.585
+ },
+ {
+  "pair": "sorted_b1/GOLD/P112_R52_DC__10NOV2013_vs_04SEP2012_22pct",
+  "tile_index": 448,
+  "mean_opacity": 0.553
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P112_R52_DD__04DEC2013_vs_20MAR2012_51pct",
+  "tile_index": 1318,
+  "mean_opacity": 0.66
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P113_R52_DB__17DEC2016_vs_28APR2017_34pct",
+  "tile_index": 2779,
+  "mean_opacity": 0.367
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P113_R55_DB__06NOV2017_vs_12OCT2015_88pct",
+  "tile_index": 2885,
+  "mean_opacity": 0.925
+ },
+ {
+  "pair": "phase_c/PLATINUM/P114_R52_DC__07MAR2022_vs_01JAN2023_43pct",
+  "tile_index": 32,
+  "mean_opacity": 0.888
+ },
+ {
+  "pair": "sorted_b1/GOLD/P110_R53_DB__20DEC2025_vs_27AUG2024_30pct",
+  "tile_index": 304,
+  "mean_opacity": 0.532
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P112_R54_DD__29JAN2017_vs_07OCT2015_31pct",
+  "tile_index": 2338,
+  "mean_opacity": 0.597
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P113_R53_DA__17NOV2025_vs_28MAY2026_47pct",
+  "tile_index": 1665,
+  "mean_opacity": 0.352
+ },
+ {
+  "pair": "sorted_b1/GOLD/P113_R51_DC__19FEB2014_vs_17OCT2014_24pct",
+  "tile_index": 574,
+  "mean_opacity": 0.719
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P113_R51_DC__23NOV2016_vs_13OCT2017_69pct",
+  "tile_index": 2656,
+  "mean_opacity": 0.785
+ },
+ {
+  "pair": "sorted_b2/PLATINUM/P113_R55_DB__06NOV2017_vs_02AUG2017_37pct",
+  "tile_index": 2854,
+  "mean_opacity": 0.938
+ },
+ {
+  "pair": "sorted_b1/PLATINUM/P111_R52_DD__19NOV2025_vs_12APR2026_88pct",
+  "tile_index": 1021,
+  "mean_opacity": 0.501
+ }
+]
