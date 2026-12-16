@@ -14,7 +14,7 @@ chrome --headless=new --no-pdf-header-footer --virtual-time-budget=9000 --print-
 
 The architecture figure is generated as vector SVG by [`src/gen_arch.py`](src/gen_arch.py) from the real outputs of
 the released weights on benchmark tile 1306, the paper's figure tile (`src/img2/arch_*.jpg` from `src/arch_tile.py`, scores in `src/img2/arch.json`); the poster
-inlines `src/img2/arch.svg`, `regime.svg` and `transfer.svg`.
+inlines `src/img2/arch.svg`, `scoreline.svg`, `regime.svg` and `transfer.svg`. The hero is the Teesta window (z3) of the 20 Jun 2025 scene: delivered LISS-IV, same-day Sentinel-1 VV, and the map-mode output, from `demo/site/assets/gtk_jun/z3`.
 
 Fonts: IBM Plex Serif/Mono, Instrument Sans, STIX Two (SIL OFL). Imagery: LISS-IV © NRSC/ISRO; Sentinel-1 and
 GLO-30 © ESA/Copernicus.

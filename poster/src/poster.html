@@ -44,22 +44,24 @@ h1 span { color: var(--ours); }
 .qr i { display: block; font-style: normal; font-size: 16.5pt; color: var(--ink2); white-space: nowrap; }
 
 /* hero */
-.hero { display: grid; grid-template-columns: 6.2in 6.2in 1fr; gap: 0.26in; margin-top: 0.4in; }
+.hero { display: grid; grid-template-columns: 6.05in 0.55in 6.05in 0.55in 6.05in 1fr; align-items: start; margin-top: 0.4in; }
 .hero figure { position: relative; }
-.hero figure img { width: 6.2in; height: 6.2in; object-fit: cover; display: block; }
+.hero figure img { width: 6.05in; height: 6.05in; object-fit: cover; display: block; }
 .hero .ours img { outline: 7pt solid var(--ours); outline-offset: -7pt; }
+.hero .op { font-family: "Inst"; font-weight: 700; font-size: 50pt; color: var(--ink2); height: 6.05in; display: flex; align-items: center; justify-content: center; }
+.hero figcaption.lab { font-size: 25pt; font-weight: 700; margin-top: 0.08in; line-height: 1.15; }
+.hero figcaption.lab span { display: block; font-weight: 400; font-size: 22pt; color: var(--ink2); }
+.hero .ours figcaption.lab { color: var(--ours); }
 .tag { position: absolute; left: 0.16in; top: 0.16in; background: rgba(27,23,38,0.84); color: #fff; font-size: 24pt; font-weight: 700; padding: 0.04in 0.15in; border-radius: 0.06in; }
 .tag.o { background: var(--ours); }
 .cap { font-size: 24pt; line-height: 1.28; color: var(--ink2); margin-top: 0.1in; }
-.claim { padding-left: 0.36in; display: flex; flex-direction: column; justify-content: space-between; }
-.claim .lead { font-family: "Plex Serif", "MathX"; font-size: 39pt; line-height: 1.2; }
-.claim .lead em { font-style: italic; color: var(--ours); }
-.bign { display: grid; grid-template-columns: 1fr 1fr; gap: 0.22in 0.3in; border-top: 2pt solid var(--ink); padding-top: 0.2in; }
-.bign div { line-height: 1.08; }
-.bign .v { font-family: "Plex Serif", "MathX"; font-weight: 700; font-size: 70pt; letter-spacing: -0.02em; display: block; }
-.bign .v small { font-size: 0.42em; font-weight: 400; margin-left: 0.06em; }
-.bign .l { font-size: 23pt; color: var(--ink2); display: block; margin-top: 0.02in; }
-.bign .ours .v { color: var(--ours); } .bign .bad .v { color: var(--bad); }
+.side { padding-left: 0.45in; display: flex; flex-direction: column; height: 100%; }
+.side .lead { font-family: "Plex Serif", "MathX"; font-weight: 700; font-size: 58pt; line-height: 1.04; letter-spacing: -0.015em; }
+.side .lead span { color: var(--ours); display: block; }
+.side .why { font-size: 27pt; line-height: 1.3; color: var(--ink2); margin-top: 0.2in; }
+.side .why b { color: var(--ink); }
+.side .scoreline { margin-top: auto; border-top: 2pt solid var(--ink); padding-top: 0.14in; }
+.scoreline svg { width: 100%; height: auto; display: block; }
 
 /* section heads */
 h2 { font-weight: 700; font-size: 46pt; line-height: 1.05; letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 0.2in; border-top: 3pt solid var(--ink); padding-top: 0.13in; }
@@ -74,7 +76,7 @@ h3 { font-size: 31pt; font-weight: 700; margin-bottom: 0.06in; line-height: 1.15
 
 /* columns */
 .cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gut); margin-top: 0.36in; min-height: 0; }
-.col { display: flex; flex-direction: column; gap: 0.28in; min-height: 0; }
+.col { display: flex; flex-direction: column; gap: 0.28in; min-height: 0; justify-content: space-between; }
 ul.pts { list-style: none; }
 ul.pts li { position: relative; padding-left: 0.4in; }
 ul.pts li + li { margin-top: 0.14in; }
@@ -151,18 +153,18 @@ footer { margin-top: 0.42in; }
 </header>
 
 <section class="hero">
-  <figure><img src="img/hero_river_before.jpg" alt=""><span class="tag">Delivered · 97% cloud</span>
-    <figcaption class="cap">Teesta river near Siliguri, 20 Jun 2025. False colour, R = NIR.</figcaption></figure>
-  <figure class="ours"><img src="img/hero_river_after.jpg" alt=""><span class="tag o">Ours · map mode</span>
-    <figcaption class="cap">From the clear 4 Dec 2023 archive pass + Sentinel-1 radar.</figcaption></figure>
-  <div class="claim">
-    <p class="lead">Monsoon cloud hides North-East India for months: a cloudy LISS-IV scene waits a median 234 days for a clear revisit. The 5.8&nbsp;m sensor had <em>no paired corpus</em>. We build one with <em>exact ground truth</em>, and a cascade that is the only method to beat a floor that reconstructs nothing.</p>
-    <div class="bign">
-      <div class="ours"><span class="v">34.95<small>dB</small></span><span class="l">release cascade, all 3,008 tiles</span></div>
-      <div><span class="v">33.07<small>dB</small></span><span class="l">mean-colour floor</span></div>
-      <div class="ours"><span class="v">+5.12<small>dB</small></span><span class="l">over the floor, thin cloud</span></div>
-      <div class="bad"><span class="v">−2.13<small>dB</small></span><span class="l">opaque cloud: the open problem</span></div>
-    </div>
+  <figure><img src="img2/teesta_before.jpg" alt=""><span class="tag">100% cloud</span>
+    <figcaption class="lab">Delivered LISS-IV<span>20 Jun 2025, optics blank</span></figcaption></figure>
+  <span class="op">+</span>
+  <figure><img src="img2/teesta_sar.jpg" alt=""><span class="tag">radar VV</span>
+    <figcaption class="lab">Sentinel-1, same day<span>sees through cloud: the river</span></figcaption></figure>
+  <span class="op">=</span>
+  <figure class="ours"><img src="img2/teesta_after.jpg" alt=""><span class="tag o">ours</span>
+    <figcaption class="lab">Fused reconstruction<span>map mode, archive pass of 4 Dec 2023</span></figcaption></figure>
+  <div class="side">
+    <p class="lead">Cloud hides the ground.<span>Radar does not.</span></p>
+    <p class="why">River south-east of Siliguri, 7 × 7 km at 5.8 m. A cloudy LISS-IV scene waits a <b>median 234 days</b> for a clear revisit; on our benchmark, only this cascade beats a floor that reconstructs nothing.</p>
+    <div class="scoreline"><svg viewBox="0 0 1300 230" xmlns="http://www.w3.org/2000/svg" font-family="Inst"><text x="0" y="86" font-size="27" fill="#4a4558">cloudy 13.98</text><text x="0" y="128" font-size="27" fill="#4a4558">inpainting 15.79</text><path d="M214,140 L230,140 M222,154 l14,-28 M234,154 l14,-28 M244,140 L1290,140" stroke="#1b1726" stroke-width="3" fill="none"/><line x1="295.9" y1="140" x2="295.9" y2="152" stroke="#1b1726" stroke-width="2.5"/><text x="295.9" y="186" font-size="29" text-anchor="middle" fill="#4a4558">29</text><line x1="448.8" y1="140" x2="448.8" y2="152" stroke="#1b1726" stroke-width="2.5"/><text x="448.8" y="186" font-size="29" text-anchor="middle" fill="#4a4558">30</text><line x1="601.8" y1="140" x2="601.8" y2="152" stroke="#1b1726" stroke-width="2.5"/><text x="601.8" y="186" font-size="29" text-anchor="middle" fill="#4a4558">31</text><line x1="754.7" y1="140" x2="754.7" y2="152" stroke="#1b1726" stroke-width="2.5"/><text x="754.7" y="186" font-size="29" text-anchor="middle" fill="#4a4558">32</text><line x1="907.6" y1="140" x2="907.6" y2="152" stroke="#1b1726" stroke-width="2.5"/><text x="907.6" y="186" font-size="29" text-anchor="middle" fill="#4a4558">33</text><line x1="1060.6" y1="140" x2="1060.6" y2="152" stroke="#1b1726" stroke-width="2.5"/><text x="1060.6" y="186" font-size="29" text-anchor="middle" fill="#4a4558">34</text><line x1="1213.5" y1="140" x2="1213.5" y2="152" stroke="#1b1726" stroke-width="2.5"/><text x="1213.5" y="186" font-size="29" text-anchor="middle" fill="#4a4558">35</text><text x="1290" y="226" font-size="29" text-anchor="end" fill="#4a4558">PSNR, all 3,008 benchmark tiles (dB)</text><rect x="918.4" y="4" width="371.6" height="136" fill="#ece6f6"/><line x1="918.4" y1="4" x2="918.4" y2="140" stroke="#1b1726" stroke-width="3.5" stroke-dasharray="10 7"/><text x="906.4" y="34" font-size="30" font-weight="700" text-anchor="end" fill="#1b1726">floor 33.07</text><circle cx="409.1" cy="140" r="11" fill="#fff" stroke="#4a4558" stroke-width="4"/><circle cx="506.9" cy="140" r="11" fill="#fff" stroke="#4a4558" stroke-width="4"/><circle cx="557.4" cy="140" r="11" fill="#fff" stroke="#4a4558" stroke-width="4"/><text x="482.5" y="112" font-size="29" text-anchor="middle" fill="#4a4558">Sentinel-2 ×4</text><circle cx="632.4" cy="140" r="11" fill="#857c9c"/><text x="636.4" y="74" font-size="29" text-anchor="middle" fill="#4a4558">FusionNet</text><line x1="632.4" y1="84" x2="632.4" y2="124" stroke="#9c97a8" stroke-width="2"/><circle cx="880.1" cy="140" r="11" fill="#857c9c"/><text x="864.1" y="112" font-size="29" text-anchor="end" fill="#4a4558">warm-start</text><circle cx="1205.9" cy="140" r="18" fill="#5b2d9e"/><text x="1175.9" y="70" font-size="60" font-weight="700" font-family="Plex Serif" text-anchor="end" fill="#5b2d9e">34.95</text><text x="1175.9" y="106" font-size="29" font-weight="700" text-anchor="end" fill="#5b2d9e">release</text></svg></div>
   </div>
 </section>
 
