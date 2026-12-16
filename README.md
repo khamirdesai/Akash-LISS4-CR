@@ -133,7 +133,7 @@ radar costs the baselines 6.5 to 11.8 dB and FusionNet 0.00 dB (Table 3 of the p
 
 <p align="center"><img src="docs/assets/fig_arch.jpg" width="960" alt="The released cascade on one benchmark tile, and the FusionNet backbone"></p>
 
-<p align="center"><sub>(a) The released cascade on benchmark tile 847; every image is a real output of the released weights.
+<p align="center"><sub>(a) The released cascade on benchmark tile 1306, the tile of the paper's figure; every image is a real output of the released weights.
 (b) Inside FusionNet. Vector source: <a href="poster/src/gen_arch.py"><code>poster/src/gen_arch.py</code></a>.</sub></p>
 
 **FusionNet** (Stage 1) has a ConvNeXt-Small encoder for the cloudy tile and a cloud-probability

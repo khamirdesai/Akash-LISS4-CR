@@ -89,7 +89,7 @@ T(GX, yc + 160, "clear pixels come back bit-exact", 29, 400, INK2)
 
 SX = 1490                              # stage-1 output
 arrow(f"M{GX + 64},{yc} H{SX - 10}", INK2)
-img(SX, Y, S, S, "stage1", tag="stage-1 output")
+img(SX, Y, S, S, "stage1", tag=f"stage 1 · {r['stage1']:.1f} dB")
 
 DX, DW = SX + S + 70, 430              # DehazeNet2
 arrow(f"M{SX + S + 6},{yc} H{DX - 10}", INK2)
@@ -108,7 +108,7 @@ T(LX + LW / 2, yc + 38, "match", 38, 700, INK, font=SERIF)
 
 OX, OS = LX + LW + 60, 380             # output
 arrow(f"M{LX + LW + 6},{yc} H{OX - 10}", INK2)
-img(OX, Y - 25, OS, OS, "final", OURS, 10, tag=f"{r['final']:.1f} dB vs exact target", tagfill=OURS)
+img(OX, Y - 25, OS, OS, "final", OURS, 10, tag="dehazed, level-matched", tagfill=OURS)
 T(OX + OS / 2, Y - 42, "cloud-free output", 40, 700, OURS, font=SERIF)
 
 RX, RS = OX + OS + 70, 196             # trust + target

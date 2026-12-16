@@ -43,8 +43,8 @@
 <text x="1250" y="395.0" font-family="Inst, MathX" font-size="29" font-weight="400" fill="#4a4558" text-anchor="middle" >clear pixels come back bit-exact</text>
 <path d="M1314,235.0 H1480" fill="none" stroke="#4a4558" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah4a4558)"/>
 <image href="img2/arch_stage1.jpg" x="1490" y="70" width="330" height="330" preserveAspectRatio="xMidYMid slice"/>
-<rect x="1500" y="348" width="264" height="42" rx="7" fill="rgba(27,23,38,0.84)"/>
-<text x="1632.0" y="379" font-family="Inst, MathX" font-size="29" font-weight="700" fill="#fff" text-anchor="middle" >stage-1 output</text>
+<rect x="1500" y="348" width="315" height="42" rx="7" fill="rgba(27,23,38,0.84)"/>
+<text x="1657.5" y="379" font-family="Inst, MathX" font-size="29" font-weight="700" fill="#fff" text-anchor="middle" >stage 1 · 37.4 dB</text>
 <path d="M1826,235.0 H1880" fill="none" stroke="#4a4558" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah4a4558)"/>
 <rect x="1890" y="100" width="430" height="270" rx="18" fill="#e6dcf4" stroke="#5b2d9e" stroke-width="6"/>
 <text x="2105.0" y="166" font-family="Plex Serif, MathX" font-size="48" font-weight="700" fill="#5b2d9e" text-anchor="middle" >DehazeNet2</text>
@@ -59,8 +59,8 @@
 <path d="M2586,235.0 H2630" fill="none" stroke="#4a4558" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah4a4558)"/>
 <image href="img2/arch_final.jpg" x="2640" y="45" width="380" height="380" preserveAspectRatio="xMidYMid slice"/>
 <rect x="2645.0" y="50.0" width="370" height="370" fill="none" stroke="#5b2d9e" stroke-width="10"/>
-<rect x="2650" y="373" width="417" height="42" rx="7" fill="#5b2d9e"/>
-<text x="2858.5" y="404" font-family="Inst, MathX" font-size="29" font-weight="700" fill="#fff" text-anchor="middle" >37.5 dB vs exact target</text>
+<rect x="2650" y="373" width="400" height="42" rx="7" fill="#5b2d9e"/>
+<text x="2850.0" y="404" font-family="Inst, MathX" font-size="29" font-weight="700" fill="#fff" text-anchor="middle" >dehazed, level-matched</text>
 <text x="2830.0" y="28" font-family="Plex Serif, MathX" font-size="40" font-weight="700" fill="#5b2d9e" text-anchor="middle" >cloud-free output</text>
 <path d="M3028,140 H3080" fill="none" stroke="#5b2d9e" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah5b2d9e)"/>
 <image href="img2/arch_trust.jpg" x="3090" y="45" width="196" height="196" preserveAspectRatio="xMidYMid slice"/>
@@ -73,9 +73,9 @@
 <text x="3215.0" y="404" font-family="Inst, MathX" font-size="29" font-weight="700" fill="#fff" text-anchor="middle" >exact target</text>
 <text x="2265" y="472" font-family="Inst, MathX" font-size="30" font-weight="700" fill="#1b1726" text-anchor="start" >trust map</text>
 <rect x="2425" y="448" width="30" height="30" rx="5" fill="#e9e6ee" stroke="#7b7689" stroke-width="1.5"/>
-<text x="2467" y="472" font-family="Inst, MathX" font-size="29" font-weight="400" fill="#4a4558" text-anchor="start" >observed 80%</text>
+<text x="2467" y="472" font-family="Inst, MathX" font-size="29" font-weight="400" fill="#4a4558" text-anchor="start" >observed 59%</text>
 <rect x="2689.0" y="448" width="30" height="30" rx="5" fill="#5b2d9e" stroke="#7b7689" stroke-width="1.5"/>
-<text x="2731.0" y="472" font-family="Inst, MathX" font-size="29" font-weight="400" fill="#4a4558" text-anchor="start" >reconstructed 20%</text>
+<text x="2731.0" y="472" font-family="Inst, MathX" font-size="29" font-weight="400" fill="#4a4558" text-anchor="start" >reconstructed 41%</text>
 <rect x="3030.5" y="448" width="30" height="30" rx="5" fill="#b8324a" stroke="#7b7689" stroke-width="1.5"/>
 <text x="3072.5" y="472" font-family="Inst, MathX" font-size="29" font-weight="400" fill="#4a4558" text-anchor="start" >extrapolated 0%</text>
 <path d="M600,400 L40,500" stroke="#5b2d9e" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>

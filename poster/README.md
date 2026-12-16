@@ -13,7 +13,7 @@ chrome --headless=new --no-pdf-header-footer --virtual-time-budget=9000 --print-
 ```
 
 The architecture figure is generated as vector SVG by [`src/gen_arch.py`](src/gen_arch.py) from the real outputs of
-the released weights on benchmark tile 847 (`src/img2/arch_*.jpg`, scores in `src/img2/arch.json`); the poster
+the released weights on benchmark tile 1306, the paper's figure tile (`src/img2/arch_*.jpg` from `src/arch_tile.py`, scores in `src/img2/arch.json`); the poster
 inlines `src/img2/arch.svg`, `regime.svg` and `transfer.svg`.
 
 Fonts: IBM Plex Serif/Mono, Instrument Sans, STIX Two (SIL OFL). Imagery: LISS-IV © NRSC/ISRO; Sentinel-1 and
