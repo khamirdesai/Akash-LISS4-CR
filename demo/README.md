@@ -5,7 +5,7 @@ North-East India. Search a place or click a pin to load the delivered scene at i
 
 Paper accepted at ICVGIP 2026 (ACM proceedings) · code, data and weights are public.
 
-**Live, in the browser:** [`demo/space/`](space) is the server-side demo that runs the released cascade on CPU, deployed at [huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Demo](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Demo). Run it locally with `pip install -r demo/space/requirements.txt gradio==6.33.1 && python demo/space/app.py`.
+**In the browser:** the [demo Space](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Demo) shows the released cascade on twelve benchmark tiles and three real cloudy scenes, for every switch combination, precomputed by [`static/precompute.py`](static/precompute.py). **On your own GeoTIFF:** [`space/`](space) is the full Gradio app; run it with `pip install -r demo/space/requirements.txt gradio==6.33.1 && python demo/space/app.py`.
 
 ## Run it live on the laptop (no internet needed)
 

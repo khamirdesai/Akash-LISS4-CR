@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Akash-LISS4-CR · ICVGIP 2026 poster</title>
+<style>
+@font-face { font-family: "Plex Serif"; src: url(fonts/IBMPlexSerif-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Plex Serif"; src: url(fonts/IBMPlexSerif-Italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Plex Serif"; src: url(fonts/IBMPlexSerif-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Plex Serif"; src: url(fonts/IBMPlexSerif-BoldItalic.ttf); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Inst"; src: url(fonts/InstrumentSans-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Inst"; src: url(fonts/InstrumentSans-Italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inst"; src: url(fonts/InstrumentSans-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Inst"; src: url(fonts/InstrumentSans-BoldItalic.ttf); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Mono"; src: url(fonts/IBMPlexMono-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Mono"; src: url(fonts/IBMPlexMono-Bold.ttf); font-weight: 700; }
+
+@font-face { font-family: "MathX"; src: url(fonts/STIXTwoText.ttf); font-weight: 400 700; unicode-range: U+0370-03FF, U+2264-2265, U+2212; }
+@font-face { font-family: "MathX"; src: url(fonts/STIXTwoText-Italic.ttf); font-weight: 400 700; font-style: italic; unicode-range: U+0370-03FF, U+2264-2265, U+2212; }
+@font-face { font-family: "MathX"; src: url(fonts/STIXTwoMath.otf); unicode-range: U+2299; }
+
+@page { size: 36in 48in; margin: 0; }
+:root {
+  --ink: #1b1726; --ink2: #4a4558; --ink3: #7b7689; --rule: #d9d5e0; --soft: #f3f0f8; --paper: #ffffff;
+  --ours: #5b2d9e; --ours-soft: #ece6f6; --radar: #c8771d; --terrain: #3c8a5e; --bad: #b8324a;
+  --gut: 0.62in; --m: 1.0in;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 36in; height: 48in; }
+body { background: var(--paper); color: var(--ink); font-family: "Inst", "MathX"; font-size: 30pt; line-height: 1.32;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; font-kerning: normal;
+       font-feature-settings: "kern", "liga", "tnum"; }
+.sheet { position: relative; width: 36in; height: 48in; padding: 0.85in var(--m) 0.75in; display: flex; flex-direction: column; overflow: hidden; }
+b, strong { font-weight: 700; }
+.num { font-family: "Mono"; font-feature-settings: "tnum"; }
+.o { color: var(--ours); font-weight: 700; }
+
+/* ---------- header ---------- */
+header { display: grid; grid-template-columns: 1fr auto; gap: 0.9in; align-items: end; padding-bottom: 0.42in; border-bottom: 3pt solid var(--ink); }
+.kicker { font-family: "Mono"; font-size: 25pt; letter-spacing: 0.06em; color: var(--ink2); text-transform: uppercase; margin-bottom: 0.16in; }
+.kicker b { color: var(--ours); }
+h1 { font-family: "Plex Serif", "MathX"; font-weight: 700; font-size: 150pt; line-height: 0.95; letter-spacing: -0.02em; }
+h1 .dash { color: var(--ours); }
+.sub { font-family: "Plex Serif", "MathX"; font-size: 46pt; line-height: 1.12; margin-top: 0.2in; max-width: 25.4in; letter-spacing: -0.005em; }
+.authors { margin-top: 0.26in; font-size: 32pt; line-height: 1.3; }
+.authors sup, .affil sup { font-size: 0.6em; color: var(--ours); font-weight: 700; margin-left: 0.04em; }
+.affil { font-size: 25pt; color: var(--ink2); margin-top: 0.06in; }
+.qrs { display: grid; grid-template-columns: repeat(2, 2.2in); gap: 0.26in 0.5in; }
+.qr { text-align: center; }
+.qr img { width: 2.2in; height: 2.2in; display: block; }
+.qr span { display: block; font-size: 23pt; font-weight: 700; margin-top: 0.08in; }
+.qr i { display: block; font-style: normal; font-size: 16pt; color: var(--ink2); white-space: nowrap; }
+
+/* ---------- plate ---------- */
+.plate { display: grid; grid-template-columns: 7.45in 7.45in 1fr; gap: 0.28in; margin-top: 0.42in; height: 8.3in; }
+.plate figure { position: relative; }
+.plate figure img { width: 7.45in; height: 7.45in; object-fit: cover; display: block; }
+.tag { position: absolute; left: 0.18in; top: 0.18in; background: rgba(27,23,38,0.82); color: #fff; font-size: 23pt; font-weight: 700; padding: 0.05in 0.16in; border-radius: 0.06in; }
+.tag.o { background: var(--ours); }
+.plate figcaption, .cap { font-size: 22pt; line-height: 1.3; color: var(--ink2); margin-top: 0.12in; }
+.plate .ours img { outline: 6pt solid var(--ours); outline-offset: -6pt; }
+.claim { padding-left: 0.42in; display: flex; flex-direction: column; justify-content: space-between; height: 7.45in; }
+.claim .lead { font-family: "Plex Serif", "MathX"; font-size: 36pt; line-height: 1.22; }
+.claim .lead em { font-style: italic; color: var(--ours); }
+.bign { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3in 0.3in; border-top: 1.5pt solid var(--ink); padding-top: 0.26in; }
+.bign div { line-height: 1.12; }
+.bign .v { font-family: "Plex Serif", "MathX"; font-weight: 700; font-size: 66pt; letter-spacing: -0.02em; display: block; }
+.bign .v small { font-size: 0.45em; font-weight: 400; margin-left: 0.06em; }
+.bign .l { font-size: 21pt; color: var(--ink2); display: block; margin-top: 0.03in; }
+.bign .ours .v { color: var(--ours); }
+.bign .bad .v { color: var(--bad); }
+
+/* ---------- columns ---------- */
+.cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gut); margin-top: 0.42in; min-height: 0; }
+.col { display: flex; flex-direction: column; gap: 0.3in; min-height: 0; }
+h2 { font-family: "Inst", "MathX"; font-weight: 700; font-size: 44pt; line-height: 1.05; letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 0.2in;
+     border-top: 3pt solid var(--ink); padding-top: 0.14in; }
+h2 .n { font-family: "Mono"; font-weight: 700; color: var(--ours); font-size: 0.72em; }
+h3 { font-size: 30pt; font-weight: 700; margin-bottom: 0.06in; }
+p + p { margin-top: 0.14in; }
+ul.pts { list-style: none; }
+ul.pts li { position: relative; padding-left: 0.42in; }
+ul.pts li + li { margin-top: 0.15in; }
+ul.pts li::before { content: ""; position: absolute; left: 0.06in; top: 0.21in; width: 0.15in; height: 0.15in; background: var(--ours); border-radius: 50%; }
+.callout { background: var(--soft); border-left: 7pt solid var(--ours); padding: 0.22in 0.3in; font-size: 26.5pt; line-height: 1.3; }
+.callout.warn { border-left-color: var(--bad); background: #fbf0f2; }
+.callout h3 { font-size: 28pt; }
+
+/* transplantation */
+.eqrow { display: grid; grid-template-columns: 2.25in auto 2.25in auto 2.25in; align-items: center; justify-content: space-between; }
+.eqrow figure { text-align: center; }
+.eqrow img { width: 2.25in; height: 2.25in; display: block; image-rendering: auto; }
+.eqrow figcaption { font-size: 21pt; margin-top: 0.06in; color: var(--ink2); }
+.eqrow .op { font-family: "Plex Serif", "MathX"; font-size: 54pt; color: var(--ink2); padding-bottom: 0.35in; }
+.eq { font-family: "Plex Serif", "MathX"; font-style: italic; font-size: 40pt; text-align: center; padding: 0.12in 0 0.02in; }
+.eq .up { font-style: normal; }
+
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1.5pt solid var(--ink); border-bottom: 1.5pt solid var(--ink); }
+.stats div { padding: 0.17in 0.06in 0.15in; line-height: 1.1; }
+.stats div + div { border-left: 1pt solid var(--rule); }
+.stats div:nth-child(odd) { border-left: none; }
+.stats div:nth-child(n+3) { border-top: 1pt solid var(--rule); }
+.stats .v { font-family: "Plex Serif", "MathX"; font-weight: 700; font-size: 46pt; display: block; letter-spacing: -0.02em; }
+.stats .l { font-size: 20pt; color: var(--ink2); display: block; margin-top: 0.04in; }
+.stats div { padding-left: 0.14in; }
+.stats div:nth-child(odd) { padding-left: 0; }
+
+.maprow { display: grid; grid-template-columns: 4.95in 1fr; gap: 0.3in; align-items: start; }
+.maprow img { width: 4.95in; display: block; border: 1pt solid var(--rule); }
+.maprow .cap { margin-top: 0; font-size: 22pt; }
+
+/* cascade diagram */
+.casc { position: relative; }
+.inputs { display: grid; grid-template-columns: repeat(3, 3.05in); gap: 0.3in; justify-content: center; }
+.inputs figure { text-align: center; }
+.inputs img { width: 100%; aspect-ratio: 1; display: block; border-radius: 0.05in; }
+.inputs figcaption { font-size: 21pt; margin-top: 0.05in; font-weight: 700; }
+.inputs .r img { outline: 5pt solid var(--radar); outline-offset: -5pt; }
+.inputs .t img { outline: 5pt solid var(--terrain); outline-offset: -5pt; }
+.inputs .r figcaption { color: var(--radar); } .inputs .t figcaption { color: var(--terrain); }
+.arrow { height: 0.46in; display: flex; justify-content: center; align-items: center; }
+.arrow svg { height: 0.46in; width: 0.5in; }
+.arrow.lab { gap: 0.2in; font-size: 21pt; color: var(--ink2); }
+.box { border: 3pt solid var(--ours); border-radius: 0.14in; background: var(--ours-soft); padding: 0.2in 0.3in 0.24in; }
+.box h4 { font-family: "Plex Serif", "MathX"; font-weight: 700; font-size: 37pt; color: var(--ours); line-height: 1.1; }
+.box h4 small { font-family: "Inst", "MathX"; font-weight: 400; color: var(--ink2); font-size: 22pt; margin-left: 0.12in; }
+.box .d { font-size: 24pt; line-height: 1.3; margin-top: 0.06in; }
+.box.plain { border-color: var(--ink2); background: #fff; }
+.box.plain h4 { color: var(--ink); }
+.layers { display: flex; gap: 0.1in; margin-top: 0.15in; align-items: flex-end; height: 1.15in; }
+.layers span { flex: 1; border-radius: 0.05in; display: flex; align-items: center; justify-content: center; font-size: 19pt; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.05; }
+.layers .e { background: #cfdcf3; border: 2pt solid #5f86c9; }
+.layers .x { background: #f7dfbf; border: 2pt solid var(--radar); }
+.layers .f { background: #dccdf0; border: 2pt solid var(--ours); }
+.layers .dd { background: #e6dcf4; border: 2pt solid var(--ours); }
+.gate { display: grid; grid-template-columns: auto 1fr; gap: 0.3in; align-items: center; }
+.gate .g { width: 1.15in; height: 1.15in; border-radius: 50%; border: 3pt solid var(--ink2); display: flex; align-items: center; justify-content: center;
+           font-family: "Plex Serif", "MathX"; font-style: italic; font-size: 54pt; background: #fff; }
+.gate .eqg { font-family: "Plex Serif", "MathX"; font-style: italic; font-size: 33pt; }
+.gate .d { font-size: 23pt; color: var(--ink2); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.24in; }
+.trustleg { display: flex; gap: 0.34in; font-size: 21pt; color: var(--ink2); margin-top: 0.1in; flex-wrap: wrap; }
+.trustleg i { display: inline-block; width: 0.26in; height: 0.26in; border-radius: 0.04in; vertical-align: -0.03in; margin-right: 0.08in; }
+
+/* qualitative */
+.qual { display: grid; grid-template-columns: 0.42in repeat(5, 1fr); gap: 0.1in; align-items: center; }
+.qual .hd { font-size: 19.5pt; font-weight: 700; text-align: center; line-height: 1.1; padding-bottom: 0.03in; }
+.qual .hd.o { color: var(--ours); }
+.qual .rl { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 21pt; font-weight: 700; text-align: center; color: var(--ink2); }
+.qual figure { position: relative; }
+.qual img { width: 100%; aspect-ratio: 1; display: block; }
+.qual .ours img { outline: 5pt solid var(--ours); outline-offset: -5pt; }
+.qual .ps { position: absolute; left: 0.07in; bottom: 0.07in; background: rgba(27,23,38,0.85); color: #fff; font-family: "Mono"; font-weight: 700; font-size: 17pt; padding: 0 0.07in; border-radius: 0.03in; }
+.qual .ours .ps { background: var(--ours); }
+
+/* results table */
+table { width: 100%; border-collapse: collapse; font-size: 24pt; line-height: 1.15; }
+thead th { font-weight: 700; text-align: right; padding: 0.08in 0.08in; border-bottom: 2.5pt solid var(--ink); font-size: 21pt; vertical-align: bottom; }
+thead th:first-child { text-align: left; }
+tbody td { padding: 0.085in 0.08in; text-align: right; font-family: "Mono"; font-size: 22.5pt; border-bottom: 1pt solid var(--rule); }
+tbody td:first-child { text-align: left; font-family: "Inst", "MathX"; font-size: 24pt; }
+tr.floor td { color: var(--ink2); font-style: italic; border-top: 2pt dashed var(--ink3); border-bottom: 2pt dashed var(--ink3); }
+tr.floor td:first-child { font-style: italic; }
+tr.ours td { background: var(--ours-soft); color: var(--ours); font-weight: 700; }
+tr.delta td { font-size: 19pt; color: var(--ink2); border-bottom: 2.5pt solid var(--ink); }
+tr.delta td .neg { color: var(--bad); font-weight: 700; } tr.delta td .pos { color: var(--ours); font-weight: 700; }
+tr.sep td { border-top: 2pt solid var(--ink2); }
+td .g { color: var(--ink3); font-size: 0.8em; }
+
+.chart svg, .dumb svg { width: 100%; height: auto; display: block; }
+.dumb svg { margin-top: 0.08in; }
+.scene { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.12in; }
+.scene figure { position: relative; }
+.scene img { width: 100%; aspect-ratio: 1; display: block; object-fit: cover; }
+.scene .ours img { outline: 5pt solid var(--ours); outline-offset: -5pt; }
+.scene .tag { font-size: 18pt; left: 0.1in; top: 0.1in; padding: 0.02in 0.1in; }
+
+/* ---------- footer ---------- */
+footer { margin-top: 0.45in; display: grid; grid-template-columns: 15.2in 1fr; gap: 0.6in; border-top: 3pt solid var(--ink); padding-top: 0.28in; align-items: start; }
+.take { font-family: "Plex Serif", "MathX"; font-size: 29pt; line-height: 1.22; }
+.take b { color: var(--ours); }
+.fine { font-size: 19pt; line-height: 1.35; color: var(--ink2); }
+.fine code { font-family: "Mono"; font-size: 0.95em; color: var(--ink); }
+.fine + .fine { margin-top: 0.1in; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div>
+    <div class="kicker"><b>ICVGIP 2026</b> · 17th Indian Conference on Computer Vision, Graphics and Image Processing · Kolkata</div>
+    <h1>Akash<span class="dash">-</span>LISS4<span class="dash">-</span>CR</h1>
+    <div class="sub">A Multimodal Benchmark and Reconstruction Cascade<br>for Cloud Removal in High-Resolution LISS-IV Imagery</div>
+    <div class="authors">Khamir Desai<sup>1</sup> &nbsp;·&nbsp; Daksh Rathod<sup>2</sup> &nbsp;·&nbsp; Harshil Tejot<sup>2</sup> &nbsp;·&nbsp; Avinash Chouhan<sup>3</sup> &nbsp;·&nbsp; Rosly B Lyngdoh<sup>3</sup> &nbsp;·&nbsp; Pankaj Kumar<sup>2</sup> &nbsp;·&nbsp; Mayuri Mehta<sup>1</sup></div>
+    <div class="affil"><sup>1</sup>Sarvajanik College of Engineering and Technology, Surat &nbsp;&nbsp; <sup>2</sup>Dhirubhai Ambani University, Gandhinagar &nbsp;&nbsp; <sup>3</sup>North Eastern Space Applications Centre, Umiam, Meghalaya</div>
+  </div>
+  <div class="qrs">
+    <div class="qr"><img src="img/qr_page.svg" alt=""><span>Project page</span><i>leaderboard · models</i></div>
+    <div class="qr"><img src="img/qr_demo.svg" alt=""><span>Live demo</span><i>runs in your browser</i></div>
+    <div class="qr"><img src="img/qr_data.svg" alt=""><span>Dataset</span><i>10.57967/hf/11073</i></div>
+    <div class="qr"><img src="img/qr_code.svg" alt=""><span>Code</span><i>GitHub · MIT</i></div>
+  </div>
+</header>
+
+<section class="plate">
+  <figure><img src="img/hero_river_before.jpg" alt=""><span class="tag">Delivered · 97% cloud</span>
+    <figcaption>Teesta river SE of Siliguri, LISS-IV, 20 Jun 2025 (monsoon). False colour, R = NIR.</figcaption></figure>
+  <figure class="ours"><img src="img/hero_river_after.jpg" alt=""><span class="tag o">Ours · map mode</span>
+    <figcaption>Ground from the cloud-free 4 Dec 2023 archive pass, fused with Sentinel-1 radar.</figcaption></figure>
+  <div class="claim">
+    <p class="lead">Monsoon cloud hides North-East India for months: a cloudy LISS-IV scene waits a median 234 days for a clear revisit. The 5.8&nbsp;m sensor had <em>no paired corpus</em> to train or measure cloud removal. We build one with <em>exact ground truth</em>, and a cascade that is the only method to beat a floor that reconstructs nothing.</p>
+    <div class="bign">
+      <div class="ours"><span class="v">34.95<small>dB</small></span><span class="l">release cascade, all 3,008 tiles</span></div>
+      <div><span class="v">33.07<small>dB</small></span><span class="l">mean-colour floor: paints each tile's own mean</span></div>
+      <div class="ours"><span class="v">+5.12<small>dB</small></span><span class="l">over the floor under thin cloud</span></div>
+      <div class="bad"><span class="v">−2.13<small>dB</small></span><span class="l">under opaque cloud: the open problem</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="cols">
+
+<!-- =============== column 1 =============== -->
+<div class="col">
+  <h2><span class="n">01</span>No benchmark for LISS-IV</h2>
+  <ul class="pts">
+    <li>Cloud removal is mature on <b>Sentinel-2</b>: 13 bands, public pairs. <b>LISS-IV</b> (Resourcesat-2/2A): 3 VNIR bands at 5.8&nbsp;m, no paired data.</li>
+    <li>Cross-date pairs cannot score a pixel method: the ground changes and scenes are misregistered by <b>~600&nbsp;px</b>.</li>
+  </ul>
+  <div class="dumb">
+    <h3>Sentinel-2 models do not transfer</h3>
+    <svg viewBox="0 0 1046 307" xmlns="http://www.w3.org/2000/svg" font-family="Inst"><rect x="836.6" y="6" width="183.4" height="255" fill="#ece6f6" opacity="0.55"/><line x1="836.6" y1="6" x2="836.6" y2="261" stroke="#7b7689" stroke-width="3" stroke-dasharray="9 7"/><line x1="954.3" y1="6" x2="954.3" y2="261" stroke="#5b2d9e" stroke-width="4"/><text x="276" y="39" font-size="27" text-anchor="end" fill="#1b1726" font-weight="400">DSen2-CR</text><line x1="400.8" y1="30" x2="654.1" y2="30" stroke="#9c97a8" stroke-width="4"/><path d="M652.1 21 L666.1 30 L652.1 39Z" fill="#9c97a8"/><circle cx="400.8" cy="30" r="10" fill="#fff" stroke="#1b1726" stroke-width="4"/><circle cx="668.1" cy="30" r="11" fill="#1b1726"/><text x="276" y="84" font-size="27" text-anchor="end" fill="#1b1726" font-weight="400">GLF-CR</text><line x1="544.8" y1="75" x2="674.8" y2="75" stroke="#9c97a8" stroke-width="4"/><path d="M672.8 66 L686.8 75 L672.8 84Z" fill="#9c97a8"/><circle cx="544.8" cy="75" r="10" fill="#fff" stroke="#1b1726" stroke-width="4"/><circle cx="688.8" cy="75" r="11" fill="#1b1726"/><text x="276" y="129" font-size="27" text-anchor="end" fill="#1b1726" font-weight="400">UnCRtainTS</text><line x1="407.7" y1="120" x2="674.8" y2="120" stroke="#9c97a8" stroke-width="4"/><path d="M672.8 111 L686.8 120 L672.8 129Z" fill="#9c97a8"/><circle cx="407.7" cy="120" r="10" fill="#fff" stroke="#1b1726" stroke-width="4"/><circle cx="688.8" cy="120" r="11" fill="#1b1726"/><text x="276" y="174" font-size="27" text-anchor="end" fill="#1b1726" font-weight="400">DiffCR</text><line x1="488.5" y1="165" x2="614.1" y2="165" stroke="#9c97a8" stroke-width="4"/><path d="M612.1 156 L626.1 165 L612.1 174Z" fill="#9c97a8"/><circle cx="488.5" cy="165" r="10" fill="#fff" stroke="#1b1726" stroke-width="4"/><circle cx="628.1" cy="165" r="11" fill="#1b1726"/><text x="276" y="219" font-size="27" text-anchor="end" fill="#5b2d9e" font-weight="700">FusionNet (ours)</text><line x1="354.5" y1="210" x2="705.5" y2="210" stroke="#9c97a8" stroke-width="4"/><path d="M703.5 201 L717.5 210 L703.5 219Z" fill="#9c97a8"/><circle cx="354.5" cy="210" r="10" fill="#fff" stroke="#5b2d9e" stroke-width="4"/><circle cx="719.5" cy="210" r="11" fill="#5b2d9e"/><line x1="331.3" y1="261" x2="331.3" y2="269" stroke="#1b1726" stroke-width="2"/><text x="331.3" y="295" font-size="22" text-anchor="middle" fill="#4a4558">25</text><line x1="456.5" y1="261" x2="456.5" y2="269" stroke="#1b1726" stroke-width="2"/><text x="456.5" y="295" font-size="22" text-anchor="middle" fill="#4a4558">27</text><line x1="581.7" y1="261" x2="581.7" y2="269" stroke="#1b1726" stroke-width="2"/><text x="581.7" y="295" font-size="22" text-anchor="middle" fill="#4a4558">29</text><line x1="707.0" y1="261" x2="707.0" y2="269" stroke="#1b1726" stroke-width="2"/><text x="707.0" y="295" font-size="22" text-anchor="middle" fill="#4a4558">31</text><line x1="832.2" y1="261" x2="832.2" y2="269" stroke="#1b1726" stroke-width="2"/><text x="832.2" y="295" font-size="22" text-anchor="middle" fill="#4a4558">33</text><line x1="957.4" y1="261" x2="957.4" y2="269" stroke="#1b1726" stroke-width="2"/><text x="957.4" y="295" font-size="22" text-anchor="middle" fill="#4a4558">35</text><line x1="294" y1="261" x2="1020" y2="261" stroke="#1b1726" stroke-width="2"/></svg>
+    <p class="cap"><span style="display:inline-block;width:0.2in;height:0.2in;border:3pt solid var(--ink);border-radius:50%;vertical-align:-0.02in"></span> Sentinel-2, zero-shot &nbsp;→&nbsp; <span style="display:inline-block;width:0.22in;height:0.22in;background:var(--ink);border-radius:50%;vertical-align:-0.02in"></span> fine-tuned on LISS-IV, equal budget (our re-implementations). PSNR, dB; dashed: floor 33.07, <b style="color:var(--ours)">violet: release 34.95</b>. None reaches the floor.</p>
+  </div>
+
+  <h2><span class="n">02</span>Exact truth, real cloud</h2>
+  <p>A real cloud (opacity α, radiance <i>L</i>) cut from a cloudy acquisition is laid over a clear tile of the same ground, which stays the exact target.</p>
+  <div>
+    <div class="eqrow">
+      <figure><img src="img/1621_truth.png" alt=""><figcaption>clear tile = target</figcaption></figure>
+      <span class="op">+</span>
+      <figure><img src="img/1621_alpha.png" alt=""><figcaption>real cloud α, <i>L</i></figcaption></figure>
+      <span class="op">=</span>
+      <figure><img src="img/1621_cloudy.png" alt=""><figcaption>cloudy input</figcaption></figure>
+    </div>
+    <div class="eq">cloudy = (1 − α) · clear + α · <span>L</span></div>
+  </div>
+
+  <div>
+  <div class="maprow">
+    <img src="img/map.png" alt="">
+    <div class="stats">
+    <div><span class="v">581</span><span class="l">acquisitions, 66 locations</span></div>
+    <div><span class="v">2.79&thinsp;M</span><span class="l">training tiles</span></div>
+    <div><span class="v">3,008</span><span class="l">exact-truth test tiles</span></div>
+    <div><span class="v">46</span><span class="l">test pairs, acquisition-disjoint</span></div>
+    <div><span class="v">9</span><span class="l">pairs at unseen locations</span></div>
+    <div><span class="v">14</span><span class="l">real cloudy scenes, 8 cities</span></div>
+  </div>
+  </div>
+  <p class="cap">Locations by split: grey train, orange test at seen locations, red test at unseen locations; stars mark the real-cloud cities. Every tile carries co-registered Sentinel-1 VV/VH radar and the GLO-30 DEM.</p>
+  </div>
+
+  <div class="callout warn">
+    <h3>A split by pair leaks</h3>
+    Clear acquisitions recur across pairs: in a pair-level split <b>80.4%</b> of validation targets are also training targets, inflating the margin by <b>0.85&nbsp;dB</b>. All numbers here use an acquisition-disjoint split.
+  </div>
+</div>
+
+<!-- =============== column 2 =============== -->
+<div class="col">
+  <h2><span class="n">03</span>The released cascade</h2>
+  <div class="casc">
+    <div class="inputs">
+      <figure><img src="img/847_cloudy.png" alt=""><figcaption>LISS-IV G/R/NIR</figcaption></figure>
+      <figure class="r"><img src="img/847_radar.png" alt=""><figcaption>Sentinel-1 VV/VH</figcaption></figure>
+      <figure class="t"><img src="img/847_hillshade.png" alt=""><figcaption>DEM, hillshade</figcaption></figure>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 40 40"><path d="M20 2v30m-11-11 11 13 11-13" fill="none" stroke="#1b1726" stroke-width="3.2"/></svg></div>
+    <div class="box">
+      <h4>FusionNet <small>stage 1 · learned</small></h4>
+      <div class="layers">
+        <span class="e" style="height:100%">ConvNeXt-S<br>encoder</span>
+        <span class="x" style="height:62%">radar +<br>DEM stem</span>
+        <span class="f" style="height:84%">8-head<br>cross-attn</span>
+        <span class="f" style="height:84%">FFC ×6<br>global</span>
+        <span class="dd" style="height:100%">U-Net<br>decoder</span>
+      </div>
+      <p class="d">Optical tile + cloud probability in the encoder; radar and terrain through a lighter stem, fused by cross-modal attention at the bottleneck; Fourier convolutions give an image-wide receptive field. Heads: reconstruction <i>f</i> and a cloud map.</p>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 40 40"><path d="M20 2v30m-11-11 11 13 11-13" fill="none" stroke="#1b1726" stroke-width="3.2"/></svg></div>
+    <div class="gate">
+      <div class="g">g</div>
+      <div><div class="eqg">ŷ = g ⊙ f + (1 − g) ⊙ x</div><div class="d">Identity gate: clear pixels come back <b>bit-exact</b>.</div></div>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 40 40"><path d="M20 2v30m-11-11 11 13 11-13" fill="none" stroke="#1b1726" stroke-width="3.2"/></svg></div>
+    <div class="two">
+      <div class="box"><h4>DehazeNet2</h4><p class="d">Inverts <i>I</i> = <i>tR</i> + (1 − <i>t</i>)<i>A</i> in closed form: one optical depth, one Ångström exponent. 3.41&thinsp;M params.</p></div>
+      <div class="box plain"><h4>Level match</h4><p class="d">Corrects the fill's low-frequency bias under a soft gate, so detail survives.</p></div>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 40 40"><path d="M20 2v30m-11-11 11 13 11-13" fill="none" stroke="#1b1726" stroke-width="3.2"/></svg></div>
+    <div class="box plain"><h4>Cloud-free product + trust map</h4>
+      <p class="d">Every pixel is labelled, so users know what was seen and what was inferred.</p>
+      <div class="trustleg"><span><i style="background:#e9e6ee;border:1.5pt solid #9c97a8"></i>observed</span><span><i style="background:var(--ours)"></i>reconstructed, ≤128&nbsp;px from clear ground</span><span><i style="background:var(--bad)"></i>extrapolated</span></div>
+    </div>
+  </div>
+
+  <h2><span class="n">04</span>On the benchmark</h2>
+  <div>
+    <div class="qual">
+      <span></span><span class="hd">Cloudy input</span><span class="hd">Opacity α</span><span class="hd">Radar VV</span><span class="hd o">Ours</span><span class="hd">Exact target</span>
+      <span class="rl">thin</span>
+      <figure><img src="img/2847_cloudy.png" alt=""></figure><figure><img src="img/2847_alpha.png" alt=""></figure><figure><img src="img/2847_radar.png" alt=""></figure>
+      <figure class="ours"><img src="img/2847_r1t1_pred.png" alt=""><span class="ps">42.79</span></figure><figure><img src="img/2847_truth.png" alt=""></figure>
+      <span class="rl">ordinary</span>
+      <figure><img src="img/2902_cloudy.png" alt=""></figure><figure><img src="img/2902_alpha.png" alt=""></figure><figure><img src="img/2902_radar.png" alt=""></figure>
+      <figure class="ours"><img src="img/2902_r1t1_pred.png" alt=""><span class="ps">42.50</span></figure><figure><img src="img/2902_truth.png" alt=""></figure>
+      <span class="rl">opaque</span>
+      <figure><img src="img/2693_cloudy.png" alt=""></figure><figure><img src="img/2693_alpha.png" alt=""></figure><figure><img src="img/2693_radar.png" alt=""></figure>
+      <figure class="ours"><img src="img/2693_r1t1_pred.png" alt=""><span class="ps">38.55</span></figure><figure><img src="img/2693_truth.png" alt=""></figure>
+    </div>
+    <p class="cap">PSNR in dB against the exact target. Three of the twelve showcase tiles on the project page, which show the method at its best; the regime means are in the table.</p>
+  </div>
+</div>
+
+<!-- =============== column 3 =============== -->
+<div class="col">
+  <h2><span class="n">05</span>One protocol, one floor</h2>
+  <div>
+    <table>
+      <thead><tr><th>Method</th><th>PSNR</th><th>SSIM</th><th>SAM↓</th><th>thin</th><th>ordin.</th><th>opaque</th></tr></thead>
+      <tbody>
+        <tr><td>Cloudy input</td><td>13.98</td><td>0.498</td><td>18.64</td><td>23.34</td><td>11.30</td><td>7.30</td></tr>
+        <tr><td>Inpainting (Telea)</td><td>15.79</td><td>0.536</td><td>17.56</td><td>23.34</td><td>16.72</td><td>7.30</td></tr>
+        <tr class="floor"><td>Mean-colour floor</td><td>33.07</td><td>0.894</td><td>4.87</td><td>33.03</td><td>33.18</td><td>33.02</td></tr>
+        <tr><td>DSen2-CR</td><td>30.38</td><td>0.878</td><td>7.30</td><td>31.63</td><td>30.37</td><td>29.15</td></tr>
+        <tr><td>GLF-CR</td><td>30.71</td><td>0.881</td><td>6.91</td><td>31.70</td><td>30.98</td><td>29.46</td></tr>
+        <tr><td>UnCRtainTS</td><td>30.71</td><td>0.882</td><td>7.14</td><td>31.80</td><td>30.91</td><td>29.43</td></tr>
+        <tr><td>DiffCR</td><td>29.74</td><td>0.857</td><td>8.84</td><td>31.39</td><td>29.66</td><td>28.16</td></tr>
+        <tr class="sep"><td>FusionNet (ours)</td><td>31.20</td><td>0.890</td><td>6.07</td><td>31.90</td><td>32.09</td><td>29.61</td></tr>
+        <tr><td>Warm-start (ours)</td><td>32.82</td><td>0.901</td><td>5.62</td><td>34.28</td><td>34.98</td><td>29.18</td></tr>
+        <tr class="ours"><td>Release (ours)</td><td>34.95</td><td>0.918</td><td>4.04</td><td>38.14</td><td>35.80</td><td>30.89</td></tr>
+        <tr class="delta"><td>Release − floor</td><td><span class="pos">+1.87</span></td><td></td><td></td><td><span class="pos">+5.12</span></td><td><span class="pos">+2.62</span></td><td><span class="neg">−2.13</span></td></tr>
+      </tbody>
+    </table>
+    <p class="cap">PSNR in dB (peak 1), all 3,008 tiles, same inputs and cloud mask for every method; Sentinel-2 methods re-implemented and fine-tuned at equal budget. Each Release − floor margin's 95% bootstrap CI over the 46 test pairs excludes zero. Per-tile scores are released.</p>
+  </div>
+
+  <div class="chart">
+    <h3>Where the margin goes</h3>
+    <div id="opac"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="237.6" height="104.4" viewBox="0 0 237.6 104.4">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 24.32H223.5235V103H33.40164Z"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 24.32H223.5235V103H33.40164Z"/>
+</clipPath>
+<clipPath id="clip_3">
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 24.32H223.5235V103H33.40164Z"/>
+</clipPath>
+<clipPath id="clip_4">
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 24.32H223.5235V103H33.40164Z"/>
+</clipPath>
+<clipPath id="clip_5">
+<path transform="matrix(1,0,0,-1,42.907735,40.016183)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_6">
+<path transform="matrix(1,0,0,-1,61.91992,42.812337)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_7">
+<path transform="matrix(1,0,0,-1,80.932109,27.886887)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_8">
+<path transform="matrix(1,0,0,-1,99.94429,28.754279)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_9">
+<path transform="matrix(1,0,0,-1,118.956478,34.4055)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_10">
+<path transform="matrix(1,0,0,-1,137.96866,34.245374)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_11">
+<path transform="matrix(1,0,0,-1,156.98085,37.343526)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_12">
+<path transform="matrix(1,0,0,-1,175.99304,40.99672)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_13">
+<path transform="matrix(1,0,0,-1,195.00524,51.650754)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_14">
+<path transform="matrix(1,0,0,-1,209.26438,67.20578)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_15">
+<path transform="matrix(1,0,0,-1,218.77046,71.87403)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_16">
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 24.32H223.5235V103H33.40164Z"/>
+</clipPath>
+<clipPath id="clip_17">
+<path transform="matrix(1,0,0,-1,42.907735,19.901024)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_18">
+<path transform="matrix(1,0,0,-1,61.91992,13.793499)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_19">
+<path transform="matrix(1,0,0,-1,80.932109,6.272664)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_20">
+<path transform="matrix(1,0,0,-1,99.94429,10.71533)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_21">
+<path transform="matrix(1,0,0,-1,118.956478,24.878758)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_22">
+<path transform="matrix(1,0,0,-1,137.96866,29.320487)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_23">
+<path transform="matrix(1,0,0,-1,156.98085,37.02736)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_24">
+<path transform="matrix(1,0,0,-1,175.99304,44.806634)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_25">
+<path transform="matrix(1,0,0,-1,195.00524,45.00979)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_26">
+<path transform="matrix(1,0,0,-1,209.26438,41.17104)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_27">
+<path transform="matrix(1,0,0,-1,218.77046,67.27721)" d="M-6.2-6.2H6.2V6.2H-6.2Z"/>
+</clipPath>
+<clipPath id="clip_28">
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 24.32H223.5235V103H33.40164Z"/>
+</clipPath>
+</defs>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M0 0H237.6V104.4H0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 24.32H223.5235V103H33.40164Z" fill="#ffffff"/>
+<g clip-path="url(#clip_1)">
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M42.907735 68.79052V60.182546L61.91992 57.1088 80.932109 72.43653 99.94429 71.58927 118.956478 66.40926 137.96866 66.44674 156.98085 64.677608 175.99304 61.8008 195.00522 49.607625 209.26436 30.90051 218.77045 28.050126V36.890966L209.26436 42.581529 195.00522 55.345014 175.99304 64.997699 156.98085 69.85365 137.96866 73.62573 118.956478 74.02359 99.94429 79.94977 80.932109 80.57108 61.91992 65.84164 42.907735 68.79052Z" fill="#9a8fb8" fill-opacity=".18"/>
+</g>
+<g clip-path="url(#clip_2)">
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M42.907735 89.015117V79.982608L61.91992 86.491779 80.932109 94.58598 99.94429 90.0477 118.956478 76.73902 137.96866 72.32685 156.98085 64.80433 175.99304 57.94469 195.00522 56.630208 209.26436 58.960187 218.77045 34.339429V39.841836L209.26436 66.966808 195.00522 61.860227 175.99304 61.063985 156.98085 69.942249 137.96866 78.33525 118.956478 82.7942 99.94429 97.70867 80.932109 101.77243 61.91992 95.66869 42.907735 89.015117Z" fill="#5b2d9e" fill-opacity=".18"/>
+</g>
+<g clip-path="url(#clip_3)">
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M214.01741 24.32H223.5235V103H214.01741Z" fill="#d9d9d9" fill-opacity=".6"/>
+</g>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 24.32V20.82"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M33.40164 24.32V20.82"/>
+<text transform="matrix(1 0 -0 1 27.83914 92.39836)" font-size="7" font-family="Inst">0.0</text>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M71.42601 24.32V20.82"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M71.42601 24.32V20.82"/>
+<text transform="matrix(1 0 -0 1 65.86351 92.39836)" font-size="7" font-family="Inst">0.2</text>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M109.450389 24.32V20.82"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M109.450389 24.32V20.82"/>
+<text transform="matrix(1 0 -0 1 103.887889 92.39836)" font-size="7" font-family="Inst">0.4</text>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M147.47476 24.32V20.82"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M147.47476 24.32V20.82"/>
+<text transform="matrix(1 0 -0 1 141.91226 92.39836)" font-size="7" font-family="Inst">0.6</text>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M185.49913 24.32V20.82"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M185.49913 24.32V20.82"/>
+<text transform="matrix(1 0 -0 1 179.93663 92.39836)" font-size="7" font-family="Inst">0.8</text>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M223.5235 24.32V20.82"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M223.5235 24.32V20.82"/>
+<text transform="matrix(1 0 -0 1 217.961 92.39836)" font-size="7" font-family="Inst">1.0</text>
+<text transform="matrix(1 0 -0 1 128.46 101.08)" font-size="7" font-family="Inst" text-anchor="middle">mean cloud opacity of the tile</text>
+
+
+
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 25.589032H29.901642"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M33.40164 25.589032H29.901642"/>
+<text transform="matrix(1 0 -0 1 9.417266 81.470149)" font-size="7" font-family="Inst">−5.0</text>
+
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 41.451936H29.901642"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M33.40164 41.451936H29.901642"/>
+<text transform="matrix(1 0 -0 1 9.417266 65.60725)" font-size="7" font-family="Inst">−2.5</text>
+
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 57.31484H29.901642"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M33.40164 57.31484H29.901642"/>
+<text transform="matrix(1 0 -0 1 15.276641 49.744344)" font-size="7" font-family="Inst">0.0</text>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 73.17774H29.901642"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M33.40164 73.17774H29.901642"/>
+<text transform="matrix(1 0 -0 1 15.276641 33.88144)" font-size="7" font-family="Inst">2.5</text>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M33.40164 89.04064H29.901642"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#000000" d="M33.40164 89.04064H29.901642"/>
+<text transform="matrix(1 0 -0 1 15.276641 18.01854)" font-size="7" font-family="Inst">5.0</text>
+<text transform="matrix(0 -1 1 0 6.735625 76.521259)" font-size="7" font-family="Inst">PSNR over floor (dB)</text>
+
+
+<g clip-path="url(#clip_4)">
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M42.907735 64.38382 61.91992 61.587667 80.932109 76.513118 99.94429 75.64572 118.956478 69.9945 137.96866 70.15463 156.98085 67.05648 175.99304 63.403284 195.00522 52.74925 209.26436 37.19422 218.77045 32.52597"/>
+<g clip-path="url(#clip_5)">
+<path transform="matrix(1,0,0,-1,42.907735,40.016183)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,42.907735,40.016183)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_6)">
+<path transform="matrix(1,0,0,-1,61.91992,42.812337)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,61.91992,42.812337)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_7)">
+<path transform="matrix(1,0,0,-1,80.932109,27.886887)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,80.932109,27.886887)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_8)">
+<path transform="matrix(1,0,0,-1,99.94429,28.754279)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,99.94429,28.754279)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_9)">
+<path transform="matrix(1,0,0,-1,118.956478,34.4055)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,118.956478,34.4055)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_10)">
+<path transform="matrix(1,0,0,-1,137.96866,34.245374)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,137.96866,34.245374)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_11)">
+<path transform="matrix(1,0,0,-1,156.98085,37.343526)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,156.98085,37.343526)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_12)">
+<path transform="matrix(1,0,0,-1,175.99304,40.99672)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,175.99304,40.99672)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_13)">
+<path transform="matrix(1,0,0,-1,195.00524,51.650754)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,195.00524,51.650754)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_14)">
+<path transform="matrix(1,0,0,-1,209.26438,67.20578)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,209.26438,67.20578)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_15)">
+<path transform="matrix(1,0,0,-1,218.77046,71.87403)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,218.77046,71.87403)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+</g>
+<g clip-path="url(#clip_16)">
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M42.907735 84.49898 61.91992 90.6065 80.932109 98.127338 99.94429 93.68467 118.956478 79.52124 137.96866 75.07951 156.98085 67.37264 175.99304 59.59337 195.00522 59.39021 209.26436 63.22896 218.77045 37.122797"/>
+<g clip-path="url(#clip_17)">
+<path transform="matrix(1,0,0,-1,42.907735,19.901024)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,42.907735,19.901024)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_18)">
+<path transform="matrix(1,0,0,-1,61.91992,13.793499)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,61.91992,13.793499)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_19)">
+<path transform="matrix(1,0,0,-1,80.932109,6.272664)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,80.932109,6.272664)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_20)">
+<path transform="matrix(1,0,0,-1,99.94429,10.71533)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,99.94429,10.71533)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_21)">
+<path transform="matrix(1,0,0,-1,118.956478,24.878758)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,118.956478,24.878758)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_22)">
+<path transform="matrix(1,0,0,-1,137.96866,29.320487)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,137.96866,29.320487)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_23)">
+<path transform="matrix(1,0,0,-1,156.98085,37.02736)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,156.98085,37.02736)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_24)">
+<path transform="matrix(1,0,0,-1,175.99304,44.806634)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,175.99304,44.806634)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_25)">
+<path transform="matrix(1,0,0,-1,195.00524,45.00979)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,195.00524,45.00979)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_26)">
+<path transform="matrix(1,0,0,-1,209.26438,41.17104)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,209.26438,41.17104)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+<g clip-path="url(#clip_27)">
+<path transform="matrix(1,0,0,-1,218.77046,67.27721)" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,218.77046,67.27721)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M0-1.2C.318244-1.2 .623496-1.07356 .848528-.848528 1.07356-.623496 1.2-.318244 1.2 0 1.2 .318244 1.07356 .623496 .848528 .848528 .623496 1.07356 .318244 1.2 0 1.2-.318244 1.2-.623496 1.07356-.848528 .848528-1.07356 .623496-1.2 .318244-1.2 0-1.2-.318244-1.07356-.623496-.848528-.848528-.623496-1.07356-.318244-1.2 0-1.2Z"/>
+</g>
+</g>
+<g clip-path="url(#clip_28)">
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".7" stroke-linecap="butt" stroke-dasharray="2.59,1.12" stroke-linejoin="round" fill="none" stroke="#000000" d="M33.40164 57.31484H223.5235"/>
+</g>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="square" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#000000" d="M33.40164 24.32V103"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width=".6" stroke-linecap="square" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#000000" d="M33.40164 24.32H223.5235"/>
+<text transform="matrix(1 0 -0 1 36.253469 44.057466)" font-size="6" font-family="Inst">mean-colour floor</text>
+
+
+<text transform="matrix(1 0 -0 1 208.30951 10.022331)" font-size="5.6" font-family="Inst">opaque</text>
+<text transform="matrix(1 0 -0 1 202.25482 16.743424)" font-size="5.6" font-family="Inst">26% of tiles</text>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M38.80164 43.838914H44.80164 50.80164"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M44.80164 42.638914C45.119886 42.638914 45.425138 42.76535 45.65017 42.990385 45.875204 43.215417 46.00164 43.520669 46.00164 43.838914 46.00164 44.157159 45.875204 44.462408 45.65017 44.687444 45.425138 44.91247 45.119886 45.038915 44.80164 45.038915 44.4834 45.038915 44.178148 44.91247 43.953115 44.687444 43.72808 44.462408 43.601644 44.157159 43.601644 43.838914 43.601644 43.520669 43.72808 43.215417 43.953115 42.990385 44.178148 42.76535 44.4834 42.638914 44.80164 42.638914Z" fill="#9a8fb8"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#9a8fb8" d="M44.80164 42.638914C45.119886 42.638914 45.425138 42.76535 45.65017 42.990385 45.875204 43.215417 46.00164 43.520669 46.00164 43.838914 46.00164 44.157159 45.875204 44.462408 45.65017 44.687444 45.425138 44.91247 45.119886 45.038915 44.80164 45.038915 44.4834 45.038915 44.178148 44.91247 43.953115 44.687444 43.72808 44.462408 43.601644 44.157159 43.601644 43.838914 43.601644 43.520669 43.72808 43.215417 43.953115 42.990385 44.178148 42.76535 44.4834 42.638914 44.80164 42.638914Z"/>
+<text transform="matrix(1 0 -0 1 55.60164 62.66109)" font-size="6" font-family="Inst">Warm-start</text>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M38.80164 34.835008H44.80164 50.80164"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" d="M44.80164 33.635007C45.119886 33.635007 45.425138 33.761449 45.65017 33.986478 45.875204 34.21151 46.00164 34.51676 46.00164 34.835008 46.00164 35.15325 45.875204 35.458505 45.65017 35.683534 45.425138 35.908567 45.119886 36.035009 44.80164 36.035009 44.4834 36.035009 44.178148 35.908567 43.953115 35.683534 43.72808 35.458505 43.601644 35.15325 43.601644 34.835008 43.601644 34.51676 43.72808 34.21151 43.953115 33.986478 44.178148 33.761449 44.4834 33.635007 44.80164 33.635007Z" fill="#5b2d9e"/>
+<path transform="matrix(1,0,0,-1,0,104.4)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#5b2d9e" d="M44.80164 33.635007C45.119886 33.635007 45.425138 33.761449 45.65017 33.986478 45.875204 34.21151 46.00164 34.51676 46.00164 34.835008 46.00164 35.15325 45.875204 35.458505 45.65017 35.683534 45.425138 35.908567 45.119886 36.035009 44.80164 36.035009 44.4834 36.035009 44.178148 35.908567 43.953115 35.683534 43.72808 35.458505 43.601644 35.15325 43.601644 34.835008 43.601644 34.51676 43.72808 34.21151 43.953115 33.986478 44.178148 33.761449 44.4834 33.635007 44.80164 33.635007Z"/>
+<text transform="matrix(1 0 -0 1 55.60164 71.66499)" font-size="6" font-family="Inst">Release</text>
+</svg>
+</div>
+    <p class="cap">Margin over the floor by the tile's mean cloud opacity; bands are 95% bootstrap intervals over test pairs. The release stays above the floor until the cloud turns fully opaque (26% of tiles), where it falls below.</p>
+  </div>
+
+  <ul class="pts">
+    <li><b>Fusion pays only where the optical channel is dark.</b> Under partial cover, removing radar or terrain moves PSNR by ≤&nbsp;0.02&nbsp;dB; under fully opaque cover they are worth <b>+0.66&nbsp;dB</b>.</li>
+    <li><b>The PSNR-optimal checkpoint is the flattest.</b> Under opaque cloud warm-start and release differ by 1.71&nbsp;dB while their detail ratios differ ten-fold.</li>
+  </ul>
+
+  <div>
+    <h3>On real cloud, no reference</h3>
+    <div class="scene">
+      <figure><img src="img/scene_before.jpg" alt=""><span class="tag">delivered</span></figure>
+      <figure class="ours"><img src="img/scene_after.jpg" alt=""><span class="tag o">ours</span></figure>
+      <figure><img src="img/scene_trust.jpg" alt=""><span class="tag">trust map</span></figure>
+    </div>
+    <p class="cap" id="scenecap">Shillong plateau, 2 Oct 2024: one date, no archive, no reference. 24.3% cloud: 23.5% of the window reconstructed, 0.9% extrapolated. Deep inside the cloud the fill is smooth, and the trust map says so.</p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div>
+    <p class="take"><b>Take-home.</b> Score cloud removal against a floor that reconstructs nothing, on an acquisition-disjoint split with exact truth. On LISS-IV only our cascade clears it, by 5.1&nbsp;dB under thin cloud, and nobody yet clears it under opaque cloud.</p>
+  </div>
+  <div>
+    <p class="fine"><b>Everything is public.</b> Dataset: benchmark (3,008 tiles), real-cloud set, curated and pool tiers, and the 4.9&nbsp;TB raw archive, DOI 10.57967/hf/11073. Models: 168 checkpoints with logs. Code and a live demo that scores benchmark tiles with the paper's metric code.</p>
+    <p class="fine"><code>@inproceedings{desai2026akashliss4cr, booktitle = ICVGIP 2026, ACM}</code> · Code MIT; LISS-IV data and LISS-IV-trained weights non-commercial under NRSC terms.</p>
+    <p class="fine">We thank NRSC, ISRO for Resourcesat-2/2A LISS-IV data distributed through Bhoonidhi, and ESA and the Copernicus programme for Sentinel-1 data and the GLO-30 DEM.</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>
