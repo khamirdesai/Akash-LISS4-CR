@@ -1,11 +1,12 @@
 import os, sys, json, numpy as np, torch, cv2
 """Run the released cascade on one benchmark tile and write the images of the architecture figure.
 Usage: python arch_tile.py 1306 bench_1306.npz   (npz with cloudy, target, cloud_opacity, radar, terrain)"""
+NPZ=os.path.abspath(sys.argv[2]) if len(sys.argv)>2 else None
 HERE=os.path.dirname(os.path.abspath(__file__)); APP=os.path.join(HERE,"..","..","demo","space"); sys.path.insert(0, APP); os.chdir(APP)
 import app as A, liss4_min as M
 from PIL import Image
 S=A.S; i=int(sys.argv[1]); out=os.path.join(HERE,"img2")
-d=np.load(os.path.abspath(sys.argv[2]) if len(sys.argv)>2 else os.path.join(A.EX,f"bench_{i}.npz"))
+d=np.load(NPZ if NPZ else os.path.join(A.EX,f"bench_{i}.npz"))
 T=lambda k: torch.from_numpy(np.ascontiguousarray(d[k],np.float32))[None]
 x,sar,dem,y=T("cloudy"),T("radar"),T("terrain"),T("target"); cm=T("cloud_opacity")[:,None]
 with torch.no_grad(): s1=A.AC.reconstruct(A.STAGE1,x,sar,dem,cm)
