@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.5
+timm>=1.0
+safetensors
+huggingface_hub>=0.26
+numpy<2.2
+opencv-python-headless
+rasterio
+pillow

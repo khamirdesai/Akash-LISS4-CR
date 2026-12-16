@@ -1,0 +1,64 @@
+<div class="ak-how">
+
+<h3>The cascade you are running</h3>
+<p><b>Stage 1, FusionNet R44.</b> A ConvNeXt-Small encoder reads the three LISS-IV bands (green, red, NIR), the cloud
+probability and eight auxiliary channels: four reference slots (zeros here), GLO-30 elevation and hillshade, and
+Sentinel-1 VV and VH. A parallel radar stem meets the optical features in an 8-head cross-modal attention block at the
+768-channel bottleneck. Six Fast Fourier Convolution blocks then give every pixel a global receptive field, and a U-Net
+decoder reconstructs the ground under the cloud.</p>
+<p><b>An identity gate.</b> The output is <code>g · reconstruction + (1 − g) · input</code>. The gate <code>g</code>
+is the union of the pipeline's cloud detector and the network's own cloud head. Wherever <code>g = 0</code> the output
+is the input, bit for bit, so the method can only change pixels it believes are cloud.</p>
+<p><b>Stage 2, DehazeNet2.</b> It estimates one optical-depth field and one global airlight, then inverts the
+scattering model in closed form. Per-band transmission follows the Ångström law from a single learned exponent, so band
+ratios stay physical and colours cannot drift. Stage 1's fill passes through untouched.</p>
+<p><b>Level match.</b> The fill comes out slightly darker than the ground around it. Only that low-frequency bias is
+corrected, weighted by a soft gate, so detail survives and clear pixels stay exact.</p>
+
+<h3>How the benchmark knows the truth</h3>
+<p>A real cloud is cut from a cloudy LISS-IV acquisition, as an opacity <i>α</i> and a radiance <i>L</i>, and laid
+over a clear tile of the same ground:</p>
+<div class="ak-eq">cloudy = (1 − α) · clear + α · L</div>
+<p>The clear tile is the exact target. Cross-date pairs cannot score a pixel-level method: the ground changes between
+passes and the scenes are misregistered by hundreds of pixels. The 3,008 benchmark tiles are split evenly into thin,
+ordinary and opaque cloud.</p>
+
+<h3>Where it stands</h3>
+<table>
+<thead><tr><th>Method (all fine-tuned on LISS-IV)</th><th class="n">All</th><th class="n">Thin</th><th class="n">Ordinary</th><th class="n">Opaque</th><th class="n">SSIM</th></tr></thead>
+<tbody>
+<tr class="ours"><td>Released cascade, stage 1 (R44)</td><td class="n">34.95</td><td class="n">38.14</td><td class="n">35.80</td><td class="n">30.89</td><td class="n">0.918</td></tr>
+<tr><td>Mean-colour floor (reconstructs nothing)</td><td class="n">33.07</td><td class="n">33.03</td><td class="n">33.18</td><td class="n">33.02</td><td class="n">0.894</td></tr>
+<tr><td>Warm start (R35)</td><td class="n">32.82</td><td class="n">34.28</td><td class="n">34.98</td><td class="n">29.18</td><td class="n">0.901</td></tr>
+<tr><td>FusionNet</td><td class="n">31.20</td><td class="n">31.90</td><td class="n">32.09</td><td class="n">29.61</td><td class="n">0.890</td></tr>
+<tr><td>UnCRtainTS</td><td class="n">30.71</td><td class="n">31.80</td><td class="n">30.91</td><td class="n">29.43</td><td class="n">0.882</td></tr>
+<tr><td>GLF-CR</td><td class="n">30.71</td><td class="n">31.70</td><td class="n">30.98</td><td class="n">29.46</td><td class="n">0.881</td></tr>
+<tr><td>DSen2-CR</td><td class="n">30.38</td><td class="n">31.63</td><td class="n">30.37</td><td class="n">29.15</td><td class="n">0.878</td></tr>
+<tr><td>DiffCR</td><td class="n">29.74</td><td class="n">31.39</td><td class="n">29.66</td><td class="n">28.16</td><td class="n">0.857</td></tr>
+</tbody>
+</table>
+<p style="font-size:14px;color:var(--ak-ink-3)">PSNR in dB on the 3,008 benchmark tiles, from the released per-tile scores.
+The cascade is the only method above the floor overall: it clears it by 5.1 dB through thin cloud but falls 2.1 dB short
+under opaque cloud. That gap is the open problem the benchmark exposes.</p>
+
+<h3>Honest limits</h3>
+<ul>
+<li><b>Deep opaque cloud is an estimate.</b> Past about 128 px from clear ground the network has no optical evidence;
+the trust map marks those pixels in red.</li>
+<li><b>Uploads run blind.</b> A delivered scene carries no radar or terrain, so those channels are zeros, as in
+training with modality dropout. The radar and terrain gains measured on the benchmark need the scene's own Sentinel-1 and
+GLO-30 stacks, which the full pipeline in the code repository reads.</li>
+<li><b>Trained over North-East India.</b> Other regions and sensors have not been validated.</li>
+</ul>
+
+<h3>Run it yourself</h3>
+<pre>pip install torch timm safetensors huggingface_hub numpy opencv-python datasets
+
+import sys
+from huggingface_hub import snapshot_download
+sys.path.insert(0, snapshot_download("khamirdesai/Akash-LISS4-CR-models", allow_patterns="akash_cr/*"))
+from akash_cr import load, reconstruct, cascade
+
+net = load("release/stage1_fusionnet_R44")      # 456 MB, loaded strictly
+pred = reconstruct(net, cloudy, radar, terrain, cloud_mask)   # [B,3,H,W] in [0, 1]</pre>
+</div>

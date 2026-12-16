@@ -14,6 +14,7 @@ Rosly B Lyngdoh<sup>3</sup>, Pankaj Kumar<sup>2</sup>, Mayuri Mehta<sup>1</sup>
 <sup>3</sup>North Eastern Space Applications Centre, Umiam, Meghalaya
 
 [**Project page**](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR) ·
+[**Live demo**](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Demo) ·
 [**Data portal**](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Data) ·
 [**Dataset 🤗**](https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR) ·
 [**Models 🤗**](https://huggingface.co/khamirdesai/Akash-LISS4-CR-models) ·
@@ -38,6 +39,8 @@ Rosly B Lyngdoh<sup>3</sup>, Pankaj Kumar<sup>2</sup>, Mayuri Mehta<sup>1</sup>
 
 ## News
 
+- **Dec 2026.** [Live demo](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Demo): run the released cascade in the browser on benchmark tiles with exact
+  truth, on real cloudy scenes, or on your own LISS-IV GeoTIFF.
 - **Oct 2026.** Dataset version 1.0 released with DOI [10.57967/hf/11073](https://doi.org/10.57967/hf/11073):
   benchmark, real-cloud set, curated and pool tiers, the 4.9 TB archive and every model checkpoint.
 - **Oct 2026.** The paper is accepted at ICVGIP 2026 and will appear in the ACM proceedings.

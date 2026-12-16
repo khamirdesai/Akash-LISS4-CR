@@ -38,7 +38,7 @@
   const title = document.createElement("div"); title.className = "rcard";
   title.innerHTML = `${MARK}<h1>Akash-LISS4-CR</h1><div class="rule"></div><h2>Trust-aware cloud removal for ISRO's LISS-IV</h2>
     <div class="l3">Resourcesat-2/2A LISS-IV &middot; Sentinel-1 radar &middot; GLO-30 terrain &middot; platform demo</div>
-    <div class="l4">Paper under review at ICVGIP &middot; code &amp; data released on acceptance</div>`;
+    <div class="l4">Accepted at ICVGIP 2026 &middot; code, data &amp; weights public</div>`;
   const end = document.createElement("div"); end.className = "rcard";
   end.innerHTML = `<h1 style="font-size:84px">Akash-LISS4-CR</h1><div class="rule"></div>
     <div class="tiles">
@@ -47,7 +47,7 @@
       <div><b>${H.corpus} tiles</b><span>curated from a ${H.archive} LISS-IV archive</span></div>
       <div><b>Clear pixels bit-exact</b><span>the identity gate leaves clear ground alone</span></div>
     </div>
-    <div class="l4" style="font-size:30px">code &amp; data released on acceptance</div>
+    <div class="l4" style="font-size:30px">code, data &amp; weights public</div>
     <div class="fine">Scene results: our map-mode product (with an archive clear pass). Benchmark: blind mode against exact truth.</div>`;
   document.body.appendChild(title); document.body.appendChild(end); end.style.display = "none";
 

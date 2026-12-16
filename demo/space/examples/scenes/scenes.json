@@ -1,0 +1,47 @@
+[
+ {
+  "file": "shillong_02oct2024.tif",
+  "thumb": "shillong_02oct2024_thumb.jpg",
+  "title": "Shillong plateau, Meghalaya",
+  "date": "2 Oct 2024",
+  "scene_id": "R2F02OCT2024069820011000054SSANSTUC00GTDB",
+  "blurb": "cumulus over forest and a river",
+  "cloud": 24,
+  "crs": "EPSG:32646",
+  "size": [
+   3,
+   1024,
+   1024
+  ]
+ },
+ {
+  "file": "aizawl_10apr2025.tif",
+  "thumb": "aizawl_10apr2025_thumb.jpg",
+  "title": "Aizawl, Mizoram",
+  "date": "10 Apr 2025",
+  "scene_id": "RAF10APR2025043280011200053SSANSTUC00GTDA",
+  "blurb": "a large opaque core: watch the trust map",
+  "cloud": 54,
+  "crs": "EPSG:32646",
+  "size": [
+   3,
+   1024,
+   1024
+  ]
+ },
+ {
+  "file": "itanagar_13sep2025.tif",
+  "thumb": "itanagar_13sep2025_thumb.jpg",
+  "title": "Itanagar, Arunachal Pradesh",
+  "date": "13 Sep 2025",
+  "scene_id": "R2F13SEP2025074736011200052SSANSTUC00GTDC",
+  "blurb": "monsoon haze: the hard case",
+  "cloud": 34,
+  "crs": "EPSG:32646",
+  "size": [
+   3,
+   1024,
+   1024
+  ]
+ }
+]

@@ -1,0 +1,161 @@
+[
+ {
+  "tile_index": 728,
+  "location": "P110_R53_DB",
+  "clear_date": "2025-12-20",
+  "cloudy_date": "2026-05-01",
+  "regime": "opaque",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": false,
+  "paper_psnr": 39.8,
+  "paper_margin": 9.18
+ },
+ {
+  "tile_index": 789,
+  "location": "P110_R53_DB",
+  "clear_date": "2025-12-20",
+  "cloudy_date": "2025-09-15",
+  "regime": "thin",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": false,
+  "paper_psnr": 40.73,
+  "paper_margin": 11.66,
+  "released_ablation": {
+   "no_radar": 41.11,
+   "no_terrain": 40.37,
+   "neither": 40.67
+  }
+ },
+ {
+  "tile_index": 847,
+  "location": "P110_R54_DB",
+  "clear_date": "2012-11-29",
+  "cloudy_date": "2013-04-22",
+  "regime": "ordinary",
+  "cloud_class": "heavy",
+  "city": "Shillong",
+  "unseen_location": false,
+  "paper_psnr": 42.58,
+  "paper_margin": 12.87,
+  "released_ablation": {
+   "no_radar": 42.63,
+   "no_terrain": 42.56,
+   "neither": 42.59
+  }
+ },
+ {
+  "tile_index": 1076,
+  "location": "P111_R52_DD",
+  "clear_date": "2025-11-19",
+  "cloudy_date": "2024-10-19",
+  "regime": "opaque",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": true,
+  "paper_psnr": 42.85,
+  "paper_margin": 12.39
+ },
+ {
+  "tile_index": 1473,
+  "location": "P113_R53_DA",
+  "clear_date": "2025-11-17",
+  "cloudy_date": "2025-11-05",
+  "regime": "thin",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": false,
+  "paper_psnr": 40.37,
+  "paper_margin": 11.76
+ },
+ {
+  "tile_index": 1537,
+  "location": "P113_R53_DA",
+  "clear_date": "2025-11-17",
+  "cloudy_date": "2026-04-10",
+  "regime": "ordinary",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": false,
+  "paper_psnr": 40.06,
+  "paper_margin": 11.45
+ },
+ {
+  "tile_index": 1621,
+  "location": "P113_R53_DA",
+  "clear_date": "2025-11-17",
+  "cloudy_date": "2026-05-16",
+  "regime": "ordinary",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": false,
+  "paper_psnr": 43.04,
+  "paper_margin": 12.71
+ },
+ {
+  "tile_index": 1691,
+  "location": "P113_R53_DA",
+  "clear_date": "2025-11-17",
+  "cloudy_date": "2026-05-28",
+  "regime": "opaque",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": false,
+  "paper_psnr": 36.24,
+  "paper_margin": 9.35
+ },
+ {
+  "tile_index": 1983,
+  "location": "P114_R52_DC",
+  "clear_date": "2024-10-22",
+  "cloudy_date": "2024-06-12",
+  "regime": "thin",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": false,
+  "paper_psnr": 40.9,
+  "paper_margin": 11.95,
+  "released_ablation": {
+   "no_radar": 40.84,
+   "no_terrain": 40.91,
+   "neither": 40.89
+  }
+ },
+ {
+  "tile_index": 2693,
+  "location": "P113_R52_DB",
+  "clear_date": "2016-12-17",
+  "cloudy_date": "2017-08-02",
+  "regime": "opaque",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": false,
+  "paper_psnr": 38.55,
+  "paper_margin": 7.52
+ },
+ {
+  "tile_index": 2847,
+  "location": "P113_R55_DB",
+  "clear_date": "2017-11-06",
+  "cloudy_date": "2017-08-02",
+  "regime": "thin",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": true,
+  "paper_psnr": 42.79,
+  "paper_margin": 12.66
+ },
+ {
+  "tile_index": 2902,
+  "location": "P113_R55_DB",
+  "clear_date": "2017-11-06",
+  "cloudy_date": "2015-10-12",
+  "regime": "ordinary",
+  "cloud_class": "heavy",
+  "city": "",
+  "unseen_location": true,
+  "paper_psnr": 42.5,
+  "paper_margin": 13.51
+ }
+]

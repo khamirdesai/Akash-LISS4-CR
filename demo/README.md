@@ -3,7 +3,9 @@
 A map-based platform that shows our cloud removal on real Resourcesat-2A LISS-IV acquisitions over
 North-East India. Search a place or click a pin to load the delivered scene at its true coordinates. Look at the four inputs, press **Remove clouds** and swipe between the delivered scene and our product. Then turn on the **trust map** and download the GeoTIFFs. The Benchmark tab compares our output with exact truth.
 
-Paper under review at ICVGIP · code & data released on acceptance.
+Paper accepted at ICVGIP 2026 (ACM proceedings) · code, data and weights are public.
+
+**Live, in the browser:** [`demo/space/`](space) is the server-side demo that runs the released cascade on CPU, deployed at [huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Demo](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Demo). Run it locally with `pip install -r demo/space/requirements.txt gradio==6.33.1 && python demo/space/app.py`.
 
 ## Run it live on the laptop (no internet needed)
 
