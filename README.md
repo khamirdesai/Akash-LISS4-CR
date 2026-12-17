@@ -28,7 +28,6 @@ Rosly B Lyngdoh<sup>3</sup>, Pankaj Kumar<sup>2</sup>, Mayuri Mehta<sup>1</sup>
 ![Data: non-commercial, NRSC terms](https://img.shields.io/badge/data-non--commercial%20(NRSC%20terms)-orange)
 ![Sensor: LISS-IV 5.8 m](https://img.shields.io/badge/sensor-LISS--IV%205.8%20m-green)
 [![Demo on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20demo-see%20it%20run-purple)](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Demo)
-[![Poster](https://img.shields.io/badge/poster-ICVGIP%202026-purple)](poster/Akash-LISS4-CR_ICVGIP2026_poster_48x36in.pdf)
 
 <img src="docs/assets/hero.gif" width="640" alt="A delivered LISS-IV scene under 97% monsoon cloud dissolving into the map-mode product">
 
@@ -43,7 +42,7 @@ Rosly B Lyngdoh<sup>3</sup>, Pankaj Kumar<sup>2</sup>, Mayuri Mehta<sup>1</sup>
 
 - **Dec 2026.** [Demo](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR-Demo): the released cascade on benchmark tiles with exact truth (with
   radar and terrain switchable) and on real cloudy scenes, every output produced by the released code. To run it on your
-  own GeoTIFF, run [`demo/space`](demo/space) locally. The ICVGIP poster is in [`poster/`](poster).
+  own GeoTIFF, run [`demo/space`](demo/space) locally.
 - **Oct 2026.** Dataset version 1.0 released with DOI [10.57967/hf/11073](https://doi.org/10.57967/hf/11073):
   benchmark, real-cloud set, curated and pool tiers, the 4.9 TB archive and every model checkpoint.
 - **Oct 2026.** The paper is accepted at ICVGIP 2026 and will appear in the ACM proceedings.
@@ -56,7 +55,7 @@ Rosly B Lyngdoh<sup>3</sup>, Pankaj Kumar<sup>2</sup>, Mayuri Mehta<sup>1</sup>
 | **Score my own method** exactly as the paper does | [Quick start](#quick-start-score-a-method-on-the-benchmark): one `.npy`, one command |
 | **Run the released cascade** on a benchmark tile or my own GeoTIFF | [Python snippet](#get-the-data-and-models-hugging-face) (tile 0 → 36.313 dB) · [`demo/space`](demo/space) for GeoTIFFs |
 | **Train on LISS-IV** | [`curated`](https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR) (244,473 tiles) and `pool` (2.55 M) tiers, or the [TorchGeo loader](code/torchgeo) |
-| **Read the work in one page** | [Poster](poster) · [project page](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR) |
+| **Read the work in one page** | [Project page](https://huggingface.co/spaces/khamirdesai/Akash-LISS4-CR) |
 
 ## Overview
 
@@ -134,7 +133,7 @@ radar costs the baselines 6.5 to 11.8 dB and FusionNet 0.00 dB (Table 3 of the p
 <p align="center"><img src="docs/assets/fig_arch.jpg" width="960" alt="The released cascade on one benchmark tile, and the FusionNet backbone"></p>
 
 <p align="center"><sub>(a) The released cascade on benchmark tile 1306, the tile of the paper's figure; every image is a real output of the released weights.
-(b) Inside FusionNet. Vector source: <a href="poster/src/gen_arch.py"><code>poster/src/gen_arch.py</code></a>.</sub></p>
+(b) Inside FusionNet.</sub></p>
 
 **FusionNet** (Stage 1) has a ConvNeXt-Small encoder for the cloudy tile and a cloud-probability
 channel, a lighter stem for radar and terrain, eight-head cross-modal attention at the bottleneck
@@ -178,7 +177,6 @@ print(10 * torch.log10(1 / ((pred - t("target")) ** 2).mean()))   # 36.313 dB, t
 | [`code/site/`](code/site) | Sources of the project page and the data portal; [`docs/`](docs) is the built copy |
 | [`weights/`](weights) | Provenance and checksums of the equal-budget fine-tunes; the weights themselves are on the Hub |
 | [`demo/`](demo) | The Hugging Face demo ([`demo/static`](demo/static), with the script that precomputes it from the released code), the local GeoTIFF app ([`demo/space`](demo/space)), the offline map platform and the recorded demo |
-| [`poster/`](poster) | The ICVGIP 2026 poster (48 × 36 in PDF) and its HTML source |
 
 ## Quick start: score a method on the benchmark
 
@@ -260,13 +258,6 @@ Score all 3,008 tiles with `tools/score.py` and open a
 [discussion on the dataset](https://huggingface.co/datasets/khamirdesai/Akash-LISS4-CR/discussions) with the per-tile
 JSON and a link to your paper or code. Bugs and questions go to the
 [issues](https://github.com/khamirdesai/Akash-LISS4-CR/issues).
-
-## Poster
-
-<p align="center"><a href="poster/Akash-LISS4-CR_ICVGIP2026_poster_48x36in.pdf"><img src="poster/poster_preview.jpg" width="520" alt="ICVGIP 2026 poster"></a></p>
-
-<p align="center"><sub>ICVGIP 2026 poster, 48 in × 36 in portrait. <a href="poster/Akash-LISS4-CR_ICVGIP2026_poster_48x36in.pdf">PDF</a> ·
-<a href="poster/src/poster.html">HTML source</a></sub></p>
 
 ## Licence and attribution
 
